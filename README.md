@@ -1,22 +1,36 @@
 # Gaming-Station.
 
-Repositori pribadi untuk mendokumentasikan setup gaming mobile, optimasi konfigurasi, mod buatan sendiri (*Course Recipes*), katalog mod pilihan, dan catatan troubleshooting.
+Repositori pribadi sebagai hub dokumentasi untuk pasang-pasang dan optimasi game di HP Android — mencakup **port game PC/konsol ke mobile (native Android)** maupun **emulasi game PC lewat GameHub** — lengkap dengan catatan setting grafik/emulator, kontrol, mod, resep kustom, dan troubleshooting.
 
-## Kegunaan Repo Ini
-
-- Menyimpan panduan & konfigurasi optimal agar tidak lupa saat pindah HP atau install ulang.
-- Menyimpan koleksi resep mod sirkuit cuaca & waktu (*Sunset, Golden Hour, Night, Night Rain*) beserta skrip Termux untuk langsung mem-build file `.zip`.
-- Menyimpan daftar mod pilihan yang sudah teruji dari `gtmods.site` beserta catatan bug & solusinya.
-
-## Setup Aktif
+## Perangkat Utama
 
 | Komponen | Detail |
 |---|---|
-| Perangkat | **Samsung Galaxy Z Fold 6** (Snapdragon 8 Gen 3, Android) |
-| Game | **GT4 SpecII Revisited `v1.1.1`** (native Android Vulkan — tanpa emulator PS2/BIOS) |
-| Disc | *Gran Turismo 4 Spec II v1.10* (`SCUS-97436`) |
+| Perangkat | **Samsung Galaxy Z Fold 6** (Snapdragon 8 Gen 3 / Adreno 750, Android) |
 
-## Struktur Repositori
+## Daftar Game & Status Playability
+
+| Game | Platform / Metode | Status | Dokumentasi |
+|---|---|---|---|
+| **GT4 SpecII Revisited (`v1.1.1`)** | Native Android Port (Vulkan) | ✅ Playable (60 FPS + Mods) | [`gt4-specii-revisited/GUIDE.md`](gt4-specii-revisited/GUIDE.md) |
+| **GTA V** | Port (PC-to-Mobile) | ✅ Lumayan Playable | *(Belum didokumentasikan)* |
+| **F1 2021** | GameHub (PC Emulator) | ✅ Lumayan Playable | *(Belum didokumentasikan)* |
+| **F1 2014** | GameHub (PC Emulator) | ✅ Lumayan Playable | *(Belum didokumentasikan)* |
+| **Over The Hill** | GameHub (PC Emulator) | ✅ Lumayan Playable | *(Belum didokumentasikan)* |
+| **Watch Dogs 2** | GameHub (PC Emulator) | ❌ Belum Playable | *(Perlu riset/setting lanjutan)* |
+
+## Struktur Repositori & Konvensi Folder
+
+Setiap game baru (baik port native maupun emulasi GameHub) disimpan rapi dalam satu folder tersendiri:
+
+```text
+<nama-game>/
+├── GUIDE.md          # Cara pasang, setting grafik/emulator, kontrol, & troubleshooting
+├── MODS.md           # Katalog mod pilihan / link sumber resmi (opsional)
+└── configs/          # File konfigurasi, skrip, atau resep kustom (opsional, mis. course-recipes/)
+```
+
+### Folder yang Sudah Tersedia
 
 - [`gt4-specii-revisited/GUIDE.md`](gt4-specii-revisited/GUIDE.md) — Panduan setup, grafik (Hemat Baterai vs Malam/Ray Tracing), kontrol layar sentuh, AI/Pit Stop, Online Battle, Suspend/Resume, dan workaround bug `v1.1.1`.
 - [`gt4-specii-revisited/MODS.md`](gt4-specii-revisited/MODS.md) — Katalog mod pilihan (Sirkuit baru, WEC Hypercar, GT3, Porsche 911/992) dengan link resmi `gtmods.site`.
@@ -24,4 +38,4 @@ Repositori pribadi untuk mendokumentasikan setup gaming mobile, optimasi konfigu
 
 ## Catatan / Disclaimer
 
-Repo ini **tidak berisi file ISO/ROM game berhak cipta** atau aset komersial. Semua mod mobil dan sirkuit ditautkan ke sumber resmi komunitas ([gtmods.site](https://gtmods.site/mod-manager) dan [sxdot/GT4-SpecII-Revisited](https://github.com/sxdot/GT4-SpecII-Revisited)).
+Repo ini hanya berisi dokumentasi, konfigurasi, skrip, dan resep mod teks — **tidak berisi file game, ISO, ROM, atau aset berhak cipta**. Semua mod dan port ditautkan ke sumber resmi komunitas.
