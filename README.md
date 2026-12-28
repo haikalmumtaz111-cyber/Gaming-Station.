@@ -12,7 +12,7 @@ Repositori pribadi sebagai hub dokumentasi untuk pasang-pasang dan optimasi game
 
 | Game | Platform / Metode | Status | Dokumentasi |
 |---|---|---|---|
-| **GT4 SpecII Revisited (`v1.1.1`)** | Native Android Port (Vulkan) | ✅ Playable (60 FPS + Mods) | [`gt4-specii-revisited/GUIDE.md`](gt4-specii-revisited/GUIDE.md) |
+| **GT4 SpecII Revisited (`v1.1.1` / `v1.2.0-rc1`)** | Native Android Port (Vulkan) | ✅ Playable (60 FPS + GT7 HUD + Mods) | [`gt4-specii-revisited/GUIDE.md`](gt4-specii-revisited/GUIDE.md) |
 | **GTA V** | Port (PC-to-Mobile) | ✅ Lumayan Playable | *(Belum didokumentasikan)* |
 | **F1 2021** | GameHub (PC Emulator) | ✅ Lumayan Playable | *(Belum didokumentasikan)* |
 | **F1 2014** | GameHub (PC Emulator) | ✅ Lumayan Playable | *(Belum didokumentasikan)* |

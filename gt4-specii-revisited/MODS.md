@@ -63,7 +63,24 @@ Mod-mod GT3 berikut juga dicari & dipasang pada sesi ini melalui [gtmods.site/mo
 
 ---
 
-## 5. Catatan Mod HUD & Tekstur
+## 5. Koleksi Mod Mobil Kustom — *Project Mod GT4 R by Decol*
 
-- Di `gtmods.site`, pack HUD yang tersedia saat ini adalah **`GT4 HD HUD & UI`** (`1.7 GiB`, PCSX2 texture pack) untuk mempertajam HUD bawaan GT4.
-- Mod HUD bergaya **GT7** (dengan radar & tabel leaderboard) belum tersedia sebagai mod `.zip` resmi — di repositori `sxdot/GT4-SpecII-Revisited`, pengembangan tersebut masih berupa PR komunitas (`PR #91: Hud mod` / `HUD_GT7`) yang memodifikasi APK langsung.
+4 mod mobil GT3 kustom yang dikonversi dari model 3D Sketchfab ke format GT4R (skala & origin di-bake, 4 roda bawaan dihapus, LOD 0/1/2 teroptimasi, tekstur 8-bit RGB PNG *embedded*, lampu simetris, validasi `0 errors`, dan sudah dites mulus di **GT4R `v1.2.0-rc1`**):
+
+> File `.zip` / `.glb` disimpan privat di Google Drive folder **`Project Mod GT4 R by Decol`** (tidak di-commit ke Git).
+
+| File Mod (`.zip`) | Nama di Game (`Dealer`) | Ukuran | Donor & Spek | LOD 0 / 1 / 2 (tris) | Kredit & Lisensi Model | Status |
+|---|---|---|---|---|---|---|
+| `AMG_GT3_RedBull_Decol_v1.2.zip` & `AMG_GT3_RedBull_Decol_v1.2_Bright.zip` | **Mercedes-AMG GT3 Red Bull '20** *(Dark & Bright)* (`Mercedes-Benz`) | `11 MB` | `storm_v12_race_99` | Teroptimasi | Sketchfab (Red Bull / Verstappen.com livery) | ✅ Lolos tes |
+| `Toyota_GR_GT3_Decol_v1.0.zip` | **Toyota GR GT3 '26** — Vasser Sullivan (`Toyota`) | `7.6 MB` | `storm_v12_race_99` — `585 PS` / `1280 kg`, 4.0L TT V8 FR | `107,469` / `36,733` / `12,590` | *"Toyota GR GT3"* by `toddeppe` (Sketchfab, CC BY 4.0) | ✅ Lolos tes |
+| `Audi_R8_GT3_Decol_v1.0.zip` | **Audi R8 GT3 '22** — #23 KFC Racing (`Audi`) | `9.1 MB` | `nsx_r_proto_lm_01` — `585 PS` / `1260 kg`, 5.2L NA V10 MR | `101,644` / `38,088` / `11,652` | *"Audi R8 GT3"* by `toddeppe` (Sketchfab, CC BY 4.0) | ✅ Lolos tes |
+| `AMG_GT3_NASA_Decol_v1.0.zip` | **Mercedes-AMG GT3 NASA '20** — NASA / SpaceX (`Mercedes-Benz`) | `7.5 MB` | `storm_v12_race_99` — `590 PS` / `1255 kg`, 6.2L NA V8 FR | `108,535` / `39,998` / `12,009` | *"Mercedes-AMG GT3"* by `vecarz` (`@heynic`) / `MattDoesBlender` (Sketchfab, CC BY-NC-SA 4.0, non-komersial) | ✅ Lolos tes |
+
+---
+
+## 6. Catatan Mod HUD & Tekstur
+
+- Di **`v1.2.0-rc1`**, tampilan **GT7 HUD** sudah didukung dan diuji berjalan lancar di 60 FPS pada Galaxy Z Fold 6.
+- Di `gtmods.site`, tersedia juga pack **`GT4 HD HUD & UI`** (`1.7 GiB`, PCSX2 texture pack) untuk mempertajam HUD klasik bawaan GT4.
+- Pada versi sebelumnya (`v1.1.1`), HUD bergaya GT7 sempat berupa PR komunitas (`PR #91: Hud mod` / `HUD_GT7`) sebelum dukungan HUD mods masuk ke build baru.
+

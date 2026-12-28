@@ -103,3 +103,22 @@ nama_modpack/
 - **Titik `[lamps]` terlalu banyak** → jaga daftar tetap pendek (maksimal sekitar **6–7 titik** per `head` / `tail` / `brake`), karena game akan mengabaikan (*drop*) daftar lampu yang terlalu panjang. Lampu yang hanya menyala saat malam masuk ke `head` / `tail`, bukan `brake`.
 - **Salah kategori mobil balap:** jika memakai `category = normal`, di `Custom race` ban hanya terbuka sampai kelas *Sports*. Untuk mobil balap (GT3 / GT2 / Hypercar), wajib pakai **`category = racing`** agar ban *Racing* (`RSH`–`RSS`) terbuka.
 - **Wajib hormati lisensi model 3D:** untuk model berlisensi seperti **CC BY-NC-SA** (*Attribution-NonCommercial-ShareAlike*), selalu cantumkan credit pembuat asli di `mod.ini` dan gunakan secara non-komersial.
+
+---
+
+## Pelajaran Teknis dari 4 Build Kustom (*Decol GT3 Series*)
+
+Beberapa masalah nyata yang ditemui saat mengonversi model Sketchfab / ACC ke GT4R dan solusinya:
+
+1. **Skala ekspor sentimeter (`0.01x`):** beberapa model (mis. `amg_evo_3.glb`) terekspor hanya sepanjang `4,8 cm`. Wajib *bake* `Scale(100.0)` lalu pusatkan origin ke tengah wheelbase.
+2. **Tekstur eksternal / DirectX kebalik vertikal:** PNG dari Assetto Corsa Competizione (ACC) sering terpisah dari `.glb` dan terbalik vertikal terhadap UV glTF. Sambungkan ulang ke material lalu lakukan `FLIP_TOP_BOTTOM` sebelum di-embed.
+3. **PNG `1`-bit atau paletted (`P`):** overlay layar LCD dashboard dari model ACC sering memakai PNG `1`-bit atau paletted `P` yang gagal dirender / error validasi. Hapus overlay duplikat dan konversi semua tekstur tersisa ke **8-bit RGB PNG**.
+4. **Mesh kaca atau sayap belakang menyatu di material lain:**
+   - Pada **Toyota GR GT3**, kaca jendela belakang (*translucent*) sempat menyatu di `Body-Body` — pisahkan polygon transparan ke material kaca (`BLEND`) agar bodi cat tetap `OPAQUE`.
+   - Pada **AMG GT3 NASA**, sayap belakang & endplate berlivery `NASA` / `SPACEX` menyatu di material `EXT_Carbon` — pisahkan ke `body_paint` supaya livery sayap muncul tajam.
+5. **Kaca dobel & lampu redup:** hapus `INT_Windows` / `INT_Windshield` duplikat bagian dalam agar kaca tidak keruh; set material `head_lights` & `tail_brake_lights` ke `OPAQUE` dengan `lights_glass` bening (`alpha ~0.16`).
+6. **Karakter mobil donor & `ASM`:**
+   - `storm_v12_race_99` punya torsi bawah kuat (cocok untuk FR V8/V12 seperti AMG GT3 & GR GT3).
+   - `nsx_r_proto_lm_01` berkarakter NA RPM tinggi (cocok untuk MR seperti Audi R8), tarikan awal lebih kalem kecuali ditambah kurva torsi V10 kustom & `final_drive` lebih pendek.
+   - Saat tes akselerasi start, pastikan **`ASM`** dimatikan di **Driving Aids** agar tenaga awal tidak ditahan sistem.
+
