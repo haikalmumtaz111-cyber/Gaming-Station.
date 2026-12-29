@@ -24,6 +24,11 @@ Folder ini menyimpan skrip referensi Python dari pipeline konversi sirkuit 3D **
   - Road heightfield `STEP 2.6m` (`56.940` tris) memakai `cKDTree` cepat untuk `402k` tris laser-scanned `MONZA-ASPH` + *barycentric hash* area runoff/pit (tanpa kerb bounce, `fast_lane_on_pit = 0`).
   - Baking tekstur `ksMultilayer_fresnel_nm` (`grass-shader`: `txDiffuse × txMask × txDetailR/G/B`) agar rumput taman Monza tampil hijau realistis (bukan putih), strip otomatis `AC_CREW` (`421k` tris) & `ksGrass` (`1,04M` tris), override skin `Raceday`, `102` tile `250m`, dan kompresi `768/384px` (`16.7 MB` `.zip`).
   - High-speed chicane-tuned AI (`0 drops`, `0` off-tarmac straight, `0` wall crossing termasuk sub-divisi arc apex Lesmo 1, `brake_adjust +20` untuk tikungan `< 32m`), `0` all-pairs crossings & `0` multi-hits pada `360` checkpoint, 6 pit box aktif, `GTCM` minimap, 17 kamera TV F1 elevated + 4 scenic cams.
+- [`build_silverstone_v1_0.py`](build_silverstone_v1_0.py) — Skrip produksi **Silverstone GP 2024 (`v1.0`)** untuk layout F1 penuh `5.89 km` (dari paket `ks_silverstone` `gp24`):
+  - Ekstraksi **4-loop tembok solid** (`outer`, `inner`, Wing GP pitwall island, old National pitwall island) dari gabungan `7_24.kn5 + 3_24.kn5 + 4_24.kn5` (`0` wall crossing di semua 4 jalur AI & `signed_area` terverifikasi).
+  - **Anti-aliased glass-smooth road heightfield (`STEP 4.0m`, `60.062` tris):** Gaussian low-pass sampling (`k=20`, `sigma=2.2m`) pada `504k` tris laser-scanned `TARMSIL` + 2-pass Laplacian smoothing di seluruh permukaan jalan (`rms 1.88 cm` terhadap AC `fast_lane.ai`, nol bergelinjul & nol kerb bounce).
+  - **4-channel split-RGBA `ksMultilayer` baking** untuk `grass`, `grass_NM`, dan `sand-bordini` (memisahkan kanal R/G/B/A sebelum resize agar PIL tidak *premultiply* alpha `0`) sehingga rumput bergaris Inggris, astroturf hijau, dan gravel trap tampil realistis; strip `AC_CREW` (`447k` tris) & `cars_HI*` (`140k` tris); `74` tile `250m` (`max 67.8k` tris/tile) dan ukuran `16.8 MB` `.zip`.
+  - Checkpoints (`360` CP) menjangkau *shortcut* pit entry dalam tikungan Club (`115 m` ke kanan) dengan global all-pairs de-crosser (`0` crossings, `0` multi-hits), `0 drops` di seluruh 5 jalur AI (`6, 1, 2, 3, 4`), 6 pit box The Wing, `GTCM` minimap, 17 kamera TV F1 elevated (`cameras_1.ini`) + 4 scenic cams.
 
 ## Prasyarat Jalankan di Lingkungan Baru
 
