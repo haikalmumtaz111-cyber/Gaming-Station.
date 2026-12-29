@@ -108,12 +108,13 @@ Nama_Track_Decol_v1.x/
 
 ### Checklist Wajib Sebelum Rilis / Upload
 - [ ] `CourseLines::prepare()` = **`0 drops`** untuk semua 5 jalur (`line 6, 1, 2, 3, 4`).
+- [ ] **`0` all-pairs checkpoint crossings** di seluruh pasangan checkpoint `RNW4` (termasuk antar-lintasan paralel seperti Pit Lane ↔ Swimming Pool) dan **`0 misses` / `0 multi-hits`** sepanjang `fast_lane.ai` (mencegah AI putar balik saat *rolling start*!).
 - [ ] **`0` segmen lurus AI keluar `m_tarm`** untuk `line 6, 1, 2`.
-- [ ] **`0` wall crossings** sepanjang `fast_lane.ai` & `pit_lane.ai`.
+- [ ] **`0` wall crossings** sepanjang `fast_lane.ai`, `pit_lane.ai`, & semua jalur AI terkompilasi (`line 6, 1, 2, 3`).
 - [ ] Semua loop `RNW4 wall` terverifikasi `signed_area` (outer `< 0`, island/pitwall `> 0`).
 - [ ] Seluruh marker pit `m1, m2, pit 1..6, me3, me2` berada di `surface tarmac pit`, `fast_lane_on_pit = 0`.
 - [ ] Hidden AC cubes (`AC_START`, `AC_PIT`, `AC_TIME`, `AC_HOTLAP`, `AC_AB_`) sudah di-strip.
-- [ ] Semua kamera TV (`Slot 44`) berada di `d_fl >= 15 m` & tinggi gantry `>= +6.5 m` dari tanah lokal.
+- [ ] Semua kamera TV (`Slot 44`) berada di posisi bersih tanpa ketutup barrier/gedung (pertahankan ketinggian asli kamera di dalam terowongan).
 - [ ] Ukuran `.zip < 32 MB`, dites A-Spec + B-Spec + Pit Stop + Replay 60 FPS di HP.
 
 ---
@@ -126,12 +127,13 @@ Nama_Track_Decol_v1.x/
 - **Video Rekaman Tes:** `Uji coba` (ID: `1gUCplgGTiOJmCJoNOjIpVYjWGR8hQEAf`)
 - **Koleksi Mod Unduhan:** `Unduhan` (ID: `122l9lCw4IQ2CfTpV743jQAWa2FX2X3R7`)
 
-### Sirkuit yang Sudah Selesai & Lolos Tes 10/10
+### Sirkuit yang Sudah Digarap (*Built & Verified*)
 
 | Sirkuit | File Final (Drive) | Ukuran | Sumber AC | Fitur Terverifikasi | Status |
 |---|---|---|---|---|---|
 | **Sepang International Circuit 2026** | `Sepang_2026_Decol_v1.3.zip` (`1uleODTGQ6pp4JyumGtfeFFHKXqjVkVun`) | `23.6 MB` | `asw-sepang-2026-chiquifreaky.zip` | 60 FPS, smooth kerbs, Pro AI, full pit stop (6 box), GTCM HUD minimap, 14 F1 TV cams, 4 scenic cams | ✅ Lolos tes 10/10 & submitted ke `gtmods.site` (`decolgenz`) |
 | **Red Bull Ring 2021 (Spielberg)** | `Red_Bull_Ring_2021_Decol_v1.2.zip` (`1L6oRZxswaMY6fIqukEjcDKdRZ07TznnW`) | `24.4 MB` | `10005062a86207069726cc2ae737fcd0.zip` (`acu_spielberg`) | 60 FPS, 3-loop exact walls + pitwall island, 0 AC cubes, tarmac-locked AI (Turn 2/5 clean), full pit stop, GTCM HUD minimap, 12 elevated F1 TV cams, 4 scenic cams | ✅ Lolos tes 10/10 (siap upload `gtmods.site`) |
+| **Circuit de Monaco 2022 (Monte Carlo)** | `Monaco_2022_Decol_v1.1.zip` (`1eAUfby8CDT6hDCotsR3NDshP00tHfPHx`) | `23.9 MB` | `asw-2022-monaco-f1-grand-prix.zip` (`monaco_gp22` by Pyyer) | 60 FPS (35 tile `250m`), 1.6m watertight street road, exact 3-loop barrier walls (`0` crossing semua 4 jalur AI), `0` all-pairs checkpoint crossings & `0` multi-hits (fix rolling start Anthony Noghes + Swimming Pool), Loews (`R=9.5m`) & Rascasse hairpin-tuned AI (`0 drops`), 6 pit box aktif, sponsor F1 2022 bersih, `category = circuit` (World Circuits), GTCM minimap, 21 F1 TV cams (termasuk Fairmont Tunnel) + 4 scenic cams | 🧪 Tes awal 1 lap OK (AI, tikungan, tembok, pagar, pit stop aman; perlu tes lanjutan penuh — multi-lap, B-Spec, & Replay TV) |
 
 *(Arsip eksperimen: `Austin_COTA_Decol_v1.2.zip` dari Sketchfab — dijeda karena sumber non-AC.)*
 
@@ -140,7 +142,6 @@ Nama_Track_Decol_v1.x/
 | File di Drive `Circuit` | Sirkuit | Ukuran | Prioritas / Catatan |
 |---|---|---|---|
 | `9115c0e7927e2a71574f2c2084c37615.7z.zip` | **Yas Marina Circuit** (`acu_yasmarina` — GP / Corkscrew / North) | `189.2 MB` | Sudah teridentifikasi, siap garap (terowongan pit exit perlu perhatian khusus) |
-| `asw-2022-monaco-f1-grand-prix.zip` | **Monaco F1 2022** | `195.7 MB` | Street circuit sempit, cek exact wall loops & hairpin Loews |
 | `asw-autodromo-jose-carlos-pace-grande...` | **Interlagos (São Paulo)** | `395.1 MB` | Layout klasik F1/WEC, elevasi bagus |
 | `asw-monza-2025.7z` | **Monza 2025** | `583.3 MB` | Fast straights + chicanes, perhatikan kompresi tekstur agar `< 32 MB` |
 | `asw-semanggi-interchange-street-circu...` | **Semanggi Interchange Street Circuit** | `324.5 MB` | Street circuit lokal Indonesia! |

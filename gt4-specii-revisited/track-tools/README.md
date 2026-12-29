@@ -14,6 +14,11 @@ Folder ini menyimpan skrip referensi Python dari pipeline konversi sirkuit 3D **
   - Strip otomatis hidden AC spawn/timing helper cubes (`AC_START_*`, `AC_PIT_*`, `AC_TIME_*`, `AC_HOTLAP_*`, `AC_AB_*`).
   - Injeksi **Slot 33 (`GTCM` HUD minimap)**, **Slot 44 (`REP4` elevated F1 TV broadcast cameras)**, dan **Slot 48 (`REP4` scenic menu shots)**.
   - Optimasi frustum-culled tile (`250m`) & kompresi tekstur PNG sehingga stabil 60 FPS di HP dan ukuran `.zip < 32 MB`.
+- [`build_monaco_v1_1.py`](build_monaco_v1_1.py) — Skrip produksi **Circuit de Monaco 2022 (`v1.1`)** untuk *street circuit* sempit dengan terowongan:
+  - Ekstraksi 3-loop tembok presisi dari `monacophysics.kn5` (menutup otomatis 1 celah `2,51 m` di tembok dalam) + verifikasi `0` wall crossing pada semua 4 jalur AI terkompilasi (`line 6, 1, 2, 3`).
+  - Road heightfield rapat (`STEP 1.6m`, `43.718` tris) ketat dari permukaan jalan (`TARMAC/GRIP/MEDIOG/PITLANE/OFFTRACK`) tanpa gangguan kerb maupun atap Fairmont Tunnel.
+  - **Global all-pairs checkpoint de-crosser & smooth pit-entry fan (`cp[288..291]`):** terverifikasi `0` all-pairs checkpoint crossings & `0` multi-hits sepanjang `fast_lane.ai` (anti bow-tie di Anthony Noghes & anti overlap ke Swimming Pool) serta `0 drops` di seluruh 5 jalur AI (`6, 1, 2, 3, 4`).
+  - Hairpin-tuned AI (`step_fine 3.0m`, `minR 9.5m`, `brake_adjust +20` untuk tikungan `< 28m` seperti Loews & Rascasse), 208 sponsor lama disembunyikan sesuai `ext_config` Pyyer agar `sponsors2022.kn5` bersih, *culling* `KSLAYER4/5` + 35 tile `250m`, `category = circuit` (World Circuits), dan 21 kamera TV F1 resmi (mempertahankan tinggi asli 2 kamera Fairmont Tunnel).
 
 ## Prasyarat Jalankan di Lingkungan Baru
 

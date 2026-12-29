@@ -88,6 +88,7 @@ Sirkuit 3D native GT4 R-Spec (`v1.2.0-rc1`) hasil konversi *clean-room* dari mod
 |---|---|---|---|---|---|
 | `Sepang_2026_Decol_v1.3.zip` | **Sepang International Circuit 2026** | `23.6 MB` | `asw-sepang-2026-chiquifreaky` | 5.54 km, 15 tikungan, smooth kerbs, Pro AI, 6 pit box aktif, live `GTCM` minimap, 14 kamera TV F1 + 4 scenic menu | ✅ Lolos tes 10/10 & submitted ke `gtmods.site` (`decolgenz`) |
 | `Red_Bull_Ring_2021_Decol_v1.2.zip` | **Red Bull Ring** *(2021 Spielberg)* | `24.4 MB` | `acu_spielberg` | 4.32 km, 10 tikungan, 64 m elevasi, 3-loop barrier & pitwall solid, tarmac-locked AI, 6 pit box aktif, live `GTCM` minimap, 12 kamera TV F1 elevated + 4 scenic menu | ✅ Lolos tes 10/10 (siap upload `gtmods.site`) |
+| `Monaco_2022_Decol_v1.1.zip` | **Circuit de Monaco** *(2022 F1 GP)* | `23.9 MB` | `monaco_gp22` *(Pyyer)* | 3.34 km, 19 tikungan, 43 m elevasi, 60 FPS, 3-loop street barriers & pitwall solid, `0` checkpoint crossing/multi-hit (rolling start bersih), hairpin-tuned AI, 6 pit box aktif, sponsor F1 2022 bersih, World Circuits, live `GTCM` minimap, 21 kamera TV F1 (termasuk Fairmont Tunnel) + 4 scenic menu | 🧪 Tes awal 1 lap OK (perlu tes lanjutan penuh: multi-lap, B-Spec, & Replay TV) |
 
 ---
 
