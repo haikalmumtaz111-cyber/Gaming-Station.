@@ -1,6 +1,6 @@
 # Katalog Mod Pilihan — GT4 SpecII Revisited
 
-Daftar mod pilihan yang telah dicek kompatibilitasnya untuk **GT4 SpecII Revisited `v1.1.1`** dari [gtmods.site/mod-manager](https://gtmods.site/mod-manager).
+Daftar mod pilihan yang telah dicek kompatibilitasnya untuk **GT4 SpecII Revisited (`v1.1.1` / `v1.2.0-rc1`)** dari [gtmods.site/mod-manager](https://gtmods.site/mod-manager).
 
 ## Cara Pasang Mod (`.zip`)
 
@@ -78,7 +78,20 @@ Mod-mod GT3 berikut juga dicari & dipasang pada sesi ini melalui [gtmods.site/mo
 
 ---
 
-## 6. Catatan Mod HUD & Tekstur
+## 6. Koleksi Mod Sirkuit 3D Kustom — *Project Mod GT4 R by Decol*
+
+Sirkuit 3D native GT4 R-Spec (`v1.2.0-rc1`) hasil konversi *clean-room* dari mod Assetto Corsa (60 FPS stabil di Galaxy Z Fold 6, `< 32 MB` siap online, smooth kerb collision, AI Polyphony, pit stop aktif, HUD minimap `GTCM`, dan kamera live TV F1 `REP4`):
+
+> Detail teknis pipeline, Google Drive IDs, dan daftar antrean sirkuit berikutnya terdokumentasi di [`TRACK_MODDING.md`](TRACK_MODDING.md).
+
+| File Mod (`.zip`) | Nama di Game | Ukuran | Sumber AC | Fitur Utama | Status |
+|---|---|---|---|---|---|
+| `Sepang_2026_Decol_v1.3.zip` | **Sepang International Circuit 2026** | `23.6 MB` | `asw-sepang-2026-chiquifreaky` | 5.54 km, 15 tikungan, smooth kerbs, Pro AI, 6 pit box aktif, live `GTCM` minimap, 14 kamera TV F1 + 4 scenic menu | ✅ Lolos tes 10/10 & submitted ke `gtmods.site` (`decolgenz`) |
+| `Red_Bull_Ring_2021_Decol_v1.2.zip` | **Red Bull Ring** *(2021 Spielberg)* | `24.4 MB` | `acu_spielberg` | 4.32 km, 10 tikungan, 64 m elevasi, 3-loop barrier & pitwall solid, tarmac-locked AI, 6 pit box aktif, live `GTCM` minimap, 12 kamera TV F1 elevated + 4 scenic menu | ✅ Lolos tes 10/10 (siap upload `gtmods.site`) |
+
+---
+
+## 7. Catatan Mod HUD & Tekstur
 
 - Di **`v1.2.0-rc1`**, tampilan **GT7 HUD** sudah didukung dan diuji berjalan lancar di 60 FPS pada Galaxy Z Fold 6.
 - Di `gtmods.site`, tersedia juga pack **`GT4 HD HUD & UI`** (`1.7 GiB`, PCSX2 texture pack) untuk mempertajam HUD klasik bawaan GT4.

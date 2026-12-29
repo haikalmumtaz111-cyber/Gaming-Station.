@@ -34,7 +34,9 @@ Setiap game baru (baik port native maupun emulasi GameHub) disimpan rapi dalam s
 
 - [`gt4-specii-revisited/GUIDE.md`](gt4-specii-revisited/GUIDE.md) — Panduan setup, grafik (Hemat Baterai vs Malam/Ray Tracing), kontrol layar sentuh, AI/Pit Stop, Online Battle, Suspend/Resume, dan workaround bug `v1.1.1`.
 - [`gt4-specii-revisited/MODS.md`](gt4-specii-revisited/MODS.md) — Katalog mod pilihan (Sirkuit baru, WEC Hypercar, GT3, Porsche 911/992) dengan link resmi `gtmods.site`.
-- [`gt4-specii-revisited/CAR_MODDING.md`](gt4-specii-revisited/CAR_MODDING.md) — Catatan 3 cara membuat mod mobil sendiri (dari full 3D Sketchfab `.glb`, repack/kompres modpack, hingga mod teks donor `.ini`) dan checklist teknis GT4R `v1.1.1`.
+- [`gt4-specii-revisited/CAR_MODDING.md`](gt4-specii-revisited/CAR_MODDING.md) — Catatan 3 cara membuat mod mobil sendiri (dari full 3D Sketchfab `.glb`, repack/kompres modpack, hingga mod teks donor `.ini`) dan checklist teknis GT4R.
+- [`gt4-specii-revisited/TRACK_MODDING.md`](gt4-specii-revisited/TRACK_MODDING.md) — Panduan pipeline *clean-room* konversi sirkuit 3D **Assetto Corsa → GT4 R-Spec (`v1.2.0-rc1`)** (collision road/walls, AI Polyphony, pit stop, GTCM HUD minimap, kamera TV F1), kontrol replay, status sirkuit selesai (**Sepang 2026** & **Red Bull Ring 2021**), dan antrean sirkuit berikutnya.
+- [`gt4-specii-revisited/track-tools/`](gt4-specii-revisited/track-tools/) — Skrip referensi Python builder sirkuit 3D (`build_rbr_v1_2.py`) untuk dipakai ulang di proyek sirkuit berikutnya.
 - [`gt4-specii-revisited/course-recipes/`](gt4-specii-revisited/course-recipes/) — 24 file `.ini` Course Recipes (6 sirkuit × 4 waktu/cuaca), panduan lengkap, dan skrip builder Termux (`build_pack_termux.sh`).
 
 ## Catatan / Disclaimer
