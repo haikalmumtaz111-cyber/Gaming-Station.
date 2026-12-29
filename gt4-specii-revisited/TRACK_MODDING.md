@@ -117,6 +117,17 @@ Nama_Track_Decol_v1.x/
 - [ ] Semua kamera TV (`Slot 44`) berada di posisi bersih tanpa ketutup barrier/gedung (pertahankan ketinggian asli kamera di dalam terowongan).
 - [ ] Ukuran `.zip < 32 MB`, dites A-Spec + B-Spec + Pit Stop + Replay 60 FPS di HP.
 
+### Template Standar `mod.ini` & Deskripsi Rilis (`Decol / decolgenz`)
+Selalu gunakan format bilingual `[ID]` + `[EN]` dengan identitas kreator Indonesia & TikTok di setiap rilis baru (baik di dalam `mod.ini` maupun di halaman `gtmods.site`):
+
+```ini
+[mod]
+name = <Nama Sirkuit>
+version = <1.x>
+author = Decol (decolgenz, Indonesia) - AC -> GT4 R-Spec conversion; original AC track: <nama_track_ac> (<author_ac>)
+description = [ID] Mod sirkuit 3D <Nama Sirkuit> (<Negara>, <panjang> km, <n> tikungan) untuk GT4 SpecII Revisited / GT4 R-Spec: ... Dikonversi oleh kreator Indonesia: Decol (decolgenz) | TikTok: @rotiirebus_. [EN] Full 3D <Nama Sirkuit> (...) converted from Assetto Corsa: ... Original AC track: <nama_track_ac> (<author_ac>).
+```
+
 ---
 
 ## 5. Status Project & Antrean Sirkuit (*Project Mod GT4 R by Decol*)
