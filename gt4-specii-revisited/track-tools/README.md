@@ -19,6 +19,11 @@ Folder ini menyimpan skrip referensi Python dari pipeline konversi sirkuit 3D **
   - Road heightfield rapat (`STEP 1.6m`, `43.718` tris) ketat dari permukaan jalan (`TARMAC/GRIP/MEDIOG/PITLANE/OFFTRACK`) tanpa gangguan kerb maupun atap Fairmont Tunnel.
   - **Global all-pairs checkpoint de-crosser & smooth pit-entry fan (`cp[288..291]`):** terverifikasi `0` all-pairs checkpoint crossings & `0` multi-hits sepanjang `fast_lane.ai` (anti bow-tie di Anthony Noghes & anti overlap ke Swimming Pool) serta `0 drops` di seluruh 5 jalur AI (`6, 1, 2, 3, 4`).
   - Hairpin-tuned AI (`step_fine 3.0m`, `minR 9.5m`, `brake_adjust +20` untuk tikungan `< 28m` seperti Loews & Rascasse), 208 sponsor lama disembunyikan sesuai `ext_config` Pyyer agar `sponsors2022.kn5` bersih, *culling* `KSLAYER4/5` + 35 tile `250m`, `category = circuit` (World Circuits), dan 21 kamera TV F1 resmi (mempertahankan tinggi asli 2 kamera Fairmont Tunnel).
+- [`build_monza_v1_0.py`](build_monza_v1_0.py) — Skrip produksi **Autodromo Nazionale Monza 2025 Raceday (`v1.0`)** untuk sirkuit *high-speed* dengan banyak segmen tembok & shader `ksMultilayer`:
+  - Ekstraksi 3-loop tembok solid (`outer`, `inner`, `pitwall island`) via *flood-fill* + *marching-squares* sub-piksel + *Douglas-Peucker* dari `2_2025.kn5` (`0` wall crossing pada seluruh 4 jalur AI terkompilasi & `signed_area` terverifikasi).
+  - Road heightfield `STEP 2.6m` (`56.940` tris) memakai `cKDTree` cepat untuk `402k` tris laser-scanned `MONZA-ASPH` + *barycentric hash* area runoff/pit (tanpa kerb bounce, `fast_lane_on_pit = 0`).
+  - Baking tekstur `ksMultilayer_fresnel_nm` (`grass-shader`: `txDiffuse × txMask × txDetailR/G/B`) agar rumput taman Monza tampil hijau realistis (bukan putih), strip otomatis `AC_CREW` (`421k` tris) & `ksGrass` (`1,04M` tris), override skin `Raceday`, `102` tile `250m`, dan kompresi `768/384px` (`16.7 MB` `.zip`).
+  - High-speed chicane-tuned AI (`0 drops`, `0` off-tarmac straight, `0` wall crossing termasuk sub-divisi arc apex Lesmo 1, `brake_adjust +20` untuk tikungan `< 32m`), `0` all-pairs crossings & `0` multi-hits pada `360` checkpoint, 6 pit box aktif, `GTCM` minimap, 17 kamera TV F1 elevated + 4 scenic cams.
 
 ## Prasyarat Jalankan di Lingkungan Baru
 
