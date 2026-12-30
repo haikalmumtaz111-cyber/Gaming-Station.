@@ -97,7 +97,9 @@ Sirkuit 3D native GT4 R-Spec (`v1.2.0-rc1`) hasil konversi *clean-room* dari mod
 
 ## 7. Custom HUD Mod Series & Fork `GT4 R-Spec Offline` — *Project Mod GT4 R by Decol*
 
-Selain mod mobil & sirkuit 3D, target garapan proyek diperluas ke **Custom HUD Mods** (memanfaatkan sistem resmi `huds/<nama>/hud.ini` di build pasca-`v1.2.0`) dan **fork Android side-by-side** (`GT4 R-Spec Offline`):
+Selain mod mobil & sirkuit 3D, target garapan proyek diperluas ke **Custom HUD Mods** (memanfaatkan sistem resmi `huds/<nama>/hud.ini` di build pasca-`v1.2.0`) dan **fork Android side-by-side** (`GT4 R-Spec Offline`).
+
+> Detail teknis ekstensi engine, riwayat versi `v1.0`→`v2.2`, hasil tes Spa, dan *backlog* `v2.3` terdokumentasi lengkap di [`HUD_MODDING.md`](HUD_MODDING.md) (skrip builder: [`hud-tools/build_f1_hud_v2_2.py`](hud-tools/build_f1_hud_v2_2.py)).
 
 ### A. Koleksi Custom HUD Mods (`Settings → Display → Race display`)
 | File Mod (`.zip`) | Nama di Game | Ukuran | Gaya & Fitur Utama | Status |
