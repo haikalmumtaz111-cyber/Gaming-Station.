@@ -1,8 +1,8 @@
 """Clean-Room Builder for Sepang International Circuit 2026:
-  1) Sepang_2026_Decol_v1.4.zip       (Day + 5-Variant Cinematic REP4 + 2D Grandstand Crowd)
-  2) Sepang_2026_Night_Decol_v1.0.zip (Night Native: Full 0x1C00 Night Env0 + Clean-Room Starry
-     Night Sky Dome + 163-Floodlight Per-Vertex Lighting + Emissive Towers/Grandstands/Pits/
-     Jumbotrons + Floodlight Coronas + 5-Variant Cinematic REP4 + Night-Lit Crowd)
+  1) Sepang_2026_Decol_v1.5.zip       (Day + v2 3D-Raycasted Gimbal-Smoothed 5-Variant REP4 + 2D Crowd)
+  2) Sepang_2026_Night_Decol_v1.1.zip (Night Native Velvety Midnight: Full 0x1C00 Night Env0 + Clean-Room
+     Starry Night Sky Dome + 313-Source Per-Vertex Floodlight Lighting + Emissive Towers/Grandstands/Pits/
+     Jumbotrons + Floodlight Coronas + v2 3D-Raycasted 5-Variant REP4 + Night-Lit Crowd)
 
 Reuses 100% of Sepang_2026_Decol_v1.3's battle-tested RNW4 road/kerb/walls/checkpoints,
 Pro AI + 6 pit boxes (.crs.ad), and GTCM HUD minimap at exact SHIFT_Y = 78.668m.
@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
-from rep4_cinematic import build_5variant_rep4, parse_rnw4_geometry, verify_rep4_binary
+from rep4_cinematic import build_5variant_rep4, extract_occluder_triangles, parse_rnw4_geometry, verify_rep4_binary
 
 GT4TOOL = os.environ.get("GT4TOOL", "/tmp/gt4r_bin/gt4-specii-v1.2.0-rc1-linux-x86_64/bin/gt4tool")
 SCR = os.environ.get(
@@ -93,12 +93,7 @@ def make_minimal_env0():
 
 
 def make_night_env0():
-    """Clean-room full 0x1C00-byte GT4 Night Env0 block per docs/formats/course.md.
-
-    Enables bit 15 (0x8000) night timezone -> all cars switch headlights/taillights ON,
-    brake disc glow (+0x4C), headlamp pool (+0x58), overhead stadium car lighting,
-    rich tropical midnight-blue atmospheric fog, and crisp car lamp glows (+0x1794).
-    """
+    """Clean-room full 0x1C00-byte GT4 Night Env0 block per docs/formats/course.md (v1.1 velvety midnight)."""
     e = bytearray(0x1C00)
     e[0:4] = b"Env0"
     put_u32(e, 0x04, 0x26E2C0)
@@ -113,33 +108,33 @@ def make_night_env0():
     put_f32(e, 0x38, 2.0)     # picture scale (exact match with gt4tool COLOR_0 division!)
     put_f32(e, 0x3C, 1.0)     # pre-car scenery scale (1.0 like Route 5 Night!)
     put_f32(e, 0x40, 1.0)
-    put_f32(e, 0x4C, 0.65)    # brake disc glow gain (glowing hot red-orange discs!)
+    put_f32(e, 0x4C, 0.70)    # brake disc glow gain (glowing hot red-orange discs!)
     put_f32(e, 0x54, 220.0)   # car nearest LOD threshold
-    put_f32(e, 0x58, 1.35)    # headlamp pool strength on track ahead of cars
+    put_f32(e, 0x58, 1.45)    # headlamp pool strength on track ahead of cars
 
-    # Main atmospheric fog: deep tropical Sepang midnight blue
-    fog_rgb = (0.036, 0.048, 0.088)
+    # Main atmospheric fog: deep velvety tropical Sepang midnight blue (v1.1 deeper contrast!)
+    fog_rgb = (0.013, 0.019, 0.040)
     for k, v in enumerate(fog_rgb):
         put_f32(e, 0x60 + 4 * k, v)
     put_f32(e, 0x6C, 1.0)
-    put_f32(e, 0x70, 260.0)   # fog distance A (m)
-    put_f32(e, 0x74, 0.56)    # minimum visibility b (keeps distant grandstands/floodlights visible)
+    put_f32(e, 0x70, 280.0)   # fog distance A (m)
+    put_f32(e, 0x74, 0.62)    # minimum visibility b (keeps distant floodlight coronas & grandstands crisp)
 
-    # Car light 0 (+0xD0): overhead Sepang stadium floodlight illumination on car bodies
+    # Car light 0 (+0xD0): high-contrast Sepang stadium floodlight illumination on car bodies
     car_dir = (0.20, 0.94, -0.25, 1.0)
-    car_amb = (0.30, 0.34, 0.42, 1.0)
-    car_dif = (0.88, 0.89, 0.88, 1.0)
-    car_spc = (1.00, 0.98, 0.94, 1.0)
+    car_amb = (0.18, 0.21, 0.28, 1.0)
+    car_dif = (0.82, 0.83, 0.82, 1.0)
+    car_spc = (1.05, 1.02, 0.96, 1.0)
     for k, v in enumerate(car_dir): put_f32(e, 0xD0 + 4 * k, v)
     for k, v in enumerate(car_amb): put_f32(e, 0xE0 + 4 * k, v)
     for k, v in enumerate(car_dif): put_f32(e, 0xF0 + 4 * k, v)
     for k, v in enumerate(car_spc): put_f32(e, 0x100 + 4 * k, v)
 
-    # Tire smoke / dust kinds (+0x4D0 + 0x44*i): subtle cool night tones so smoke isn't blown out
+    # Tire smoke / dust kinds (+0x4D0 + 0x44*i): darkened night tones so gravel/lockup clouds blend naturally
     for i in range(6):
         o = 0x4D0 + 0x44 * i
-        put_f32(e, o + 0, 0.35); put_f32(e, o + 4, 0.38); put_f32(e, o + 8, 0.45)
-        put_f32(e, o + 12, 0.55)
+        put_f32(e, o + 0, 0.16); put_f32(e, o + 4, 0.18); put_f32(e, o + 8, 0.23)
+        put_f32(e, o + 12, 0.42)
         put_f32(e, o + 16, 0.5); put_f32(e, o + 20, 1.5)
     put_i32(e, 0x914, 1)      # smoke divisor W
     put_i32(e, 0x918, 0x44)   # normal alpha blend
@@ -612,23 +607,23 @@ def make_night_sky_png(for_reflection=False):
     elev = 90.0 - v * 112.0  # degrees: +90 down to -22, shape (H, W)
     az = u * 2.0 * math.pi
 
-    # Base vertical night sky gradient
+    # Base vertical night sky gradient (v1.1 velvety deep midnight)
     t_zen = np.clip(elev / 90.0, 0.0, 1.0)[:, :, None]
-    # Deep indigo zenith -> slate navy mid-sky -> warm-cool tropical horizon glow
-    c_zen = np.array([4.0, 7.0, 19.0], dtype=np.float32)
-    c_mid = np.array([10.0, 16.0, 36.0], dtype=np.float32)
-    c_hor = np.array([25.0, 30.0, 49.0], dtype=np.float32)
-    c_gnd = np.array([9.0, 12.0, 22.0], dtype=np.float32)
+    # Deep velvety midnight zenith -> dark indigo mid-sky -> rich deep navy horizon
+    c_zen = np.array([2.0, 4.0, 12.0], dtype=np.float32)
+    c_mid = np.array([5.0, 9.0, 22.0], dtype=np.float32)
+    c_hor = np.array([12.0, 16.0, 30.0], dtype=np.float32)
+    c_gnd = np.array([4.0, 6.0, 14.0], dtype=np.float32)
 
     sky_up = c_hor * (1.0 - t_zen) ** 2.2 + c_mid * (2.0 * t_zen * (1.0 - t_zen)) + c_zen * (t_zen ** 0.85)
     t_below = np.clip(-elev / 12.0, 0.0, 1.0)[:, :, None]
     img = np.where(elev[:, :, None] >= 0.0, sky_up, c_hor * (1.0 - t_below) + c_gnd * t_below).astype(np.float32)
 
-    # Subtle tropical Kuala Lumpur / Sepang stadium light-pollution domes along horizon
+    # Subtle tropical Kuala Lumpur / Sepang stadium light-pollution domes along horizon (toned down for crisp contrast)
     for az_deg, width_deg, strength, col in [
-        (35.0, 48.0, 1.0, (44.0, 33.0, 28.0)),
-        (165.0, 55.0, 0.85, (38.0, 30.0, 32.0)),
-        (290.0, 42.0, 0.70, (32.0, 28.0, 36.0)),
+        (35.0, 48.0, 1.0, (24.0, 19.0, 18.0)),
+        (165.0, 55.0, 0.85, (20.0, 16.0, 18.0)),
+        (290.0, 42.0, 0.70, (18.0, 15.0, 20.0)),
     ]:
         da = np.abs(((u * 360.0 - az_deg + 180.0) % 360.0) - 180.0)
         h_band = np.exp(-((elev - 2.0) / 11.0) ** 2) * np.exp(-((da / width_deg) ** 2))
@@ -641,7 +636,7 @@ def make_night_sky_png(for_reflection=False):
         + 0.20 * np.cos(az * 13.0 + 2.1 - 0.09 * elev) * np.cos(elev * 0.35 + 1.1)
     )
     cloud_mask = np.clip((cloud - 0.15) * 1.4, 0.0, 1.0) * np.clip((elev - 4.0) / 18.0, 0.0, 1.0) * np.clip((78.0 - elev) / 35.0, 0.0, 1.0)
-    img += cloud_mask[:, :, None] * np.array([11.0, 14.0, 24.0], dtype=np.float32)
+    img += cloud_mask[:, :, None] * np.array([7.0, 9.0, 16.0], dtype=np.float32)
 
     # Glowing Moon + soft lunar halo (elev +31°, azimuth 215°)
     moon_az, moon_el = 215.0, 31.0
@@ -984,22 +979,22 @@ def compute_night_colors(pos_ac, nrm, mat_name_low, mesh_name_low, lights_xyz, l
     is_crowd = "crowd" in mesh_name_low
 
     if is_far:
-        amb = np.array([0.055, 0.068, 0.115], dtype=np.float32)
+        amb = np.array([0.026, 0.034, 0.062], dtype=np.float32)
     elif is_road:
-        amb = np.array([0.135, 0.155, 0.220], dtype=np.float32)
+        amb = np.array([0.080, 0.094, 0.138], dtype=np.float32)
     elif is_crowd:
-        amb = np.array([0.22, 0.23, 0.28], dtype=np.float32)
+        amb = np.array([0.110, 0.120, 0.160], dtype=np.float32)
     else:
-        amb = np.array([0.105, 0.125, 0.195], dtype=np.float32)
+        amb = np.array([0.052, 0.064, 0.102], dtype=np.float32)
 
-    # Subtle track-corridor stadium ambient spill so asphalt/kerbs remain razor-clear even in darker sectors
+    # Subtle track-corridor stadium ambient spill so asphalt/kerbs remain crisp while keeping dark/lit contrast dramatic
     d_trk, _ = track_tree.query(pos_ac[:, [0, 2]])
     if is_road:
-        spill = np.clip(1.0 - d_trk / 26.0, 0.0, 1.0).astype(np.float32) * 0.18
+        spill = np.clip(1.0 - d_trk / 24.0, 0.0, 1.0).astype(np.float32) * 0.12
     else:
-        spill = np.clip(1.0 - d_trk / 38.0, 0.0, 1.0).astype(np.float32) * (0.04 if is_far else 0.10)
+        spill = np.clip(1.0 - d_trk / 34.0, 0.0, 1.0).astype(np.float32) * (0.025 if is_far else 0.065)
 
-    # Evaluate all ~200 Sepang floodlights in chunked NumPy for blazing speed & low RAM
+    # Evaluate all ~313 Sepang floodlights in chunked NumPy for blazing speed & low RAM
     nlen = np.linalg.norm(nrm, axis=1, keepdims=True)
     nu = np.where(nlen > 1e-5, nrm / np.maximum(nlen, 1e-6), np.array([[0.0, 1.0, 0.0]])).astype(np.float32)
 
@@ -1024,11 +1019,11 @@ def compute_night_colors(pos_ac, nrm, mat_name_low, mesh_name_low, lights_xyz, l
         acc[s0:s1] = np.sum(att * wrap * L_str[None, :], axis=1)
 
     # Soft tone-mapping curve (1 - exp(-k*x)) prevents harsh clipping under dense grandstand banks
-    lit = (1.0 - np.exp(-acc * 0.78)) * (0.45 if is_far else (0.76 if is_crowd else 0.74))
-    # Warm stadium white-gold tint for floodlight pools + cool midnight ambient
+    lit = (1.0 - np.exp(-acc * 0.82)) * (0.40 if is_far else (0.82 if is_crowd else 0.78))
+    # Warm stadium white-gold tint for floodlight pools + deep midnight ambient
     rgb = amb[None, :] + (spill[:, None] + lit[:, None]) * np.array([[1.00, 0.94, 0.83]], dtype=np.float32)
-    # Give grandstands/barriers/crowd subtle crispness cap
-    rgb = np.clip(rgb, 0.03, 0.94)
+    # Give grandstands/barriers/crowd crispness cap while allowing hills/foliage to stay deep velvety dark
+    rgb = np.clip(rgb, 0.022, 0.94)
     col[:, 0:3] = np.round(rgb * 255.0).astype(np.uint8)
     return col
 
@@ -1430,30 +1425,20 @@ def main():
     crowd_texs = {"crowd_sepang.png": crowd_png}
     crowd_mats = [{"name": "crowd_sepang", "shader": "CROWD_MASK", "blend": 0, "alpha": 1, "props": {}, "maps": {"txDiffuse": "crowd_sepang.png"}}]
 
-    # Compute obstacle bounding boxes (in RNW4 coords!) for grandstands & pit building so REP4 cameras stay 100% clear
-    obstacle_boxes = []
-    for m in m_mesh:
-        nl = m["name"].lower()
-        if any(k in nl for k in ("sepang_grandstand_", "sepang_pitlane_building", "sep_s_stadium", "sep_circuit_stadium")):
-            p_rnw = np.column_stack([-m["pos"][:, 0], m["pos"][:, 1] + SHIFT_Y, -m["pos"][:, 2]])
-            obstacle_boxes.append((
-                float(p_rnw[:, 0].min()), float(p_rnw[:, 0].max()),
-                float(p_rnw[:, 1].min()), float(p_rnw[:, 1].max()),
-                float(p_rnw[:, 2].min()), float(p_rnw[:, 2].max()),
-            ))
-    print(f"OBSTACLE BOXES: registered {len(obstacle_boxes)} grandstand/pit boxes for REP4 clearance")
+    # Extract exact 3D occluder triangles (roofs, pit building, hills, barriers, catchfences) for v2 REP4 raycaster
+    occ_tris = extract_occluder_triangles([("main", m_tex, m_mat, m_mesh), ("vallas", v_tex, v_mat, v_mesh)], SHIFT_Y)
 
-    # ---- Build 5-Variant Cinematic REP4 (Day & Night) ----
+    # ---- Build 5-Variant Cinematic REP4 v2 (3D-Raycasted + Gimbal-Smoothed, Day & Night) ----
     cams_ini = f"{AC_DIR}/data/cameras.ini"
-    rep4_day, rep4_day_info = build_5variant_rep4(rnw4_bytes, cams_ini, SHIFT_Y, obstacle_boxes=obstacle_boxes, is_night=False)
-    rep4_night, rep4_night_info = build_5variant_rep4(rnw4_bytes, cams_ini, SHIFT_Y, obstacle_boxes=obstacle_boxes, is_night=True)
+    rep4_day, rep4_day_info = build_5variant_rep4(rnw4_bytes, cams_ini, SHIFT_Y, occluder_tris=occ_tris, is_night=False)
+    rep4_night, rep4_night_info = build_5variant_rep4(rnw4_bytes, cams_ini, SHIFT_Y, occluder_tris=occ_tris, is_night=True)
     print(f"REP4 5-VARIANT DAY:   {rep4_day_info}")
     print(f"REP4 5-VARIANT NIGHT: {rep4_night_info}")
 
     # =========================================================================
-    # BUILD 1: Sepang_2026_Decol_v1.4.zip (Day + 5-Variant REP4 + Crowd)
+    # BUILD 1: Sepang_2026_Decol_v1.5.zip (Day + v2 Raycasted/Smoothed REP4 + Crowd)
     # =========================================================================
-    print("\n=== BUILD 1: Sepang 2026 Day v1.4 ===")
+    print("\n=== BUILD 1: Sepang 2026 Day v1.5 ===")
     day_env0 = make_minimal_env0()
     day_sources = [
         ("main", m_tex, m_mat, m_mesh),
@@ -1475,15 +1460,15 @@ def main():
 
     day_mod_ini = """[mod]
 name = Sepang International Circuit 2026
-version = 1.4
+version = 1.5
 author = Decol (decolgenz, Indonesia) - AC -> GT4 R-Spec conversion; original AC track by CHiQuiFReaKy
-description = [ID] Mod sirkuit 3D Sepang International Circuit 2026 v1.4 (Malaysia, 5.54 km, 15 tikungan) untuk GT4 SpecII Revisited / GT4 R-Spec: 60 FPS Android Vulkan, smooth kerbs, Pro AI, pit stop aktif (6 box), live GTCM HUD minimap, PENONTON 2D RINGAN di seluruh 5 tribun utama (Main Grandstand, K1, Tower/F), dan upgrade KAMERA REPLAY 5 VARIAN LAP SINEMATIK (Lap 1 F1 TV Broadcast, Lap 2 Aerial/Drone & Crane, Lap 3 GTWC Low-Kerb + Roll, Lap 4 WEC Telephoto Bokeh DOF, Lap 5 Apex Sniper & Chase Mix) + 4 scenic menu shots. Dikonversi oleh kreator Indonesia: Decol (decolgenz) | TikTok: @rotiirebus_. [EN] Full 3D Sepang International Circuit v1.4 (Malaysia, 5.54 km clockwise): lightweight 2D spectators across all 5 grandstands, all-new 5-Variant Cinematic Replay Camera system (F1 TV / Aerial Drone-Crane / GTWC Low-Kerb + Roll / WEC Telephoto DOF Bokeh / Apex Sniper Mix, 104 shots), live GTCM HUD minimap, Polyphony pro-braking AI, working 6-box pit stops, and watertight smooth kerbs. Original AC track by CHiQuiFReaKy.
+description = [ID] Mod sirkuit 3D Sepang International Circuit 2026 v1.5 (Malaysia, 5.54 km, 15 tikungan) untuk GT4 SpecII Revisited / GT4 R-Spec: 60 FPS Android Vulkan, smooth kerbs, Pro AI, pit stop aktif (6 box), live GTCM HUD minimap, PENONTON 2D RINGAN di seluruh 5 tribun utama (Main Grandstand, K1, Tower/F), dan upgrade KAMERA REPLAY 5 VARIAN LAP SINEMATIK v2 (3D-raycasted bebas atap/tembok/pagar + gimbal-smoothed anti-ngegujlak: Lap 1 F1 TV Broadcast, Lap 2 Aerial/Drone & Crane, Lap 3 GTWC Low-Kerb + Roll, Lap 4 WEC Telephoto Bokeh DOF, Lap 5 Apex Sniper & Chase Mix) + 4 scenic menu shots. Dikonversi oleh kreator Indonesia: Decol (decolgenz) | TikTok: @rotiirebus_. [EN] Full 3D Sepang International Circuit v1.5 (Malaysia, 5.54 km clockwise): lightweight 2D spectators across all 5 grandstands, upgraded v2 3D-raycasted & gimbal-smoothed 5-Variant Cinematic Replay Cameras (zero occluded shots, zero camera jumps across F1 TV / Aerial Drone-Crane / GTWC Low-Kerb + Roll / WEC Telephoto DOF Bokeh / Apex Sniper Mix), live GTCM HUD minimap, Polyphony pro-braking AI, working 6-box pit stops, and watertight smooth kerbs. Original AC track by CHiQuiFReaKy.
 """
     day_course_ini = """[course]
 name = Sepang International Circuit
 short_name = Sepang
 category = circuit
-description = Sepang International Circuit in Malaysia (5.54 km, 15 turns, clockwise). v1.4 with 5-variant cinematic replay cameras, populated grandstands, live HUD minimap, pro-braking AI, and working pit stops.
+description = Sepang International Circuit in Malaysia (5.54 km, 15 turns, clockwise). v1.5 with 3D-raycasted gimbal-smoothed 5-variant cinematic replay cameras, populated grandstands, live HUD minimap, pro-braking AI, and working pit stops.
 cars = 6
 surface = tarmac
 height = 22
@@ -1498,8 +1483,8 @@ photo = pictures/sepang_photo.png
 map = pictures/sepang_map.png
 thumb = pictures/sepang_thumb.png
 """
-    day_zip = f"{OUT_DIR}/Sepang_2026_Decol_v1.4.zip"
-    build_zip_mod(day_zip, "Sepang_2026_Decol_v1.4", {
+    day_zip = f"{OUT_DIR}/Sepang_2026_Decol_v1.5.zip"
+    build_zip_mod(day_zip, "Sepang_2026_Decol_v1.5", {
         "mod.ini": day_mod_ini.encode("utf-8"),
         "courses/sepang_2026.ini": day_course_ini.encode("utf-8"),
         "data/sepang_2026.crs": day_crs,
@@ -1510,9 +1495,9 @@ thumb = pictures/sepang_thumb.png
     })
 
     # =========================================================================
-    # BUILD 2: Sepang_2026_Night_Decol_v1.0.zip (Native Night + 163 Floodlights)
+    # BUILD 2: Sepang_2026_Night_Decol_v1.1.zip (Native Night + Velvety Midnight + v2 REP4)
     # =========================================================================
-    print("\n=== BUILD 2: Sepang 2026 Night v1.0 ===")
+    print("\n=== BUILD 2: Sepang 2026 Night v1.1 ===")
     ext_lights = parse_ext_config_lights(f"{AC_DIR}/extension/ext_config.ini")
     head_clusters = extract_light_head_clusters(m_mesh, min_sep=12.0)
 
@@ -1566,15 +1551,15 @@ thumb = pictures/sepang_thumb.png
 
     night_mod_ini = """[mod]
 name = Sepang International Circuit 2026 Night
-version = 1.0
+version = 1.1
 author = Decol (decolgenz, Indonesia) - AC -> GT4 R-Spec native night conversion; original AC track by CHiQuiFReaKy
-description = [ID] Mod sirkuit 3D Sepang International Circuit 2026 NIGHT (Mode Malam Native, Malaysia, 5.54 km, 15 tikungan) untuk GT4 SpecII Revisited / GT4 R-Spec: pencahayaan malam NATIVE Env0 (tanpa overlay gelap darkness, lampu depan/rem/cakram & api knalpot mobil otomatis menyala), skybox malam berbintang + bulan + refleksi lampu stadion, 163+ titik lampu sorot asli Sepang di-bake ke aspal/tribun/penonton, lampu menara + atap tribun + pit + 18 layar jumbotron menyala terang dengan corona halo, PENONTON 2D RINGAN di 5 tribun, dan KAMERA REPLAY 5 VARIAN LAP SINEMATIK (F1 TV / Aerial Drone-Crane / GTWC Low-Kerb + Roll / WEC Telephoto Bokeh DOF / Apex Sniper Mix). 60 FPS Android Vulkan & < 32 MB siap online. Dikonversi oleh kreator Indonesia: Decol (decolgenz) | TikTok: @rotiirebus_. [EN] Full 3D Sepang International Circuit 2026 NIGHT (Native Night Edition, Malaysia, 5.54 km): true native GT4 Night Env0 (automatic headlights, glowing brake discs, night fog & stadium reflections, zero darkness overlay artifacts), clean-room starry tropical night sky dome, 163+ real Sepang floodlights baked per-vertex across track & grandstands, glowing floodlight towers/roofs/pits/18 jumbotrons with glow coronas, populated 2D grandstands, 5-Variant Cinematic Replay Cameras (104 shots), Pro AI, 6 working pit boxes, and live GTCM HUD minimap. Original AC track by CHiQuiFReaKy.
+description = [ID] Mod sirkuit 3D Sepang International Circuit 2026 NIGHT v1.1 (Mode Malam Native Velvety Midnight, Malaysia, 5.54 km, 15 tikungan) untuk GT4 SpecII Revisited / GT4 R-Spec: pencahayaan malam NATIVE Env0 yang lebih pekat & kontras tinggi (langit/kabut midnight lebih dalam, bukit/rumput gelap agar sorotan 313 sumber lampu stadion makin menyala, asap ban/debu malam natural, lampu depan/rem/cakram & api knalpot otomatis menyala), skybox malam berbintang + bulan + refleksi lampu stadion, menara + atap tribun Lotus + pit + 18 jumbotron menyala terang dengan corona halo, PENONTON 2D RINGAN di 5 tribun, dan KAMERA REPLAY 5 VARIAN LAP SINEMATIK v2 (3D-raycasted bebas atap/tembok/pagar + gimbal-smoothed anti-ngegujlak). 60 FPS Android Vulkan & < 32 MB siap online. Dikonversi oleh kreator Indonesia: Decol (decolgenz) | TikTok: @rotiirebus_. [EN] Full 3D Sepang International Circuit 2026 NIGHT v1.1 (Native Velvety Midnight Edition, Malaysia, 5.54 km): deepened native GT4 Night Env0 with sharper floodlight-vs-ambient contrast, darker night sky/fog and tire smoke, automatic headlights/brake disc glow/headlamp pools, clean-room starry tropical night sky dome, 313 Sepang floodlight sources baked per-vertex across track & grandstands, glowing floodlight towers/Lotus roofs/pits/18 jumbotrons with glow coronas, populated 2D grandstands, upgraded v2 3D-raycasted & gimbal-smoothed 5-Variant Cinematic Replay Cameras, Pro AI, 6 working pit boxes, and live GTCM HUD minimap. Original AC track by CHiQuiFReaKy.
 """
     night_course_ini = """[course]
 name = Sepang International Circuit Night
 short_name = Sepang Night
 category = circuit
-description = Sepang International Circuit 2026 Night Race (Malaysia, 5.54 km, 15 turns). Native night lighting with 163+ floodlights, starry night skybox, glowing grandstands & jumbotrons, populated stands, and 5-variant cinematic replay cameras.
+description = Sepang International Circuit 2026 Night Race v1.1 (Malaysia, 5.54 km, 15 turns). Velvety midnight native night lighting with 313 floodlight sources, starry night skybox, glowing grandstands & jumbotrons, populated stands, and v2 3D-raycasted gimbal-smoothed 5-variant cinematic replay cameras.
 cars = 6
 surface = tarmac
 height = 22
@@ -1593,8 +1578,8 @@ photo = pictures/sepang_night_photo.png
 map = pictures/sepang_map.png
 thumb = pictures/sepang_night_thumb.png
 """
-    night_zip = f"{OUT_DIR}/Sepang_2026_Night_Decol_v1.0.zip"
-    build_zip_mod(night_zip, "Sepang_2026_Night_Decol_v1.0", {
+    night_zip = f"{OUT_DIR}/Sepang_2026_Night_Decol_v1.1.zip"
+    build_zip_mod(night_zip, "Sepang_2026_Night_Decol_v1.1", {
         "mod.ini": night_mod_ini.encode("utf-8"),
         "courses/sepang_2026_night.ini": night_course_ini.encode("utf-8"),
         "data/sepang_2026_night.crs": night_crs,
@@ -1604,7 +1589,7 @@ thumb = pictures/sepang_night_thumb.png
         "pictures/sepang_map.png": pic_map,
     })
 
-    print("\n=== ALL SEPANG OPTION B BUILDS COMPLETE & VERIFIED! ===")
+    print("\n=== ALL SEPANG DAY v1.5 + NIGHT v1.1 BUILDS COMPLETE & VERIFIED! ===")
 
 
 if __name__ == "__main__":
