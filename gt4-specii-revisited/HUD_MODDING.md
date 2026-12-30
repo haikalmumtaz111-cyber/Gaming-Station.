@@ -14,7 +14,7 @@ Untuk fitur modern bergaya **F1 2026** (font HD kustom, leaderboard 2-kolom deng
 - **Package ID:** `org.gt4revisited.gt4r.specii.offline` *(label **GT4 R-Spec Offline**, terpasang berdampingan tanpa bentrok dengan GT4 R-Spec resmi)*
 - **Commit engine terbaru:** `f59f6ff` *(Build GitHub Actions `offline-latest`, `GT4-R-Spec-Offline-arm64.apk`, Drive ID `1AEMi8aPFq1BXaUyznDLvrgNwMxgy10Rb`)*
 
-> **Catatan Instalasi APK:** Build CI saat ini memakai *debug keystore* baru setiap kali compile di GitHub Actions, sehingga update APK `GT4 R-Spec Offline` perlu **uninstall versi Offline lama terlebih dahulu** sebelum menginstal APK baru. (Menambahkan *fixed signing keystore* di CI sudah masuk daftar *backlog*.)
+> **Catatan Instalasi APK:** Build CI saat ini memakai *debug keystore* baru setiap kali compile di GitHub Actions, sehingga update APK `GT4 R-Spec Offline` perlu **uninstall versi Offline lama terlebih dahulu** sebelum menginstal APK baru. Detail lengkap alur fork, AI grip `+20%`, compile `offline-android.yml`, dan rencana *fixed signing keystore* ada di [`FORK_AND_BUILD.md`](FORK_AND_BUILD.md).
 
 ---
 
