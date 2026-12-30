@@ -11,10 +11,10 @@ GT4 R-Spec mendukung **Custom Mod HUDs** berbasis deklaratif (`huds/<nama>/hud.i
 Untuk fitur modern bergaya **F1 2026** (font HD kustom, leaderboard 2-kolom dengan logo ban & Fastest Lap ungu + tab stopwatch, 3-sektor real-time, simulasi baterai ERS 6-state, banner jarak `OVERTAKE` / `S MODE`, dan minimap pita trek berputar dinamis), digunakan fork Android side-by-side:
 
 - **Repo fork:** `haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline`
-- **Package ID:** `org.gt4revisited.gt4r.specii.offline` *(label **GT4 R-Spec Offline**, terpasang berdampingan tanpa bentrok dengan GT4 R-Spec resmi)*
-- **Commit engine terbaru:** `f59f6ff` *(Build GitHub Actions `offline-latest`, `GT4-R-Spec-Offline-arm64.apk`, Drive ID `1AEMi8aPFq1BXaUyznDLvrgNwMxgy10Rb`)*
+- **Package ID:** `org.gt4revisited.gt4r.specii.offline` *(label **GT4 D-Spec 7**, terpasang berdampingan tanpa bentrok dengan GT4 R-Spec resmi)*
+- **Commit engine terbaru:** `6741c90` *(Build GitHub Actions `offline-latest`, `GT4-D-Spec-7-arm64.apk`, `37 MB`, signed Release, Drive ID **`151ddfgXEDnzETrIukzhfe3j54KkxrSiL`**)*
 
-> **Catatan Instalasi APK:** Build CI saat ini memakai *debug keystore* baru setiap kali compile di GitHub Actions, sehingga update APK `GT4 R-Spec Offline` perlu **uninstall versi Offline lama terlebih dahulu** sebelum menginstal APK baru. Detail lengkap alur fork, AI grip `+20%`, compile `offline-android.yml`, dan rencana *fixed signing keystore* ada di [`FORK_AND_BUILD.md`](FORK_AND_BUILD.md).
+> **Catatan Instalasi APK:** Sejak commit `6741c90`, CI memakai **permanent Release signing keystore** (GitHub Secrets). Cukup uninstall 1× dari build debug `GT4 R-Spec Offline` lama; semua update **`GT4 D-Spec 7`** berikutnya bisa langsung ditimpa (*Update*). Detail lengkap ada di [`FORK_AND_BUILD.md`](FORK_AND_BUILD.md).
 
 ---
 
@@ -119,6 +119,6 @@ F1_TV_Broadcast_HUD_Decol/
 - [ ] **Alignment vertikal banner & strip ERS:** naikkan posisi teks di dalam `OVERTAKE XXXM` / `XXXM S MODE` ~2 px ke tengah kapsul dan perbesar sedikit font pada strip status ERS.
 - [ ] **Indikator keausan ban kustom ala F1** di kanan atas (menunggu referensi desain pilihan user).
 - [ ] **Opsi 2 Fuel-pod** (cadangan alternatif bila suatu saat ingin mengganti pod kiri `BATT %` ke `FUEL %`).
-- [ ] **Fixed signing keystore di GitHub Actions** agar update APK `GT4 R-Spec Offline` selanjutnya bisa langsung ditimpa (*Update*) tanpa uninstall.
-- [ ] **Lokalisasi Bahasa Indonesia** untuk seluruh menu `GT4 R-Spec` (toggle `Indonesia / English`).
+- [x] **Fixed signing keystore di GitHub Actions** agar update APK `GT4 D-Spec 7` selanjutnya bisa langsung ditimpa (*Update*) tanpa uninstall (`6741c90`).
+- [x] **Lokalisasi Bahasa Indonesia ↔ English** untuk seluruh menu `GT4 D-Spec 7` (`6741c90`).
 - [ ] **HUD Seri Berikutnya:** `GT3 ACC HUD by Decol` dan `WEC Endurance HUD by Decol`.

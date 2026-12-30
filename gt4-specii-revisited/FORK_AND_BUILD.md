@@ -1,21 +1,22 @@
-# Panduan Fork & Compile APK — `GT4 R-Spec Offline`
+# Panduan Fork & Compile APK — `GT4 D-Spec 7` *(ex-`GT4 R-Spec Offline`)*
 
-Catatan teknis pembuatan **fork Android side-by-side** (`GT4-SpecII-Revisited-Offline`), asal-usul modifikasi **AI `+20%` tire grip**, ekstensi **Custom HUD F1 2026**, serta alur **compile APK otomatis via GitHub Actions** (`offline-android.yml`).
+Catatan teknis pembuatan **fork Android side-by-side** (`GT4-SpecII-Revisited-Offline`), asal-usul modifikasi **AI `+20%` tire grip**, ekstensi **Custom HUD F1 2026**, rombakan UI **GT7 Dark Glass + bilingual EN/ID**, serta alur **compile & release signing APK otomatis via GitHub Actions** (`offline-android.yml`).
 
 ---
 
 ## 1. Latar Belakang & Identitas Fork
 
-Fork ini awalnya dibuat untuk mengatasi **bonus cheat grip `+20%`** yang di-*hardcode* pada AI di mode Arcade GT4, sekaligus agar APK hasil modifikasi bisa terpasang **berdampingan (*side-by-side*)** tanpa menimpa maupun bentrok dengan **GT4 R-Spec** resmi di Galaxy Z Fold 6. Setelah berhasil, fork ini juga dipakai sebagai basis eksperimen **Custom HUD F1 2026**.
+Fork ini awalnya dibuat untuk mengatasi **bonus cheat grip `+20%`** yang di-*hardcode* pada AI di mode Arcade GT4, sekaligus agar APK hasil modifikasi bisa terpasang **berdampingan (*side-by-side*)** tanpa menimpa maupun bentrok dengan **GT4 R-Spec** resmi di Galaxy Z Fold 6. Di commit `6741c90`, fork ini di-rebrand menjadi **`GT4 D-Spec 7`** (mengikuti tradisi penamaan *A-Spec / B-Spec / R-Spec* — **D** = Decol, **7** = gaya UI modern ala GT7) lengkap dengan *permanent release signing*.
 
 | Komponen | Nilai |
 |---|---|
 | **Repo Fork** | `haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline` |
-| **Package ID** | `org.gt4revisited.gt4r.specii.offline` |
-| **Nama Launcher** | **GT4 R-Spec Offline** |
-| **ABI Target** | `arm64-v8a` |
-| **Release Tag** | `offline-latest` (`GT4-R-Spec-Offline-arm64.apk`, Drive ID `1AEMi8aPFq1BXaUyznDLvrgNwMxgy10Rb`) |
-| **Commit Engine Terbaru** | `f59f6ff` |
+| **Package ID** | `org.gt4revisited.gt4r.specii.offline` *(side-by-side aman bareng `GT4 R-Spec` resmi)* |
+| **Nama Launcher** | **GT4 D-Spec 7** |
+| **ABI Target** | `arm64-v8a` (`37 MB`, signed Release APK) |
+| **Release Tag** | `offline-latest` (`GT4-D-Spec-7-arm64.apk`, Drive ID **`151ddfgXEDnzETrIukzhfe3j54KkxrSiL`**) |
+| **Backup Keystore (Drive Privat)** | `gt4-dspec7-release.jks` (`1Ka6-zEqQMMVBISiJ0cgKxFTYK80EsELe`) & `gt4-dspec7-signing-backup.txt` (`1iejkN_04IEi9Y2oFiEJZJAzfLKetQWfK`) |
+| **Commit Engine Terbaru** | `6741c90` |
 
 ---
 
@@ -23,65 +24,66 @@ Fork ini awalnya dibuat untuk mengatasi **bonus cheat grip `+20%`** yang di-*har
 
 | Commit | Perubahan Utama |
 |---|---|
-| **`57ae933`** | **Awal mula fork:** menambahkan kontrol **`AI tire grip`** (default **`0% Fair`** untuk mematikan bonus `+20%` grip AI Arcade; bisa diatur `-20%` s/d `+15%` atau vanilla `+20%`) dan **`AI pace`** (`75%`–`110%`) di **Quick race** & **Settings → Disc & saves**, plus identitas *side-by-side* **GT4 R-Spec Offline** dan workflow `.github/workflows/offline-android.yml`. |
+| **`57ae933`** | **Awal mula fork:** menambahkan kontrol **`AI tire grip`** (default **`0% Fair`** untuk mematikan bonus `+20%` grip AI Arcade; bisa diatur `-20%` s/d `+15%` atau vanilla `+20%`) dan **`AI pace`** (`75%`–`110%`) di **Quick race** & **Settings → Disc & saves**, plus identitas *side-by-side* dan workflow `.github/workflows/offline-android.yml`. |
 | **`1cebb4c`** | `f1_style` leaderboard (relative gap, badge ban, Fastest Lap ungu) & 3-sektor real-time (Opsi B). |
 | **`43fdefe`** | Tower kaca 2-kolom F1 26, ikon ban Pirelli HD, `throttle_pct`, badge `S1/S2/S3` di minimap. |
 | **`1ad523c`** | Fix urutan deklarasi `sector_dots` setelah `HudState::Dot`. |
 | **`f1e830a`** | Dukungan **Custom HD PNG Font Atlas** (`font_<slot>.{png,txt}`) & auto-zoom minimap statis. |
 | **`4330161`** | Fix pembacaan piksel `Tex1::Image::rgba` sebagai `u32` untuk `map_trim`. |
 | **`f59f6ff`** | Telemetri visual F1 2026 (`ers_batt`, `ers_state` 6-state, `s_mode`, `s_mode_dist`, `overtake_dist`), **minimap pita trek berputar dinamis** (`dynamic = yes`), tab stopwatch Fastest Lap, dan fix dash kosong ASCII `0x7F` (`-'--.---` di Lap 1). |
+| **`6741c90`** | **Upgrade penuh `GT4 D-Spec 7` (Paket 1 + 2 + 3):** ikon launcher baru (5 ukuran `mipmap-*`) + hero GT3 gelap embedded (`packaging/hero_gt7.png`), engine tema **`GT7 Dark Glass`** (`dspec_ui.h/.cpp` — toggleable ke `Classic GT4` di Settings), Top Header Bar persisten (jam lokal + badge jumlah mod aktif), Hub GT7 (*primary oval pills* + grid kartu *pavilion*), Quick Race dengan **grid kartu foto + minimap `GTCM` sirkuit** & **panel spek mobil (`PS/kg/drivetrain`) + status AI Grip/Pace**, Settings **tab pill horizontal**, switch bahasa **English ↔ Bahasa Indonesia** (di Settings & tombol cepat Hub), dan **permanent Release signing keystore** via GitHub Secrets. |
 
-### File Kunci yang Diubah di Commit Awal (`57ae933`)
-- **Identitas aplikasi (side-by-side):** `android/app/build.gradle`, `android/app/src/main/AndroidManifest.xml`, `android/app/src/main/res/values/strings.xml`, `android/app/src/debug/res/values/strings.xml`, `src/gt4r/app/app_identity.h`
-- **Logika AI grip & pace:** `src/gt4r/app/offline_ai.h`, `src/gt4r/app/race_world.cpp`, `src/gt4r/app/screen_race.cpp`
-- **UI pengaturan di game:** `src/gt4r/app/screen_quick_race.cpp`, `src/gt4r/app/screen_settings.cpp`
+### File Kunci yang Diubah pada Fork
+- **Identitas & Aset:** `android/app/build.gradle`, `android/app/src/main/res/mipmap-*/ic_launcher.png`, `android/app/src/*/res/values/strings.xml`, `packaging/icon.png`, `packaging/hero_gt7.png`, `CMakeLists.txt`, `src/gt4r/app/app_identity.h`
+- **Tema GT7 Dark Glass & Bahasa EN/ID:** `src/gt4r/app/dspec_ui.h`, `src/gt4r/app/dspec_ui.cpp`, `src/gt4r/app/rspec_face.cpp`, `src/gt4r/app/page.cpp`, `src/gt4r/app/screen_hub.cpp`, `src/gt4r/app/screen_quick_race.cpp`, `src/gt4r/app/screen_settings.cpp`
+- **AI Balance & Telemetri HUD F1:** `src/gt4r/app/offline_ai.h`, `src/gt4r/app/race_world.cpp`, `src/gt4r/app/race_hud.cpp`, `src/gt4r/race/mod_hud.cpp`, `src/gt4r/app/screen_race.cpp`
 - **CI/CD Android APK:** `.github/workflows/offline-android.yml`
 
 ---
 
-## 3. Alur Compile APK di GitHub Actions (`offline-android.yml`)
+## 3. Alur Compile & Signing APK di GitHub Actions (`offline-android.yml`)
 
-Setiap kali ada `push` ke branch `main` (atau dijalankan manual lewat **`workflow_dispatch`** di tab **Actions**), GitHub Actions akan otomatis membangun APK Android `arm64-v8a` dengan alur berikut:
+Setiap kali ada `push` ke branch `main` (atau dijalankan manual lewat **`workflow_dispatch`** di tab **Actions**), GitHub Actions otomatis membangun **Release APK bertanda tangan permanen (`arm64-v8a`)**:
 
-1. **Runner & Cache:** `ubuntu-24.04` dengan **Java 21 (Zulu)**, cache **Gradle** (`gradle-offline-*`), dan cache **ccache** (`1G`, `ccache-offline-arm64-*`) agar build ulang jauh lebih cepat.
+1. **Runner & Cache:** `ubuntu-24.04` dengan **Java 21 (Zulu)**, cache **Gradle** (`gradle-offline-*`), dan cache **ccache** (`1G`, `ccache-offline-arm64-*`) (~4 menit build).
 2. **Checkout rekursif:** `actions/checkout@v4` dengan `submodules: recursive`.
-3. **Install Toolchain Native:** mengunduh **Android NDK `27.0.12077973`** dan **CMake `3.22.1`** via `sdkmanager`, lalu menjalankan `android/fetch-sdl.sh` untuk mengambil **SDL3**.
-4. **Build Gradle:**
+3. **Install Toolchain Native:** **Android NDK `27.0.12077973`**, **CMake `3.22.1`**, dan **SDL3** (`android/fetch-sdl.sh`).
+4. **Build Signed Release Gradle:**
+   - Mendekode secret `GT4R_KEYSTORE_B64` ke file sementara `${RUNNER_TEMP}/gt4-dspec7-release.jks`, lalu menjalankan:
    ```bash
-   ./gradlew --no-daemon assembleDebug -PcompilerLauncher=ccache -Pabis=arm64-v8a
+   ./gradlew --no-daemon assembleRelease -PcompilerLauncher=ccache -Pabis=arm64-v8a
    ```
+   - File sementara langsung dihapus setelah Gradle selesai.
 5. **Verifikasi Otomatis (`apksigner` & `aapt2`):**
-   - Mengecek file `android/app/build/outputs/apk/debug/app-debug.apk`.
-   - Memverifikasi tanda tangan & mencetak sertifikat dengan `apksigner`.
-   - Memastikan **`package: name='org.gt4revisited.gt4r.specii.offline'`** dan **`application-label:'GT4 R-Spec Offline'`** lewat `aapt2 dump badging`.
-   - Menyalin ke `GT4-R-Spec-Offline-arm64.apk` dan mencetak ukuran serta `sha256sum`.
+   - Memverifikasi tanda tangan dengan `apksigner verify --verbose --print-certs`.
+   - Memastikan **`package: name='org.gt4revisited.gt4r.specii.offline'`** dan **`application-label:'GT4 D-Spec 7'`**.
+   - Menyalin ke **`GT4-D-Spec-7-arm64.apk`** dan mencetak ukuran serta `sha256sum`.
 6. **Publikasi:**
-   - Upload sebagai GitHub Actions **Artifact** (`GT4-R-Spec-Offline-arm64`, retensi `30 hari`).
-   - Memperbarui (*clobber*) **GitHub Release** dengan tag **`offline-latest`** sebagai tautan unduh langsung.
+   - Upload sebagai GitHub Actions **Artifact** (`GT4-D-Spec-7-arm64`, retensi `30 hari`).
+   - Memperbarui (*clobber*) **GitHub Release** tag **`offline-latest`**.
 
 ---
 
-## 4. Catatan Penting: *Signing Keystore* & Update APK
+## 4. Catatan *Permanent Release Signing Keystore*
 
-Saat ini workflow memakai **`assembleDebug`** tanpa keystore tetap, sehingga runner `ubuntu-24.04` membuat *debug keystore* baru setiap kali build dijalankan.
-
-- **Dampaknya di HP:** jika mencoba menimpa APK lama dengan APK baru dari run CI berbeda, Android akan menolak (*signature mismatch*).
-- **Solusi sementara:** **uninstall** dulu `GT4 R-Spec Offline` versi lama sebelum install APK baru *(pastikan backup file save/konfigurasi jika perlu; folder mod/data eksternal yang di luar sandbox aplikasi tidak terdampak)*.
-- **Solusi permanen (backlog):** simpan 1 file `.jks` keystore tetap di **GitHub Secrets** (base64 + password + alias), decode ke file sementara saat job CI berjalan, dan konfigurasi `signingConfigs` di `android/app/build.gradle` supaya update APK berikutnya bisa langsung **Update / timpa** tanpa uninstall.
+- **Status:** ✅ **Aktif sejak commit `6741c90`!** Keystore 4096-bit RSA PKCS12 (`gt4-dspec7-release.jks`, berlaku 100 tahun) tersimpan aman di **GitHub Actions Secrets** (`GT4R_KEYSTORE_B64`, `GT4R_KEYSTORE_PASSWORD`, `GT4R_KEY_ALIAS`, `GT4R_KEY_PASSWORD`) dan tidak pernah di-commit ke Git.
+- **Transisi 1× dari build lama:** saat pertama kali pindah dari `GT4 R-Spec Offline` (debug lama) ke **`GT4 D-Spec 7`** (signed release), lakukan **uninstall sekali saja** pada versi Offline lama.
+- **Update seterusnya:** semua build **`GT4 D-Spec 7`** berikutnya memakai kunci yang sama persis, sehingga di HP tinggal langsung tap **Update / timpa** tanpa perlu uninstall lagi!
 
 ---
 
 ## 5. Cara Edit & Trigger Build Ulang
 
 1. Ubah kode di repo `haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline` (branch `main`).
-2. `git commit` dan `git push origin main` — workflow **`Build Offline Android APK`** akan otomatis berjalan (`concurrency` otomatis membatalkan run lama di branch yang sama agar hemat kuota menit Actions).
-3. Setelah hijau, unduh `GT4-R-Spec-Offline-arm64.apk` dari halaman **Releases (`offline-latest`)** atau tab **Actions → Artifacts**.
+2. `git commit` dan `git push origin main` — workflow **`Build Offline Android APK`** berjalan otomatis.
+3. Setelah hijau, unduh **`GT4-D-Spec-7-arm64.apk`** dari **Releases (`offline-latest`)** atau Google Drive folder **`Project Mod GT4 R by Decol`**.
 
 ---
 
 ## 6. Backlog Fork Berikutnya
 
-- [ ] **Fixed signing keystore** di GitHub Actions Secrets agar APK bisa di-update langsung tanpa uninstall.
-- [ ] **Lokalisasi Bahasa Indonesia** untuk seluruh menu `GT4 R-Spec` dengan toggle `Indonesia / English`.
-- [ ] **Polish engine untuk HUD `v2.3`** (penyesuaian proporsi font agar tidak gepeng di layar lebar, alignment vertikal banner `OVERTAKE`/`S MODE`, dan dukungan indikator keausan ban kustom).
+- [x] **Fixed signing keystore** di GitHub Actions Secrets agar update APK bisa langsung ditimpa tanpa uninstall.
+- [x] **UI GT7 Dark Glass** (Logo/Hero baru, Top Bar, Hub Pavilion, Quick Race course cards + car/AI sidebar, Settings pill tabs).
+- [x] **Lokalisasi Bahasa Indonesia ↔ English** untuk seluruh menu `GT4 D-Spec 7` (default English, tersimpan di `config.ini [dspec]`).
+- [ ] **Polish engine untuk HUD `v2.3`** (proporsi font tidak gepeng di layar lebar, alignment vertikal banner `OVERTAKE`/`S MODE`, dan dukungan indikator keausan ban kustom).
 - [ ] **Opsional:** sinkronisasi perubahan dari repo upstream GT4 SpecII Revisited saat ada rilis besar baru.

@@ -108,23 +108,17 @@ Selain mod mobil & sirkuit 3D, target garapan proyek diperluas ke **Custom HUD M
 | *(Antrean)* | **GT3 ACC HUD by Decol** | — | Gaya *Assetto Corsa Competizione* (dashboard GT3 modern, radar/gap, ban & rem) | 📋 Target garapan berikutnya |
 | *(Antrean)* | **WEC Endurance HUD by Decol** | — | Gaya siaran *FIA WEC / 24h Le Mans* (tower kelas, fuel/stint, gap endurance) | 📋 Target garapan berikutnya |
 
-### B. Fork Android `GT4 R-Spec Offline` (`haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline`)
-- **APK (`offline-latest`):** `GT4-R-Spec-Offline-arm64.apk` (`~36 MB`, Drive ID `1AEMi8aPFq1BXaUyznDLvrgNwMxgy10Rb`) — package ID terpisah `org.gt4revisited.gt4r.specii.offline`, terpasang berdampingan tanpa bentrok dengan `GT4 R-Spec` resmi. *(Catatan: build CI saat ini memakai debug keystore baru per run sehingga update APK perlu uninstall versi Offline lama terlebih dahulu.)*
+### B. Fork Android **`GT4 D-Spec 7`** (`haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline`)
+- **APK (`offline-latest`, commit `6741c90`):** **`GT4-D-Spec-7-arm64.apk`** (`37 MB`, **permanently signed Release**, Drive ID **`151ddfgXEDnzETrIukzhfe3j54KkxrSiL`**; arsip lama `GT4-R-Spec-Offline-arm64.apk`: `1AEMi8aPFq1BXaUyznDLvrgNwMxgy10Rb`) — package ID terpisah `org.gt4revisited.gt4r.specii.offline`, terpasang berdampingan tanpa bentrok dengan `GT4 R-Spec` resmi. *(Cukup uninstall 1× dari build debug lama; seluruh update `GT4 D-Spec 7` selanjutnya bisa langsung ditimpa tanpa uninstall! Detail di [`FORK_AND_BUILD.md`](FORK_AND_BUILD.md).)*
 - **Fitur aktif:**
-  - **`AI tire grip`** (`-20%` s/d `+15%`, default **`0% Fair`** untuk menonaktifkan bonus cheat `+20%` grip AI bawaan Arcade, atau `Default +20%`).
-  - **`AI pace`** (`75%` s/d `110% Alien`) untuk mengatur gas, rem, dan kecepatan tikungan AI.
-  - **Custom Mod HUDs (`huds/`) + Ekstensi F1 2026 Modern UI & Telemetry Engine (`f59f6ff`):**
-    - **F1 2026 Visual Telemetry Engine (`offline_ai::F1Telemetry`):** deteksi zona trek lurus **`S MODE`** otomatis dari *checkpoints* semua sirkuit, hitung mundur jarak **`{s_mode_m}`** (`1..250 m`) & **`{overtake_m}`** (`8..250 m`), serta simulasi baterai ERS 6-state (`ers_batt`, `ers_state`, `{ers_pct}%`).
-    - **`dynamic = yes` pada `[map]`:** GPU *heading-up* rotating track ribbon (`SDL_RenderGeometry`) dengan smooth heading EMA, fade-out oval halus, aspal transparan + rel putih, jalur pink `S MODE` paralel + T-cap, titik rival warna tim (`map_dot.png`), dan panah merah pemain (`map_player.png`).
-    - **Custom HD PNG Font Atlas (`font_<slot>.png` + `.txt`) + ASCII `0x7F` Dash Fix:** mengganti font bitmap PS2 GT4 dengan font modern 4x HD langsung dari folder mod HUD dan memetakan karakter kosong `0x7F` Lap 1 ke `-` (`-'--.---`).
-    - **`f1_style = yes` pada `[leaderboard]`:** panel **2-kolom transparan bertingkat**, garis warna pabrikan/tim terpadu, **ikon ban bulat Pirelli HD** (`tire_s/m/h/i/w.png`), gap relatif (`-`/`+`), dan **baris penuh ungu + tab stopwatch putih (`fl_stopwatch.png`)** untuk pemegang Fastest Lap.
-    - `sectors = yes` + **Smart Auto-Zoom** (mode statis) & timer 3-sektor real-time (`{s1_time}`..`{s3_time}`, `s1_state`..`s3_state` `0..3` Kuning/Hijau/Ungu), `fastest_lap`, `tire_kind`, dan `{throttle_pct}`.
-  - ✅ Build Android `arm64-v8a` sukses & terverifikasi via GitHub Actions; HUD `v2.2` & AI balance sudah lolos tes balapan malam di Spa-Francorchamps (Z Fold 6).
+  - **UI *GT7 Dark Glass* (`6741c90`):** ikon launcher & hero GT3 gelap baru (`GT4 D-Spec 7`), Top Header Bar persisten (jam lokal + badge jumlah mod aktif), Hub GT7 (*oval primary pills* + grid kartu *pavilion*), **Quick Race** dengan grid kartu foto + minimap `GTCM` sirkuit & panel kanan spek mobil (`PS/kg/drivetrain`) + status `AI Grip/Pace`, **Settings** tab pill horizontal, plus opsi kembali ke **`Classic GT4`** kapan saja di `Settings → Display`.
+  - **Bahasa `English ↔ Bahasa Indonesia`:** default **English**, bisa diganti instan lewat `Settings → Display → Language` atau tombol pill **`EN | ID`** di pojok kanan atas Hub (tersimpan di `config.ini [dspec]`).
+  - **`AI tire grip`** (`-20%` s/d `+15%`, default **`0% Fair`** untuk menonaktifkan bonus cheat `+20%` grip AI bawaan Arcade, atau `Default +20%`) & **`AI pace`** (`75%` s/d `110% Alien`).
+  - **Custom Mod HUDs (`huds/`) + Ekstensi F1 2026 Modern UI & Telemetry Engine (`f59f6ff`):** telemetri `S MODE` & `OVERTAKE` countdown, baterai ERS 6-state, `dynamic = yes` GPU rotating minimap, Custom 4× HD PNG Font Atlas + fix ASCII `0x7F` (`-'--.---`), `f1_style = yes` leaderboard + ikon ban Pirelli HD + tab stopwatch ungu Fastest Lap, dan 3-sektor real-time.
+  - ✅ Build Android `arm64-v8a` Release signed sukses & terverifikasi `apksigner`/`aapt2` via GitHub Actions.
 - **Target garapan berikutnya pada fork & HUD:**
   - 📋 **HUD `v2.3` polish:** pertebal bobot & tinggikan proporsi font teks (`stretch_x` tidak gepeng, lebih tajam di rekaman & jarak jauh), posisi vertikal teks di banner `OVERTAKE XXXM`/`XXXM S MODE`, serta font strip status ERS lebih besar.
   - 📋 **Indikator keausan ban kustom ala F1** di kanan atas (menunggu referensi desain pilihan user) & **Opsi 2 Fuel-pod** jika suatu saat ingin dicoba.
-  - 📋 **Kunci signing tetap di GitHub Actions** agar update APK `GT4 R-Spec Offline` berikutnya bisa langsung ditimpa (*Update*) tanpa uninstall.
-  - 📋 **Lokalisasi Bahasa Indonesia** untuk seluruh menu `GT4 R-Spec` (R-Spec Menu, Settings, Quick Race, Custom Race, Mods, AI Difficulty) dengan toggle `Indonesia / English`.
 
 ### C. Patch / Re-tune Mobil Terbaru (Drive `Project Mod GT4 R by Decol`)
 - `BMW_M4_GT3_EVO_2026_v1.2_Tuned_Decol.zip` (`1l6ANtOV4btV8k0zCwsWpFSUTO6IO3kCt`, `10.6 MB`) — BoP GP-spec (rasio gigi pendek `final_drive 3.650`, `grip_pct 108`, `1265 kg`, suspensi ceper/kaku ala sirkuit GP menggantikan setelan Nürburgring tinggi bawaan `v1.1`).
