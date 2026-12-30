@@ -165,3 +165,43 @@ description = [ID] Mod sirkuit 3D <Nama Sirkuit> (<Negara>, <panjang> km, <n> ti
 | `asw-autodromo-jose-carlos-pace-grande...` | **Interlagos (São Paulo)** | `395.1 MB` | Layout klasik F1/WEC, elevasi bagus |
 | `asw-semanggi-interchange-street-circu...` | **Semanggi Interchange Street Circuit** | `324.5 MB` | Street circuit lokal Indonesia! |
 | `asw-spa-francorchamps-endurance.zip` | **Spa-Francorchamps Endurance** | `545.5 MB` | Panjang 7 km, atur `STEP ~3.6 m` agar `< 65.535` tris |
+
+---
+
+## 6. Riset & Roadmap Upgrade Berikutnya (Temuan dari `Maps Pack 1`)
+
+Hasil bedah arsip referensi **`Maps Pack 1.zip`** di Google Drive `Unduhan` (Spa, Bathurst, Road Atlanta + remake GT4 Le Mans/Nordschleife/Tsukuba) menghasilkan 3 peningkatan utama yang **100% bisa diterapkan** ke pipeline *clean-room* kita sebelum eksekusi:
+
+### A. Mode Malam & Sunset Native (`Env0` + Skybox/Scenery, Tanpa Overlay Gelap)
+- `Maps Pack 1` **tidak** memakai `[weather] darkness = 0.65` (overlay gelap rata), melainkan membuat file `.crs` terpisah per waktu (`Day`, `Sunset`, `Night`):
+  - **Split `.crs`:** `scenery` ditaruh terpisah di `escenario.crs` (tekstur & lampu sorot/tribun *baked* malam), sementara `sky`, `environment`, `reflection_scenery`, `road`, dll. di `pista.crs` yang ringan (`~10–12 MB`).
+  - **Slot 32 (`Env0`)** — diff `Road_Atlanta` hanya mengubah `~313–356 byte`:
+    - **Day:** fog `(0.735, 0.800, 0.862)`, jarak `190.0 m`, densitas `0.66`.
+    - **Night:** fog biru malam `(0.047, 0.061, 0.104)`, jarak `230.0 m`, densitas `0.60`, plus boost parameter di `0x4c` (`0.20 → 0.55`) & `0x58` (`0.00 → 1.25`).
+    - **Sunset:** fog ungu-senja `(0.500, 0.270, 0.400)`, jarak `560.0 m`, densitas `0.80`, `0x58` (`0.00 → 0.80`).
+  - **Slot 21 (`MDLS` skybox/backdrop), Slot 5 (reflection), & Slot 23:** diganti skybox malam/senja asli (bintang, bulan, matahari di horizon) sehingga refleksi mobil ikut realistis.
+- **Target kita:** buat generator varian **`Day` / `Sunset` / `Night` native** langsung dari skrip Python dengan tetap menjaga ukuran `.zip < 32 MB` (berbeda dari `Maps Pack 1` yang `130–143 MB` per sirkuit).
+
+### B. Multi-Variant Procedural `REP4` Replay Camera (`slot 44`)
+- `Maps Pack 1` membuat `REP4` prosedural unik per sirkuit (bukan copy dari `base = fisco`):
+  - `variants = 3` (total `63` shot di Road Atlanta, `121` di Spa & Bathurst), tiap shot berjarak kelipatan `4 m` (`-0.1 m` gap).
+  - Shot bergerak (heli/crane/dolly) memakai `eye_keys = 100` menyapu jalur trek (`~250–316 m`).
+  - Shot statis TV memakai `eye_keys = 4`, `roll_keys = 4` (tilt halus), dan sebagian memakai **`DOF = 1.0`**.
+- **Batas engine GT4R** (terverifikasi di `src/gt4r/race/replay_script.cpp`):
+  - `variant_count()` **tidak di-hardcode** (otomatis dihitung dari `period() / lap_length`), jadi **bebas bikin `4`–`7` varian lap** (atau lebih).
+  - Limit total `ReplayRecord` = **`4096` shot** per `REP4` (contoh 7 varian × ~20 shot = ~140 shot / `~320–350 KB`, nol dampak FPS).
+- **Target kita:**
+  - Upgrade generator `REP4` di skrip `build_*.py` menjadi **multi-varian (`4–7` lap)** dengan campuran *heli/crane tracking*, *low-angle kerb + roll*, dan *DOF*.
+  - Siapkan **preset gaya siaran** yang bisa ditiru dari video referensi nyata user: **`F1 Broadcast`**, **`WEC / Le Mans Cinematic`**, dan **`GTWC Low-Kerb`**.
+
+### C. Penonton / Crowd Ringan (`people*.kn5` & Billboard 2D)
+- Di `Maps Pack 1`, trek terasa ramai (*"con focos y publico"*) karena mesh & tekstur penonton/kru dimasukkan ke `escenario.crs` (membuat file membengkak `132–143 MB`).
+- Di skrip kita sebelumnya (`build_monza_v1_0.py`, `build_silverstone_v1_0.py`), `AC_CREW` (`421k–447k` tris) di-strip penuh demi 60 FPS & `< 32 MB`.
+- **Target kita:** uji pemakaian **crowd billboard 2D ringan** dari `people*.kn5` (atau `AC_CREW` terseleksi khusus area tribun utama/pit + *decimate*/kompres) supaya sirkuit tetap hidup tanpa mengorbankan 60 FPS maupun batas `< 32 MB`.
+
+### Checklist Antrean Eksperimen
+- [ ] Upgrade generator `REP4` v2 (**4–7 varian lap**, `eye_keys=100` tracking, `roll`, `DOF`) & uji coba di salah satu sirkuit (`Silverstone` / `Monza v1.1` / `Red Bull Ring`).
+- [ ] Buat preset `REP4` dari video referensi nyata (**F1 / WEC / GTWC**) saat user mengirim cuplikan.
+- [ ] Uji profil **`Env0` + skybox Night & Sunset native** di pipeline Python AC → GT4R (`< 32 MB`).
+- [ ] Uji **crowd/penonton ringan** (`people*.kn5` / billboard 2D) di tribun utama.
+
