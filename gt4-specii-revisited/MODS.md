@@ -101,7 +101,7 @@ Selain mod mobil & sirkuit 3D, target garapan proyek diperluas ke **Custom HUD M
 ### A. Koleksi Custom HUD Mods (`Settings → Display → Race display`)
 | File Mod (`.zip`) | Nama di Game | Ukuran | Gaya & Fitur Utama | Status |
 |---|---|---|---|---|
-| `F1_TV_Broadcast_HUD_Decol_v1.0.zip` (`1ALVCnGHs6u3qHOR-oIXtd38KSU8PvYXl`) | **F1 TV Broadcast HUD by Decol** | `33.3 KB` | Panel **2024 F1 Onboard Halo** lengkung di bawah-tengah (busur RPM + Shift Lamp glow, busur melengkung Rem merah & Gas hijau, Gigi + Suggested Gear, Kecepatan, Boost, ASM), **Timing Tower 10 baris** di kiri atas, live lap timer + gap depan di tengah atas (*mirror/touch safe*), Minimap berbingkai + Best Lap ungu + diagram ban & bensin di kanan atas | 🧪 Siap uji coba di HP (`GT4 R-Spec Offline`) |
+| `F1_TV_Broadcast_HUD_Decol_v1.1.zip` (`1aVL-5ibV3DoePh5ZLkl_I2edXHbzmKTK`) *(arsip `v1.0` Halo: `1ALVCnGHs6u3qHOR-oIXtd38KSU8PvYXl`)* | **F1 TV Broadcast HUD by Decol** | `10.7 KB` | Gaya **F1 26 Game HUD (`v1.1`, Opsi A)**: header **`F1 RACE`** + **5 baris pembalap (posisi pemain otomatis di tengah)**, kanan atas **tanpa minimap** (Live Time, Best Lap ungu, Last Lap, Gap depan, Fuel & Ban), serta speedometer **kotak kapsul pipih putih** di bawah-tengah (24-segmen RPM LED + Shift Lamp, Rem/Gas, kotak Gigi hitam + Suggested Gear, Boost, ASM) | 🧪 Siap uji coba di HP *(Opsi B: S1/S2/S3 berwarna + ikon ban AI + gap `-`/`+` antre setelah tes)* |
 | *(Antrean)* | **GT3 ACC HUD by Decol** | — | Gaya *Assetto Corsa Competizione* (dashboard GT3 modern, radar/gap, ban & rem) | 📋 Target garapan berikutnya |
 | *(Antrean)* | **WEC Endurance HUD by Decol** | — | Gaya siaran *FIA WEC / 24h Le Mans* (tower kelas, fuel/stint, gap endurance) | 📋 Target garapan berikutnya |
 
