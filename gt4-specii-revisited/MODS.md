@@ -94,9 +94,33 @@ Sirkuit 3D native GT4 R-Spec (`v1.2.0-rc1`) hasil konversi *clean-room* dari mod
 
 ---
 
-## 7. Catatan Mod HUD & Tekstur
+## 7. Custom HUD Mod Series & Fork `GT4 R-Spec Offline` — *Project Mod GT4 R by Decol*
 
+Selain mod mobil & sirkuit 3D, target garapan proyek diperluas ke **Custom HUD Mods** (memanfaatkan sistem resmi `huds/<nama>/hud.ini` di build pasca-`v1.2.0`) dan **fork Android side-by-side** (`GT4 R-Spec Offline`):
+
+### A. Koleksi Custom HUD Mods (`Settings → Display → Race display`)
+| File Mod (`.zip`) | Nama di Game | Ukuran | Gaya & Fitur Utama | Status |
+|---|---|---|---|---|
+| `F1_TV_Broadcast_HUD_Decol_v1.0.zip` (`1ALVCnGHs6u3qHOR-oIXtd38KSU8PvYXl`) | **F1 TV Broadcast HUD by Decol** | `33.3 KB` | Panel **2024 F1 Onboard Halo** lengkung di bawah-tengah (busur RPM + Shift Lamp glow, busur melengkung Rem merah & Gas hijau, Gigi + Suggested Gear, Kecepatan, Boost, ASM), **Timing Tower 10 baris** di kiri atas, live lap timer + gap depan di tengah atas (*mirror/touch safe*), Minimap berbingkai + Best Lap ungu + diagram ban & bensin di kanan atas | 🧪 Siap uji coba di HP (`GT4 R-Spec Offline`) |
+| *(Antrean)* | **GT3 ACC HUD by Decol** | — | Gaya *Assetto Corsa Competizione* (dashboard GT3 modern, radar/gap, ban & rem) | 📋 Target garapan berikutnya |
+| *(Antrean)* | **WEC Endurance HUD by Decol** | — | Gaya siaran *FIA WEC / 24h Le Mans* (tower kelas, fuel/stint, gap endurance) | 📋 Target garapan berikutnya |
+
+### B. Fork Android `GT4 R-Spec Offline` (`haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline`)
+- **APK (`offline-latest`):** `GT4-R-Spec-Offline-arm64.apk` (`35.7 MB`, Drive ID `1AEMi8aPFq1BXaUyznDLvrgNwMxgy10Rb`) — package ID terpisah `org.gt4revisited.gt4r.specii.offline`, terpasang berdampingan tanpa bentrok dengan `GT4 R-Spec` resmi.
+- **Fitur aktif:**
+  - **`AI tire grip`** (`-20%` s/d `+15%`, default **`0% Fair`** untuk menonaktifkan bonus cheat `+20%` grip AI bawaan Arcade, atau `Default +20%`).
+  - **`AI pace`** (`75%` s/d `110% Alien`) untuk mengatur gas, rem, dan kecepatan tikungan AI.
+  - Sudah mendukung **Custom Mod HUDs** (`huds/`).
+  - ✅ Lolos uji coba di HP (AI Arcade & Quick Race sudah seimbang).
+- **Target garapan berikutnya pada fork:**
+  - 📋 **Lokalisasi Bahasa Indonesia** untuk seluruh menu `GT4 R-Spec` (R-Spec Menu, Settings, Quick Race, Custom Race, Mods, AI Difficulty) dengan toggle `Indonesia / English`.
+
+### C. Patch / Re-tune Mobil Terbaru (Drive `Project Mod GT4 R by Decol`)
+- `BMW_M4_GT3_EVO_2026_v1.2_Tuned_Decol.zip` (`1l6ANtOV4btV8k0zCwsWpFSUTO6IO3kCt`, `10.6 MB`) — BoP GP-spec (rasio gigi pendek `final_drive 3.650`, `grip_pct 108`, `1265 kg`, suspensi ceper/kaku ala sirkuit GP menggantikan setelan Nürburgring tinggi bawaan `v1.1`).
+- `AMG_GT3_RedBull_Decol_v1.3_Bright.zip` (`1BnW9eC2ur2raxDkcLUQSOvVEqmAZrs3D`, `11.1 MB`) — fix lampu depan malam dengan `emissiveTexture` 8-bit RGB khusus + `emissiveFactor [1,1,1]` (LED proyektor putih + DRL kuning, bezel hitam tetap gelap).
+
+### D. Catatan HUD & Tekstur Bawaan
 - Di **`v1.2.0-rc1`**, tampilan **GT7 HUD** sudah didukung dan diuji berjalan lancar di 60 FPS pada Galaxy Z Fold 6.
 - Di `gtmods.site`, tersedia juga pack **`GT4 HD HUD & UI`** (`1.7 GiB`, PCSX2 texture pack) untuk mempertajam HUD klasik bawaan GT4.
-- Pada versi sebelumnya (`v1.1.1`), HUD bergaya GT7 sempat berupa PR komunitas (`PR #91: Hud mod` / `HUD_GT7`) sebelum dukungan HUD mods masuk ke build baru.
+
 
