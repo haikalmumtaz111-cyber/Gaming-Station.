@@ -29,6 +29,13 @@ Folder ini menyimpan skrip referensi Python dari pipeline konversi sirkuit 3D **
   - **Anti-aliased glass-smooth road heightfield (`STEP 4.0m`, `60.062` tris):** Gaussian low-pass sampling (`k=20`, `sigma=2.2m`) pada `504k` tris laser-scanned `TARMSIL` + 2-pass Laplacian smoothing di seluruh permukaan jalan (`rms 1.88 cm` terhadap AC `fast_lane.ai`, nol bergelinjul & nol kerb bounce).
   - **4-channel split-RGBA `ksMultilayer` baking** untuk `grass`, `grass_NM`, dan `sand-bordini` (memisahkan kanal R/G/B/A sebelum resize agar PIL tidak *premultiply* alpha `0`) sehingga rumput bergaris Inggris, astroturf hijau, dan gravel trap tampil realistis; strip `AC_CREW` (`447k` tris) & `cars_HI*` (`140k` tris); `74` tile `250m` (`max 67.8k` tris/tile) dan ukuran `16.8 MB` `.zip`.
   - Checkpoints (`360` CP) menjangkau *shortcut* pit entry dalam tikungan Club (`115 m` ke kanan) dengan global all-pairs de-crosser (`0` crossings, `0` multi-hits), `0 drops` di seluruh 5 jalur AI (`6, 1, 2, 3, 4`), 6 pit box The Wing, `GTCM` minimap, 17 kamera TV F1 elevated (`cameras_1.ini`) + 4 scenic cams.
+- [`rep4_cinematic.py`](rep4_cinematic.py) — Modul generator & verifier *reusable* **5 Varian Lap Kamera Replay `REP4` (`slot 44`)** untuk semua sirkuit GT4 R-Spec:
+  - Lap 1 **F1 Classic TV Broadcast**, Lap 2 **Aerial & Drone/Crane Flow** (`eye_keys = 100`), Lap 3 **GTWC Low-Kerb & Speed Rush** (`0.9–1.35 m`, `kind = 0x504` full `dynamic roll`), Lap 4 **WEC Telephoto Bokeh** (`f/2.0` `DOF = 1.0`, `dissolve`), Lap 5 **Apex Sniper & Chase Mix** (braking 3/4, oblique chicane, low rear exit tracking).
+  - Otomatis cek clearance terhadap bounding box gedung/tribun + verifikasi simulasi `ReplayScript::period()` / `variant_count() == 5` / `choose()` (`0 misses` melintasi 7+ lap) + generate `ReplayPoints` & `marks`.
+- [`build_sepang_v1_4.py`](build_sepang_v1_4.py) — Skrip builder *clean-room* **Sepang 2026 Day `v1.4` (`24.7 MB`)** & **Sepang 2026 Night `v1.0` (`25.9 MB`)**:
+  - Mempertahankan `RNW4`, `.crs.ad` Pro AI + 6 pit box, dan `GTCM` `v1.3` (`SHIFT_Y = 78.668 m`).
+  - Menambahkan **penonton 2D ringan** (`4.983` strip / `9.966` tris) di seluruh 5 tribun utama Sepang + **5 Varian `REP4`** (`104` shot).
+  - Untuk **Night `v1.0`**: sintetis **`Env0` malam native `0x1C00`** (`flags=0x8941`), sky dome malam berbintang + bulan + refleksi lampu stadion (`slot 21/23/24`), **baking per-vertex `COLOR_0` dari 313 lampu sorot Sepang** (`163` `ext_config` + `150` bank lampu), emissive menara/tribun/pit/18 jumbotron + corona halo, dan thumbnail/foto malam khusus.
 
 ## Prasyarat Jalankan di Lingkungan Baru
 

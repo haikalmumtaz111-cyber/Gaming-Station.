@@ -149,7 +149,8 @@ description = [ID] Mod sirkuit 3D <Nama Sirkuit> (<Negara>, <panjang> km, <n> ti
 
 | Sirkuit | File Final (Drive) | Ukuran | Sumber AC | Fitur Terverifikasi | Status |
 |---|---|---|---|---|---|
-| **Sepang International Circuit 2026** | `Sepang_2026_Decol_v1.3.zip` (`1uleODTGQ6pp4JyumGtfeFFHKXqjVkVun`) | `23.6 MB` | `asw-sepang-2026-chiquifreaky.zip` | 60 FPS, smooth kerbs, Pro AI, full pit stop (6 box), GTCM HUD minimap, 14 F1 TV cams, 4 scenic cams | ✅ **Final 10/10** & live di `gtmods.site` (`decolgenz`) |
+| **Sepang International Circuit 2026** | `Sepang_2026_Decol_v1.4.zip` (`1q36xC31UWibgc8yDt4B7DHXw1ZP9PuZ8`, `24.7 MB`) *(rilis live `v1.3`: `1uleODTGQ6pp4JyumGtfeFFHKXqjVkVun`)* | `24.7 MB` | `asw-sepang-2026-chiquifreaky.zip` | 60 FPS, smooth kerbs, Pro AI, full pit stop (6 box), GTCM HUD minimap, **penonton 2D di 5 tribun** (`4.983` strip / `9.966` tris), **5 Varian Lap Kamera Replay `REP4`** (`104` shot: F1 TV / Aerial Drone-Crane / GTWC Low-Kerb + Roll / WEC Telephoto DOF / Apex Sniper Mix) + 4 scenic cams | 🧪 **`v1.4` siap tes di HP** *(rilis `v1.3` sudah Final 10/10 & live di `gtmods.site`)* |
+| **Sepang International Circuit 2026 Night** | `Sepang_2026_Night_Decol_v1.0.zip` (`1zPXK-HKchoB1HfjnSBcaNb4WvTW4afFl`) | `25.9 MB` | `asw-sepang-2026-chiquifreaky.zip` | **Mode Malam Native (`Env0` `0x1C00` flag `0x8941`):** lampu mobil + glow rem cakram + `headlamp_pool` otomatis nyala tanpa overlay `darkness`, skybox malam berbintang + bulan + refleksi lampu stadion (`slot 21/23/24`), **313 lampu sorot stadion** (`163` `ext_config` + `150` bank lampu) di-*bake* per-vertex `COLOR_0`, menara/atap tribun/pit/18 jumbotron emissive + corona halo, **penonton 2D malam di 5 tribun**, **5 Varian Lap `REP4` (`104` shot)**, Pro AI, 6 pit box, GTCM minimap | 🧪 **`Night v1.0` siap tes di HP** *(antre tes + opsional lanjut varian Sunset)* |
 | **Red Bull Ring 2021 (Spielberg)** | `Red_Bull_Ring_2021_Decol_v1.2.zip` (`1L6oRZxswaMY6fIqukEjcDKdRZ07TznnW`) | `24.4 MB` | `10005062a86207069726cc2ae737fcd0.zip` (`acu_spielberg`) | 60 FPS, 3-loop exact walls + pitwall island, 0 AC cubes, tarmac-locked AI (Turn 2/5 clean), full pit stop, GTCM HUD minimap, 12 elevated F1 TV cams, 4 scenic cams | ✅ **Final 10/10** (siap upload `gtmods.site`) |
 | **Circuit de Monaco 2022 (Monte Carlo)** | `Monaco_2022_Decol_v1.1.zip` (`1eAUfby8CDT6hDCotsR3NDshP00tHfPHx`) | `23.9 MB` | `asw-2022-monaco-f1-grand-prix.zip` (`monaco_gp22` by Pyyer) | 60 FPS (35 tile `250m`), 1.6m watertight street road, exact 3-loop barrier walls (`0` crossing semua 4 jalur AI), `0` all-pairs checkpoint crossings & `0` multi-hits (fix rolling start Anthony Noghes + Swimming Pool), Loews (`R=9.5m`) & Rascasse hairpin-tuned AI (`0 drops`), 6 pit box aktif, sponsor F1 2022 bersih, `category = circuit` (World Circuits), GTCM minimap, 21 F1 TV cams (termasuk Fairmont Tunnel) + 4 scenic cams | 🧪 **Tes awal 1 lap OK** — belum final (antre tes lanjutan multi-lap, B-Spec, Replay TV, & revisi lengkap) |
 | **Autodromo Nazionale Monza 2025** | `Monza_2025_Decol_v1.0.zip` (`1BsJyLxBRgBtPd3uLUDrb5vAeO10ABA2K`) | `16.7 MB` | `asw-monza-2025.7z` (`rj_monza` 2025 Raceday by Kunos & racinjoe013) | 5.79 km (`STEP 2.6m`, `56.940` tris), 3-loop contour barrier walls (`outer`, `inner`, `pitwall` solid; `0` crossing semua 4 jalur AI), `0` all-pairs checkpoint crossings & `0` multi-hits (`360` CP), high-speed chicane-tuned AI (`0 drops`, `0` off-tarmac straight, `brake_adjust +20` Rettifilo/Roggia/Ascari), 6 pit box aktif (`fast_lane_on_pit=0`), baked lush parkland grass (`ksMultilayer`), Raceday 2025 sponsors/displays, `102` tile `250m`, `768/384px` PNG, GTCM minimap, 17 elevated F1 TV cams + 4 scenic cams | 🧪 **Tes awal 2 lap OK** (pit stop, replay, & kamera aman) — belum final; **antre revisi `v1.1`:** cek video rekaman `Uji coba` & haluskan permukaan jalan bergelinjul (pakai *Gaussian low-pass* + *Laplacian smoothing* seperti Silverstone) + tes multi-lap |
@@ -180,7 +181,7 @@ Hasil bedah arsip referensi **`Maps Pack 1.zip`** di Google Drive `Unduhan` (Spa
     - **Night:** fog biru malam `(0.047, 0.061, 0.104)`, jarak `230.0 m`, densitas `0.60`, plus boost parameter di `0x4c` (`0.20 → 0.55`) & `0x58` (`0.00 → 1.25`).
     - **Sunset:** fog ungu-senja `(0.500, 0.270, 0.400)`, jarak `560.0 m`, densitas `0.80`, `0x58` (`0.00 → 0.80`).
   - **Slot 21 (`MDLS` skybox/backdrop), Slot 5 (reflection), & Slot 23:** diganti skybox malam/senja asli (bintang, bulan, matahari di horizon) sehingga refleksi mobil ikut realistis.
-- **Target kita:** buat generator varian **`Day` / `Sunset` / `Night` native** langsung dari skrip Python dengan tetap menjaga ukuran `.zip < 32 MB` (berbeda dari `Maps Pack 1` yang `130–143 MB` per sirkuit).
+- **Implementasi kita (`build_sepang_v1_4.py`):** 100% *clean-room* — `Env0` `0x1C00` dibangun dari spec `docs/formats/course.md` (`flags=0x8941`), sky dome malam berbintang + bulan + refleksi lampu stadion (`slot 21/23/24`), dan **313 lampu sorot stadion Sepang** di-*bake* langsung ke vertex color `COLOR_0` + emissive + corona halo dengan ukuran total hanya **`25.9 MB`** (`< 32 MB`, ~5.5× lebih kecil dari `Maps Pack 1`).
 
 ### B. Multi-Variant Procedural `REP4` Replay Camera (`slot 44`)
 - `Maps Pack 1` membuat `REP4` prosedural unik per sirkuit (bukan copy dari `base = fisco`):
@@ -189,19 +190,17 @@ Hasil bedah arsip referensi **`Maps Pack 1.zip`** di Google Drive `Unduhan` (Spa
   - Shot statis TV memakai `eye_keys = 4`, `roll_keys = 4` (tilt halus), dan sebagian memakai **`DOF = 1.0`**.
 - **Batas engine GT4R** (terverifikasi di `src/gt4r/race/replay_script.cpp`):
   - `variant_count()` **tidak di-hardcode** (otomatis dihitung dari `period() / lap_length`), jadi **bebas bikin `4`–`7` varian lap** (atau lebih).
-  - Limit total `ReplayRecord` = **`4096` shot** per `REP4` (contoh 7 varian × ~20 shot = ~140 shot / `~320–350 KB`, nol dampak FPS).
-- **Target kita:**
-  - Upgrade generator `REP4` di skrip `build_*.py` menjadi **multi-varian (`4–7` lap)** dengan campuran *heli/crane tracking*, *low-angle kerb + roll*, dan *DOF*.
-  - Siapkan **preset gaya siaran** yang bisa ditiru dari video referensi nyata user: **`F1 Broadcast`**, **`WEC / Le Mans Cinematic`**, dan **`GTWC Low-Kerb`**.
+  - Limit total `ReplayRecord` = **`4096` shot** per `REP4` (contoh 5–7 varian = ~100–140 shot / `~250–350 KB`, nol dampak FPS).
+- **Implementasi kita (`rep4_cinematic.py`):** generator *reusable* **5 Varian Lap Sinematik** (`Lap 1` F1 Classic TV, `Lap 2` Aerial/Drone & Crane `eye_keys=100`, `Lap 3` GTWC Low-Kerb + `roll`, `Lap 4` WEC Telephoto `f/2.0` DOF Bokeh, `Lap 5` Apex Sniper & Chase Mix + `dissolve`), otomatis cek batas gedung/tribun & terverifikasi 0 celah melintasi 7+ lap.
 
 ### C. Penonton / Crowd Ringan (`people*.kn5` & Billboard 2D)
 - Di `Maps Pack 1`, trek terasa ramai (*"con focos y publico"*) karena mesh & tekstur penonton/kru dimasukkan ke `escenario.crs` (membuat file membengkak `132–143 MB`).
-- Di skrip kita sebelumnya (`build_monza_v1_0.py`, `build_silverstone_v1_0.py`), `AC_CREW` (`421k–447k` tris) di-strip penuh demi 60 FPS & `< 32 MB`.
-- **Target kita:** uji pemakaian **crowd billboard 2D ringan** dari `people*.kn5` (atau `AC_CREW` terseleksi khusus area tribun utama/pit + *decimate*/kompres) supaya sirkuit tetap hidup tanpa mengorbankan 60 FPS maupun batas `< 32 MB`.
+- **Implementasi kita (`build_sepang_v1_4.py`):** *strip* penonton 2D RGBA *alpha-tested* (`1024×256` PNG, shaded + bendera Malaysia & checkered) dipasang otomatis mengikuti baris bangku konkret ke-5 tribun Sepang (`4.983` strip = hanya `9.966` tris, nol drop FPS, ikut ter-bake lampu sorot di mode malam!).
 
 ### Checklist Antrean Eksperimen
-- [ ] Upgrade generator `REP4` v2 (**4–7 varian lap**, `eye_keys=100` tracking, `roll`, `DOF`) & uji coba di salah satu sirkuit (`Silverstone` / `Monza v1.1` / `Red Bull Ring`).
-- [ ] Buat preset `REP4` dari video referensi nyata (**F1 / WEC / GTWC**) saat user mengirim cuplikan.
-- [ ] Uji profil **`Env0` + skybox Night & Sunset native** di pipeline Python AC → GT4R (`< 32 MB`).
-- [ ] Uji **crowd/penonton ringan** (`people*.kn5` / billboard 2D) di tribun utama.
+- [x] Upgrade generator `REP4` v2 (**5 varian lap sinematik**, `eye_keys=100` tracking, `roll`, `DOF`, obstacle clearance) — diterapkan di **Sepang Day `v1.4`** & **Sepang Night `v1.0`** (`rep4_cinematic.py`).
+- [x] Uji profil **`Env0` + skybox Night native + 313-floodlight `COLOR_0` baking** di pipeline Python AC → GT4R (`25.9 MB < 32 MB`) — siap tes HP pada **Sepang Night `v1.0`**.
+- [x] Uji **crowd/penonton 2D ringan** di ke-5 tribun utama Sepang (`9.966` tris) — masuk di **Sepang Day `v1.4`** & **Night `v1.0`**.
+- [ ] Tes **Sepang Day `v1.4`** & **Sepang Night `v1.0`** di Galaxy Z Fold 6 → jika lolos 10/10, lanjut **Sepang Sunset `v1.0`** & adopsi `rep4_cinematic.py` + Night/Crowd ke sirkuit lain.
+- [ ] Buat preset `REP4` kustom tambahan dari video referensi nyata (**F1 / WEC / GTWC**) saat user mengirim cuplikan.
 
