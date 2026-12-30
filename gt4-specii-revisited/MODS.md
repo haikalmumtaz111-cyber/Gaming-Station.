@@ -101,17 +101,19 @@ Selain mod mobil & sirkuit 3D, target garapan proyek diperluas ke **Custom HUD M
 ### A. Koleksi Custom HUD Mods (`Settings → Display → Race display`)
 | File Mod (`.zip`) | Nama di Game | Ukuran | Gaya & Fitur Utama | Status |
 |---|---|---|---|---|
-| `F1_TV_Broadcast_HUD_Decol_v1.1.zip` (`1aVL-5ibV3DoePh5ZLkl_I2edXHbzmKTK`) *(arsip `v1.0` Halo: `1ALVCnGHs6u3qHOR-oIXtd38KSU8PvYXl`)* | **F1 TV Broadcast HUD by Decol** | `10.7 KB` | Gaya **F1 26 Game HUD (`v1.1`, Opsi A)**: header **`F1 RACE`** + **5 baris pembalap (posisi pemain otomatis di tengah)**, kanan atas **tanpa minimap** (Live Time, Best Lap ungu, Last Lap, Gap depan, Fuel & Ban), serta speedometer **kotak kapsul pipih putih** di bawah-tengah (24-segmen RPM LED + Shift Lamp, Rem/Gas, kotak Gigi hitam + Suggested Gear, Boost, ASM) | 🧪 Siap uji coba di HP *(Opsi B: S1/S2/S3 berwarna + ikon ban AI + gap `-`/`+` antre setelah tes)* |
+| `F1_TV_Broadcast_HUD_Decol_v1.2.zip` (`1-A2zlL8ESouFn2DOlKbK3Bmq8-dPgXYe`) *(arsip `v1.1`: `1aVL-5ibV3DoePh5ZLkl_I2edXHbzmKTK`, `v1.0` Halo: `1ALVCnGHs6u3qHOR-oIXtd38KSU8PvYXl`)* | **F1 TV Broadcast HUD by Decol** | `9.1 KB` | Gaya **F1 26 Game HUD (`v1.2`, Opsi B Full Real-Time)**: header **`F1 RACE`** + **5 baris pembalap (posisi pemain otomatis di tengah)** dengan `f1_style = yes` (badge ban berwarna `S/M/H/I/W` live termasuk setelah pit stop, gap relatif `-`/`+` terhadap pemain, strip ungu Fastest Lap); kanan atas **tanpa minimap** dengan **tabel sektor live `S1 / S2 / S3`** berwarna otomatis **Kuning / Hijau (PB) / Ungu (Overall Best)** + **`BEST` otomatis ungu** saat pegang Fastest Lap + `LAST`, Gap depan, Fuel & Ban; speedometer **kotak kapsul pipih putih** dengan jarak kotak Gigi & speed 3-digit yang sudah dilebarkan *(membutuhkan APK `GT4 R-Spec Offline` terbaru)* | 🧪 Siap uji coba di HP (`v1.1` lolos tes 4 screenshot) |
 | *(Antrean)* | **GT3 ACC HUD by Decol** | — | Gaya *Assetto Corsa Competizione* (dashboard GT3 modern, radar/gap, ban & rem) | 📋 Target garapan berikutnya |
 | *(Antrean)* | **WEC Endurance HUD by Decol** | — | Gaya siaran *FIA WEC / 24h Le Mans* (tower kelas, fuel/stint, gap endurance) | 📋 Target garapan berikutnya |
 
 ### B. Fork Android `GT4 R-Spec Offline` (`haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline`)
-- **APK (`offline-latest`):** `GT4-R-Spec-Offline-arm64.apk` (`35.7 MB`, Drive ID `1AEMi8aPFq1BXaUyznDLvrgNwMxgy10Rb`) — package ID terpisah `org.gt4revisited.gt4r.specii.offline`, terpasang berdampingan tanpa bentrok dengan `GT4 R-Spec` resmi.
+- **APK (`offline-latest`):** `GT4-R-Spec-Offline-arm64.apk` (`~35.7 MB`, Drive ID `1AEMi8aPFq1BXaUyznDLvrgNwMxgy10Rb`) — package ID terpisah `org.gt4revisited.gt4r.specii.offline`, terpasang berdampingan tanpa bentrok dengan `GT4 R-Spec` resmi.
 - **Fitur aktif:**
   - **`AI tire grip`** (`-20%` s/d `+15%`, default **`0% Fair`** untuk menonaktifkan bonus cheat `+20%` grip AI bawaan Arcade, atau `Default +20%`).
   - **`AI pace`** (`75%` s/d `110% Alien`) untuk mengatur gas, rem, dan kecepatan tikungan AI.
-  - Sudah mendukung **Custom Mod HUDs** (`huds/`).
-  - ✅ Lolos uji coba di HP (AI Arcade & Quick Race sudah seimbang).
+  - **Custom Mod HUDs (`huds/`) + Ekstensi F1 Telemetry (Opsi B, `1cebb4c`):**
+    - `f1_style = yes` pada `[leaderboard]`: gap relatif (`-`/`+`) ke pemain, badge kompon ban live per mobil (`S` merah / `M` kuning / `H` putih / `I` hijau / `W` biru, otomatis update saat pit stop), dan indikator strip ungu + label `BEST` untuk pemegang Fastest Lap keseluruhan.
+    - Timer 3-sektor real-time (`{s1_time}`, `{s2_time}`, `{s3_time}` & `s1_state`/`s2_state`/`s3_state` `0..3` Kuning/Hijau/Ungu), `fastest_lap`, dan `tire_kind`.
+  - ✅ Build Android `arm64-v8a` sukses & terverifikasi via GitHub Actions; AI Arcade & Quick Race sudah teruji seimbang di HP.
 - **Target garapan berikutnya pada fork:**
   - 📋 **Lokalisasi Bahasa Indonesia** untuk seluruh menu `GT4 R-Spec` (R-Spec Menu, Settings, Quick Race, Custom Race, Mods, AI Difficulty) dengan toggle `Indonesia / English`.
 
