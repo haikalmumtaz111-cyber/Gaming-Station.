@@ -8,7 +8,7 @@ Dokumentasi teknis modifikasi **menu asli di dalam game Gran Turismo 4 Spec II v
 
 | Komponen | Nama File | Ukuran | Google Drive ID (`Project Mod GT4 R by Decol`) | Keterangan |
 |---|---|---|---|---|
-| **APK Fork (Signed Release)** | `GT4-D-Spec-7-arm64.apk` | `37.2 MiB` | `151ddfgXEDnzETrIukzhfe3j54KkxrSiL` | Commit `2cfc492` (`offline-latest`), langsung timpa/update tanpa uninstall dari versi signed `GT4 D-Spec 7` sebelumnya |
+| **APK Fork (Signed Release)** | `GT4-D-Spec-7-arm64.apk` | `37.2 MiB` | `151ddfgXEDnzETrIukzhfe3j54KkxrSiL` | Commit `60a2472` (`offline-latest`), langsung timpa/update tanpa uninstall dari versi signed `GT4 D-Spec 7` sebelumnya |
 | **Mod Tekstur In-Game UI** | `GT7_Dark_UI_Decol_v1.0.zip` | `10.1 MiB` | `1Em8tT91h1NL4-JJ6q8N3W10AQy7wMof_` | 45 tekstur HD (`textures/*-<16hex>.png`) + latar Title 1080p (`files/mpeg/main/start_game.png`) + `mod.ini` |
 | **Skrip Builder Python** | [`tools/build_gt7_dark_ui_mod.py`](tools/build_gt7_dark_ui_mod.py) | `29 KB` | *(Tersimpan di repo ini)* | Mempaketkan aset ke format *native texture pack* GT4R (canvas full `fw×fh × scale` + 4px *edge-clamp*) |
 
