@@ -55,15 +55,25 @@ Agar teks gelap bawaan GT4 tidak tenggelam di latar gelap, engine secara otomati
    - Unduh **`GT7_Dark_UI_Decol_v1.0.zip`** dari Google Drive (`Project Mod GT4 R by Decol`).
    - Buka **GT4 D-Spec 7 → `Mods` → `Install a mod`** → pilih `GT7_Dark_UI_Decol_v1.0.zip` dan pastikan **tercentang/aktif**.
 3. **Verifikasi 2 Pengaturan Penting:**
-   - Masuk **`Settings → Graphics`** → pastikan **`Texture packs`** aktif (`Mods' textures` / `Yes`).
+   - Masuk **`Settings → Mod` (tab `Mod`)** → pastikan **`Texture packs`** = **`The mods' textures`** *(dan baris mod menampilkan `Used 1 file, 45 textures`)*.
    - Masuk **`Settings → Display`** → pastikan **`Menu style`** = **`GT7 Dark Glass`**.
 4. **Restart game** sekali agar seluruh tekstur menu dan latar Title 1080p termuat penuh.
 
 ---
 
-## 4. Checklist Pengujian Visual di HP
+## 4. Checklist Pengujian Visual di HP (Final — Samsung Galaxy Z Fold 6)
 
-- [ ] **Title Screen:** latar studio gelap 1080p tampil penuh, logo GT4 putih terang, subjudul `D-Spec 7`.
-- [ ] **GT Mode World Map:** peta malam 2880×2160 tajam, seluruh 39 label tempat putih terbaca jelas di atas pil gelap, kursor GT7 tajam, koin `Cr.` emas.
-- [ ] **Arcade Mode (Single Race):** dial kategori obsidian gelap, teks putih jelas, 4 klip video sudut tetap berjalan.
-- [ ] **Hub `[SELECT] D-Spec 7`:** full-screen widescreen tanpa *black bar* samping, monokrom kaca gelap bersih, laci `More...` (`Tools & Utilities`) membuka dan menutup mulus.
+- [x] **Title Screen:** latar studio gelap 1080p tampil penuh, logo GT4 putih terang, subjudul `D-Spec 7`, versi `v1.10` jelas, & label **`D-Spec 7 Settings`** sudah terpasang.
+- [x] **GT Mode World Map:** peta malam **2880×2160** tajam, seluruh 39 label tempat putih terbaca jelas di atas pil gelap, kursor GT7 tajam, *NoticeBase* obsidian, & koin `Cr.` emas.
+- [x] **Arcade Mode (`Mode Selection`):** judul tengah **`Mode Selection`** putih bersih dengan bayangan halus, 4 kartu kaca gelap + ikon putih di atas latar studio gelap.
+- [x] **Arcade Mode (`Single Race`):** dial kategori obsidian gelap, teks putih jelas, 4 warna kuadran hidup, & 4 klip video sudut tetap berjalan.
+- [x] **Arcade Mode (`Course Select`):** kotak frame kaku `hidemovie0..3` sudah hilang, preview sirkuit tampil *full-screen widescreen* bersih.
+- [x] **Hub `[SELECT] D-Spec 7`:** *full-screen widescreen* tanpa *black bar* samping, monokrom kaca gelap bersih (bebas *"AI slop"*), *6-tile dock* + laci `More...` (`Tools & Utilities`).
+
+### Checksum File Final
+- **`GT4-D-Spec-7-arm64.apk`** (commit `60a2472`): `75a477c2e90a7d92d6cd93c0448f6bde5f4022bd2b0195b98a624b7e10e7f35b`
+- **`GT7_Dark_UI_Decol_v1.0.zip`**: `c46bb48e514fd86ff29ae6695988c3ea7b9d21239e1f866a7a851b17f2a2d472`
+
+### Catatan Opsional (Jika Suatu Saat Mau Revisi `v1.1`)
+- Menggelapkan latar kotak-kotak abu di menu **`Options`** in-game agar senada dengan **`Online Leaderboard`**.
+- Menghaluskan *halo* abu-abu tipis di luar lingkaran roda **`Single Race`**.

@@ -86,6 +86,8 @@ Setiap kali ada `push` ke branch `main` (atau dijalankan manual lewat **`workflo
 
 - [x] **Fixed signing keystore** di GitHub Actions Secrets agar update APK bisa langsung ditimpa tanpa uninstall.
 - [x] **UI GT7 Dark Glass** (Logo/Hero baru, Top Bar, Hub Pavilion, Quick Race course cards + car/AI sidebar, Settings pill tabs).
+- [x] **In-Game GT7 Dark Edition UI & Minimalist Hub Overhaul** (`GT7_Dark_UI_Decol_v1.0.zip` + APK `60a2472` — final & lolos tes Z Fold 6).
 - [x] **Lokalisasi Bahasa Indonesia ↔ English** untuk seluruh menu `GT4 D-Spec 7` (default English, tersimpan di `config.ini [dspec]`).
+- [ ] **Opsional UI `v1.1`:** gelapkan latar kotak-kotak `Options` in-game & haluskan *halo* abu-abu tipis di luar roda `Single Race`.
 - [ ] **Polish engine untuk HUD `v2.3`** (proporsi font tidak gepeng di layar lebar, alignment vertikal banner `OVERTAKE`/`S MODE`, dan dukungan indikator keausan ban kustom).
 - [ ] **Opsional:** sinkronisasi perubahan dari repo upstream GT4 SpecII Revisited saat ada rilis besar baru.
