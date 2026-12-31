@@ -141,19 +141,16 @@ Saat melanjutkan pengerjaan generator 5-varian `rep4_cinematic.py` ke **`v3`**, 
   4. **Lensa wide sinematik** (`16:9 H-FOV ~68°–80°`).
 
 ### B. Implementasi Hybrid Tahap 1 (Pure `.crs` `REP4` — Tanpa Build APK)
-- **Skrip reusable:** [`track-tools/rep4_fpv_drone.py`](track-tools/rep4_fpv_drone.py) (`v2.0 — Polar-Arc Choreography + Half-Lap Seamless Split`)
+- **Skrip reusable:** [`track-tools/rep4_fpv_drone.py`](track-tools/rep4_fpv_drone.py) (`v3.0 — Outside-Corner Drift + Comfortable Distance + Subtle Roll`)
 - **File uji coba terbaru di Drive (`Project Mod GT4 R by Decol`):**
-  - **`Sepang_2026_FPV_Drone_Test_v2.0.zip`** (`10Btr8-IjS-0ADlSXWg7wJMQLE2gq0hWg`, `24.73 MB`, side-by-side course ID `sepang_2026_fpv` → muncul di *World Circuits* sebagai **`Sepang 2026 [FPV Drone Cam]`**).
-  - *(Arsip `v1.0`: `Sepang_2026_FPV_Drone_Test_v1.0.zip`, `1ytdkYMAC6k5KsYmqnMXrcxkmmk40jFah` — dites lewat video `Sepangdrone` `1LPwabLKOL9AoRWH7uQjTcCtpuOd7gk1x`: 0 gojlak & 0 blokir, tapi terlalu monoton/lurus head-on dan Lap 2–3 belum aktif karena 1-record full-lap tertahan `within()` di `replay_script.cpp:204-213`.)*
-- **Upgrade inti di `v2.0` (terverifikasi simulasi eksak `ReplayCamera::pose` `within()` + `choose()`):**
-  - **Fix Lap-Switching (`8` half-lap record, `0.0 m` seam jump):** tiap lap dipecah 2 record bersambung di lurusan tengah (`~2435 m`) → tetap **100% zero-cut**, dan terverifikasi berganti otomatis `Lap 1 [2,3] → Lap 2 [4,5] → Lap 3 [6,7] → wrap Lap 1`.
-  - **Polar-Arc Pull-Back ↔ Swoop-In (`4.7 m ↔ 15.8 m`, rasio `3.35×`):** menukik rendah & dekat (`4.9–6.0 m`, `y = 0.90–1.25 m`) di zona rem/apex, lalu melesat menjauh & naik (`13.5–15.8 m`, `y = 2.8–3.8 m`) saat exit/lurusan agar trek & rival di belakang terbuka luas.
-  - **Sudut Serong 3/4 Aktif (Anti-Tongkat Selfie):** `angle_med = 25°–31°` (maks `48°` Lap 1, `60°` Lap 2, `>= 20°` di `61–71%` lap) dengan *cross-over sweep* tegas kiri ↔ kanan + *rule-of-thirds* `offset_x ±0.34` + `follow = 0.76–0.82` untuk *AimDamper inertia*.
-  - **Counter-Breathing Lens (`shown_angle`-calibrated):** `46°–50°` saat dekat/rendah (sensasi kencang) ↔ `35°–38°` saat menjauh `15 m` (mobil tetap tajam & latar epik).
-- **3 Varian Lap Zero-Cut (kini semua aktif berputar):**
-  - **Lap 1 — Cinema FPV Drone (`referensisepang` v2):** Polar-Arc `4.9–15.7 m`, altitude `0.90–3.76 m`, oblique `25–48°`, banking `±23°`.
-  - **Lap 2 — Aggressive Low-Attack & Rolling Side-Shot FPV:** Mendekat hingga `4.7 m` / `0.82 m` + sapuan **serong samping-depan hingga `60°`** di lurusan, banking `±26°`.
-  - **Lap 3 — Dynamic FPV + Full 360° Orbit:** Front-leading dinamis di tikungan + **orbit 360° penuh tanpa cut** mengelilingi bodi mobil di Back Straight Sepang (`clearance >= 5.0 m`).
-- **Langkah Hybrid Tahap 2:** Setelah feel & tuning di Sepang `v2.0` ini pas, porting sebagai mode kamera **FPV Cinema Drone real-time universal** di engine C++ **`GT4 D-Spec 7`** (berlaku di seluruh sirkuit GT4!).
+  - **`Sepang_2026_FPV_Drone_Test_v3.0.zip`** (`17CyvMPILvy-rKLRVT6Vp-3Gwgb1OCPt4`, `24.72 MB`, side-by-side course ID `sepang_2026_fpv` → muncul di *World Circuits* sebagai **`Sepang 2026 [FPV Drone Cam]`**).
+  - *(Arsip `v2.0`: `10Btr8-IjS-0ADlSXWg7wJMQLE2gq0hWg`, video `Sepangdrone2` `1w5G15o5rXsL1Aqh4NRpcBeDa3ECEjX0Y` — lap-switching & orbit 360° Lap 3 sukses 100%, tapi sisi tikungan masih inside/kebalik, jarak min `4.7 m` terlalu dekat, & roll `±26°` terlalu miring; Arsip `v1.0`: `1ytdkYMAC6k5KsYmqnMXrcxkmmk40jFah`, video `Sepangdrone` `1LPwabLKOL9AoRWH7uQjTcCtpuOd7gk1x`.)*
+- **Kalibrasi persis skrinsut referensi (`00:04, 00:09, 00:15, 00:27, 00:36, 00:42, 00:46`) di `v3.0`:**
+  - **FIXED — Arah Sorot *Outside-of-Corner* (`+cv_s`):** belok kanan (`T1, T3, T4, T6, T11`) → kamera di **sisi KIRI/LUAR (`ex = -4.2..-4.6 m`)**; belok kiri (`T2, T5, T9, T15`) → kamera di **sisi KANAN/LUAR (`ex = +4.5..+4.75 m`)** (sesuai *centrifugal drift* drone referensi).
+  - **FIXED — Jarak Nyaman Anti-Mepet (`7.6 – 14.5 m`):** dinaikkan dari `4.7 m` → minimal **`7.6 m`** (terdekat `7.8–9.4 m` di tikungan, menjauh `13.1–14.5 m` di exit/lurusan) sehingga mobil, kerb, & rival di belakang selalu lega.
+  - **FIXED — Roll Halus Natural (Maks `±10.9°`):** diturunkan >50% dari `±26°` ke **`±5.6°–10.9°`** di tikungan & hampir datar (`0°–3°`) di lurusan/low exit.
+  - **3 Varian Lap Zero-Cut Aktif (`0.0 m` seam jump):** Lap 1 *Faithful `referensisepang` Cinema FPV*, Lap 2 *Low Russian-Arm & Rolling Side-Shot (`48°`, jarak `>= 7.6 m`)*, Lap 3 *Outside-Sweep FPV + Smooth 360° Orbit radius `8.0 m` di Back Straight*.
+- **Langkah Hybrid Tahap 2:** Setelah feel `v3.0` di Sepang lolos, porting sebagai mode kamera **FPV Cinema Drone real-time universal** di engine C++ **`GT4 D-Spec 7`** (berlaku di seluruh sirkuit GT4!).
+
 
 

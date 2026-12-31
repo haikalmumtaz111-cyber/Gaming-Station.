@@ -1,31 +1,26 @@
-"""Zero-Cut FPV Cinema Drone / Front-Leading Chase REP4 Generator for GT4 R-Spec (v2.0).
+"""Zero-Cut FPV Cinema Drone / Front-Leading Chase REP4 Generator for GT4 R-Spec (v3.0).
 
 Inspired by continuous front-leading FPV / Russian-Arm cinema drone footage
 (reference: referensisepang.mp4 — 61s zero-cut dynamic front-chase at Sepang).
 
-v2.0 Upgrades (from Sepangdrone v1.0 audit vs referensisepang.mp4):
-  1. Engine Lap-Switch Fix (replay_script.cpp `within()`):
-     Each lap is split into 2 seamless half-lap records (`[0, s_mid]` + `[s_mid, L]`)
-     at a mid-lap straightaway with identical seam poses (`0.0 m` jump). Keeps
-     100% zero-cut visual continuity while fixing GT4's `within()` wrap so Lap 1,
-     Lap 2, and Lap 3 actually switch!
-  2. Expressive Pull-Back <-> Swoop-In Contrast (~3.2x: 4.8 m <-> 16.2 m):
-     - Braking / Apex / Kerb Exit -> Swoop-in close (4.8-6.2 m) & low (0.85-1.35 m)
-       at a bold 35-52° oblique 3/4 angle!
-     - Corner Exit / Fast Sweeper / Straight Surge -> Pull-back far (12.5-16.2 m)
-       & climb (2.5-3.9 m) so the car charges after the drone and reveals the circuit
-       & pursuing pack behind, then dives back in for the next corner!
-  3. Active 3/4 Oblique Cross-Over Sweeps (Zero "Selfie-Stick Head-On" Monotony):
-     Wide lateral swings `ex` (±3.8..±5.2 m) + assertive left<->right cross-overs
-     across straights and corner complexes so car flanks, wheels & rear wing stay
-     prominently visible.
-  4. Rule-of-Thirds Framing & FPV Pilot Inertia:
-     Expressive `offset_x` (±0.28..±0.34) + looser AimDamper (`follow = 0.76-0.82`)
-     so the car shifts dynamically across screen thirds with organic drone inertia.
-  5. 3 Distinct Active Zero-Cut Lap Variants:
-     - Lap 1: Cinema FPV Drone (referensisepang.mp4 v2 choreography)
-     - Lap 2: Aggressive Low-Attack & 55-65° Rolling Side-Shot FPV
-     - Lap 3: Dynamic FPV + Full 360° Zero-Cut Orbit on Back Straight
+v3.0 Refinements (from Sepangdrone2 v2.0 + 7 user-selected reference frames):
+  1. FIXED Corner Side Sign -> OUTSIDE-OF-CORNER SWING (exact match to 00:04, 00:09,
+     00:15, 00:27, 00:36, 00:42, 00:46 of referensisepang.mp4!):
+     - Turning RIGHT (`cv < 0`) -> camera swings to CAR'S LEFT / OUTSIDE (`ex < 0`),
+       framing the car's left flank + nose against the right-side inside apex kerb!
+     - Turning LEFT  (`cv > 0`) -> camera swings to CAR'S RIGHT / OUTSIDE (`ex > 0`),
+       framing the car's right flank + nose against the left-side inside apex kerb!
+     Matches natural centrifugal drone drift & opens up the view of pursuing cars!
+  2. Comfortable Cinema Distance (`7.6 m <-> 15.2 m` — ZERO cramped close-ups!):
+     Raised minimum distance from 4.7 m -> 7.6 m so the hero car + kerbs + rivals
+     behind always have clean cinematic breathing room (matching all 7 reference frames).
+  3. Subtle, Tasteful Horizon Banking (`±0..±11.5°` — ZERO dizzying 25° tilt!):
+     Dialed roll down by >50% to match referensisepang.mp4 (~2° almost level on low
+     exits like 00:42, ~5-9° on medium sweeps, max ~11-12° on sharpest corners).
+  4. Refined Altitude Sweet-Spot (`0.95 m <-> 2.85 m`) + Smooth Half-Lap Switching:
+     Preserves v2.0's verified 2-half-lap seamless switching (0.0 m seam jump) so
+     Lap 1 (faithful referensisepang), Lap 2 (low oblique rolling side-shots), and
+     Lap 3 (dynamic FPV + smooth 8.0 m radius 360° Back-Straight orbit) all cycle.
 """
 
 import math
@@ -35,7 +30,6 @@ from scipy.ndimage import gaussian_filter1d
 
 from rep4_cinematic import (
     TrackFrame,
-    _const_curve,
     _interp_curve,
     _rd32,
     _rdf,
@@ -45,14 +39,14 @@ from rep4_cinematic import (
 
 
 # Shared boundary pose at s = 0 / s = L so lap-to-lap transitions are 100% seamless!
-# Starts at an expressive low-left 3/4 oblique angle (NOT dead-center head-on!).
+# Comfortable 9.6 m left-front 3/4 oblique angle with almost level horizon (-2.5°).
 ANCHOR_START = {
-    "ex": -3.60,
-    "ey": 1.35,
-    "ez": -6.40,
-    "lens": 43.0,
-    "roll": -5.0,
-    "ox": 0.16,
+    "ex": -4.20,
+    "ey": 1.45,
+    "ez": -8.60,
+    "lens": 42.0,
+    "roll": -2.5,
+    "ox": 0.14,
     "oy": 0.04,
 }
 
@@ -73,18 +67,7 @@ def _smooth_blend_ends(arr, val_start, val_end, edge_frac=0.05):
 
 
 def _sample_track_choreography(tf, K=900):
-    """Compute event-driven track choreography signals along [0..L].
-
-    Returns:
-      ts:        normalized lap progress [0..1] (length K)
-      s_vals:    distance along lap (m)
-      cv_s:      lead-smoothed signed curvature (<0 right turn, >0 left turn)
-      tight:     corner tightness [0..1] (1 at sharp hairpins/apexes)
-      braking:   braking/entry anticipation pulse [0..1] (peaks just before corner)
-      exit_push: exit/sweeper acceleration pulse [0..1] (peaks right after corner)
-      straight:  straightaway mask [0..1]
-      split_idx: index near mid-lap on the cleanest straight for invisible half-lap split
-    """
+    """Compute event-driven track choreography signals along [0..L]."""
     L = tf.lap_len
     ts = np.linspace(0.0, 1.0, K)
     s_vals = ts * L
@@ -94,37 +77,33 @@ def _sample_track_choreography(tf, K=900):
         _, _, _, cv, _, _ = tf.sample(s, smooth=True)
         cv_raw[k] = cv
 
-    # Lead curvature by ~30 m so the drone banks & dives into corner entry organically
-    lead_bins = int(round((30.0 / L) * K))
+    # Lead slightly (~25 m) so the drone drifts smoothly to the outside on corner entry
+    lead_bins = int(round((25.0 / L) * K))
     cv_lead = np.roll(cv_raw[:-1], -lead_bins)
-    cv_s = gaussian_filter1d(cv_lead, sigma=max(3.5, K / 150.0), mode="wrap")
+    cv_s = gaussian_filter1d(cv_lead, sigma=max(4.0, K / 135.0), mode="wrap")
     cv_s = np.append(cv_s, cv_s[0])
 
     # Instantaneous corner intensity |cv|
-    abs_cv = np.abs(gaussian_filter1d(cv_raw[:-1], sigma=max(3.5, K / 160.0), mode="wrap"))
+    abs_cv = np.abs(gaussian_filter1d(cv_raw[:-1], sigma=max(4.0, K / 145.0), mode="wrap"))
     tight = np.clip(abs_cv / 0.015, 0.0, 1.0)
-    tight = gaussian_filter1d(tight, sigma=max(4.0, K / 120.0), mode="wrap")
+    tight = gaussian_filter1d(tight, sigma=max(4.5, K / 110.0), mode="wrap")
     tight = np.append(tight, tight[0])
 
-    # Derivative of tightness along track:
-    #   > 0 -> entering corner (braking zone) -> SWOOP IN!
-    #   < 0 -> exiting corner (accelerating onto straight) -> PULL BACK!
+    # Derivative of tightness: >0 braking/entry, <0 exit acceleration
     dtight = np.gradient(tight[:-1]) * (K / 18.0)
-    braking = np.clip(dtight * 2.2, 0.0, 1.0)
-    braking = gaussian_filter1d(braking, sigma=max(4.0, K / 110.0), mode="wrap")
+    braking = np.clip(dtight * 2.0, 0.0, 1.0)
+    braking = gaussian_filter1d(braking, sigma=max(4.5, K / 105.0), mode="wrap")
     braking = np.append(braking, braking[0])
 
-    exit_push = np.clip(-dtight * 2.4, 0.0, 1.0)
+    exit_push = np.clip(-dtight * 2.2, 0.0, 1.0)
     exit_push = gaussian_filter1d(exit_push, sigma=max(5.0, K / 95.0), mode="wrap")
     exit_push = np.append(exit_push, exit_push[0])
 
-    # Straightaway mask (1 on straight, 0 inside corners)
     straight = np.clip(1.0 - tight * 2.4, 0.0, 1.0)
     straight = gaussian_filter1d(straight[:-1], sigma=max(5.0, K / 90.0), mode="wrap")
     straight = np.append(straight, straight[0])
 
-    # Pick mid-lap split index in [0.42..0.58] with minimum |cv| so GT4 AimDamper
-    # reset at the half-lap record boundary is 100% invisible!
+    # Mid-lap split on the cleanest straight in [0.42..0.58] for invisible lap-switching
     i0 = int(round(0.42 * (K - 1)))
     i1 = int(round(0.58 * (K - 1)))
     split_idx = i0 + int(np.argmin(np.abs(cv_s[i0 : i1 + 1])))
@@ -143,27 +122,20 @@ def _split_and_emit_lap_records(
     roll,
     ox,
     oy,
-    follow_p=0.80,
-    follow_y=0.78,
-    fmin=30.0,
-    fmax=54.0,
+    follow_p=0.84,
+    follow_y=0.82,
+    fmin=32.0,
+    fmax=52.0,
     extra_tail=0.0,
 ):
-    """Emit 2 seamless half-lap `kind = 0x405` records covering [base_d, base_d + L + extra_tail].
-
-    Splitting at `split_idx` (e.g. ~0.50*L on a straight) guarantees GT4's
-    `ReplayCamera::pose` `within()` check exits cleanly and advances to the next
-    lap variant, while exact shared endpoints keep the transition 100% invisible!
-    """
+    """Emit 2 seamless half-lap `kind = 0x405` records covering [base_d, base_d + L + extra_tail]."""
     K = len(ex)
     s_mid = (split_idx / float(K - 1)) * L
 
     def build_half(s0, s1, sl):
-        # Tighten follow slightly right at the seam endpoints so AimDamper matches cleanly
         n_seg = len(ex[sl])
         fp_arr = np.full(n_seg, follow_p, dtype=np.float64)
         fy_arr = np.full(n_seg, follow_y, dtype=np.float64)
-        # Smooth bump to 0.96 right at the first/last 3% of each half-lap
         nb = max(3, int(round(n_seg * 0.03)))
         for j in range(nb):
             u = 1.0 - (j / float(nb))
@@ -173,7 +145,6 @@ def _split_and_emit_lap_records(
             fy_arr[n_seg - 1 - j] = follow_y + (0.96 - follow_y) * u
 
         return {
-            # kind = 0x405: car_frame=1, looks_at_car=1, full_roll=1, direct FOV deg
             "kind": 0x405,
             "start": float(s0),
             "end": float(s1),
@@ -190,14 +161,13 @@ def _split_and_emit_lap_records(
             "offset": (_interp_curve(ox[sl]), _interp_curve(oy[sl])),
         }
 
-    # Part A includes split_idx; Part B starts AT split_idx -> exact 0.0 m seam!
     rec_a = build_half(base_d, base_d + s_mid, slice(0, split_idx + 1))
     rec_b = build_half(base_d + s_mid, base_d + L + extra_tail, slice(split_idx, K))
     return [rec_a, rec_b]
 
 
-def _enforce_car_and_corridor_safety(ex, ey, ez, max_lat=5.4, min_dist_xz=4.6, min_y=0.82):
-    """Ensure camera never clips car body, tarmac, or outside barriers."""
+def _enforce_safety(ex, ey, ez, max_lat=6.0, min_dist_xz=7.4, min_y=0.90):
+    """Guarantee comfortable cinema distance (>=7.4 m), safe tarmac clearance, and corridor width."""
     ex = np.clip(ex, -max_lat, max_lat)
     ey = np.maximum(ey, min_y)
     dist = np.hypot(ex, ez)
@@ -209,125 +179,126 @@ def _enforce_car_and_corridor_safety(ex, ey, ez, max_lat=5.4, min_dist_xz=4.6, m
     return ex, ey, ez
 
 
-def _build_fpv_v2_lap1_cinema(tf, base_d, K=900, extra_tail=0.0):
-    """Variant 1 (Lap 1): Expressive Polar-Arc Cinema FPV Drone (referensisepang.mp4 v2 DNA).
+def _build_fpv_v3_lap1_cinema(tf, base_d, K=900, extra_tail=0.0):
+    """Variant 1 (Lap 1): Faithful referensisepang.mp4 Cinema FPV Drone (v3.0).
 
-    Uses polar (rad, az) around the car's nose so the drone maintains bold 28-50°
-    oblique 3/4 framing when swooping in close (4.9-6.0 m) and pulls far back
-    (13.5-15.8 m, 2.8-3.8 m high) on corner exits & straight surges — while keeping
-    lateral offset |ex| strictly inside <= 5.2 m track corridor!
+    Exact match to all 7 user reference frames (00:04, 00:09, 00:15, 00:27, 00:36, 00:42, 00:46):
+      - OUTSIDE-OF-CORNER swing: right turn (cv<0) -> ex<0 (left); left turn (cv>0) -> ex>0 (right)
+      - Comfortable distance: 7.8 m (apex/close sweep) <-> 14.8 m (exit/straight pull-back)
+      - Subtle banking roll: ±2..±11.5° max (never dizzying!)
+      - Organic altitude breathing: 0.95 m (low heroic 00:42/00:09) <-> 2.80 m (elevated 00:04/00:46)
     """
     L = tf.lap_len
     ts, _, cv_s, tight, braking, exit_push, straight, split_idx = _sample_track_choreography(tf, K=K)
 
-    # 1) Polar radial distance (true 3.1x pull-back <-> swoop-in contrast!):
-    #    - Swoop-in close (~4.9-6.0 m) on braking & apexes + rhythmic close passes
-    #    - Pull-back far (~13.5-15.8 m) on exit acceleration & straight surges
-    surge_wave = np.sin(2.0 * math.pi * (7.0 * ts + 0.08))
-    detail_wave = np.cos(2.0 * math.pi * (11.0 * ts + 0.25))
+    # 1) Distance ahead of car: comfortable 7.8 m <-> 14.8 m (zero cramped close-ups!)
+    #    - Gently swoops in to ~7.8-8.8 m through apexes & braking zones
+    #    - Pulls back smoothly to ~12.5-14.8 m on corner exits & fast straightaways
+    surge_wave = np.sin(2.0 * math.pi * (6.0 * ts + 0.08))
+    rad = (
+        10.4
+        - 2.4 * tight
+        - 1.2 * braking
+        + 3.2 * exit_push
+        + 2.6 * straight * (0.45 + 0.55 * surge_wave)
+        + 1.2 * np.cos(2.0 * math.pi * (9.0 * ts + 0.25))
+    )
+    rad = np.clip(rad, 7.8, 14.8)
+
+    # 2) OUTSIDE-OF-CORNER Polar Azimuth Angle (FIXED SIGN!):
+    #    - Right turn (cv < 0) -> outside_sign < 0 -> ex < 0 (CAR'S LEFT / OUTSIDE!)
+    #    - Left turn  (cv > 0) -> outside_sign > 0 -> ex > 0 (CAR'S RIGHT / OUTSIDE!)
+    #    Matches all 7 user screenshots (00:04, 00:09, 00:15, 00:27, 00:36, 00:42, 00:46)!
+    pull_factor = np.clip((rad - 7.8) / 7.0, 0.0, 1.0)
+    target_mag = 36.0 - 14.0 * pull_factor  # ~34-36° oblique up close, ~22° when pulled back 14.8m
+    outside_sign = np.tanh(cv_s * 185.0)    # +cv_s => RIGHT turn -> negative (LEFT), LEFT turn -> positive (RIGHT)
+    cross_sign = np.tanh(2.4 * np.sin(2.0 * math.pi * (5.0 * ts + 0.62)))
+    corner_w = np.clip(tight * 1.65, 0.0, 1.0)
+    az_sign = np.clip(corner_w * outside_sign + (1.0 - corner_w) * cross_sign, -1.0, 1.0)
+
+    # Cap lateral offset <= 5.6 m so camera stays well inside Sepang's track/runoff corridor
+    max_az_deg = np.degrees(np.arcsin(np.clip(5.6 / np.maximum(rad, 5.65), 0.0, 0.92)))
+    az_deg = np.clip(az_sign * target_mag, -max_az_deg, max_az_deg)
+    az_rad = np.radians(az_deg)
+
+    ex = rad * np.sin(az_rad)
+    ez = -rad * np.cos(az_rad)
+
+    # 3) Altitude breathing (+Y = up): 0.95 m (low heroic 00:42) <-> 2.80 m (apex view 00:04/00:46)
+    ey = (
+        1.25
+        + 1.10 * pull_factor
+        + 0.55 * np.sin(2.0 * math.pi * (7.0 * ts + 0.16))
+        - 0.25 * exit_push  # dips low on sweeping exits like 00:09 & 00:42!
+    )
+    ey = np.clip(ey, 0.95, 2.85)
+
+    # 4) Subtle, Tasteful FPV Horizon Banking Roll (MAX ±11.5° — matching screenshots!):
+    #    - Almost level (0-4°) on straights & low sweeps (00:15, 00:42)
+    #    - Gentle 8-11.5° banking in corners (00:04, 00:09, 00:27, 00:36, 00:46)
+    dex = np.gradient(ex) * (K / 45.0)
+    roll_corner = np.tanh(cv_s * 115.0) * 10.5
+    roll_sweep = np.clip(-dex * 1.4, -3.5, 3.5) * (1.0 - 0.6 * corner_w)
+    roll = np.clip(roll_corner + roll_sweep, -11.5, 11.5)
+
+    # 5) Calibrated cinema lens (43° close -> 37° far pull-back, crisp & natural!)
+    lens = 43.8 - 6.8 * pull_factor
+    lens = np.clip(lens, 36.5, 44.5)
+
+    # 6) Tasteful Rule-of-Thirds Screen Framing (matches car offset in 00:09, 00:15, 00:42):
+    #    When camera is on car's LEFT (ex < 0, right turn), car sits slightly LEFT of center
+    #    while road curves right -> ox slightly positive/negative balanced with camera aim.
+    ox = np.clip(-ex * 0.045, -0.24, 0.24)
+    oy = np.clip(0.05 - 0.04 * (ey - 1.2) / 1.6, -0.03, 0.08)
+
+    sig = max(3.2, K / 185.0)
+    ex = _smooth_blend_ends(gaussian_filter1d(ex, sigma=sig, mode="nearest"), ANCHOR_START["ex"], ANCHOR_START["ex"])
+    ey = _smooth_blend_ends(gaussian_filter1d(ey, sigma=sig, mode="nearest"), ANCHOR_START["ey"], ANCHOR_START["ey"])
+    ez = _smooth_blend_ends(gaussian_filter1d(ez, sigma=sig, mode="nearest"), ANCHOR_START["ez"], ANCHOR_START["ez"])
+    lens = _smooth_blend_ends(gaussian_filter1d(lens, sigma=sig, mode="nearest"), ANCHOR_START["lens"], ANCHOR_START["lens"])
+    roll = _smooth_blend_ends(gaussian_filter1d(roll, sigma=sig, mode="nearest"), ANCHOR_START["roll"], ANCHOR_START["roll"])
+    ox = _smooth_blend_ends(gaussian_filter1d(ox, sigma=sig, mode="nearest"), ANCHOR_START["ox"], ANCHOR_START["ox"])
+    oy = _smooth_blend_ends(gaussian_filter1d(oy, sigma=sig, mode="nearest"), ANCHOR_START["oy"], ANCHOR_START["oy"])
+    ex, ey, ez = _enforce_safety(ex, ey, ez, max_lat=5.8, min_dist_xz=7.6, min_y=0.92)
+
+    return _split_and_emit_lap_records(
+        base_d, L, split_idx, ex, ey, ez, lens, roll, ox, oy,
+        follow_p=0.84, follow_y=0.82, extra_tail=extra_tail,
+    )
+
+
+def _build_fpv_v3_lap2_low_rolling(tf, base_d, K=900, extra_tail=0.0):
+    """Variant 2 (Lap 2): Low-Slung Outside-Sweep & 45-55° Rolling Side-Shot FPV.
+
+    - Stays lower (0.92-2.05 m) like a real low Russian-Arm camera car
+    - Same OUTSIDE-OF-CORNER sweep as Lap 1, plus smooth 45-55° oblique rolling
+      side-front shots on straights (at safe 7.6-9.0 m distance, never cramped!)
+    - Subtle banking capped at ±12.5°.
+    """
+    L = tf.lap_len
+    ts, _, cv_s, tight, braking, exit_push, straight, split_idx = _sample_track_choreography(tf, K=K)
+
+    rolling_phase = np.sin(2.0 * math.pi * (5.0 * ts + 0.20))
+    in_side_shot = np.clip((straight * (0.5 - 0.5 * rolling_phase)) * 1.35, 0.0, 1.0)
+
     rad = (
         9.8
-        - 4.6 * tight
-        - 2.6 * braking
-        + 5.2 * exit_push
-        + 4.4 * straight * (0.45 + 0.55 * surge_wave)
-        + 2.4 * detail_wave
+        - 2.0 * tight
+        - 1.0 * braking
+        + 3.4 * exit_push
+        + 3.0 * straight * np.clip(rolling_phase, 0.0, 1.0)
     )
-    rad = np.clip(rad, 4.9, 15.8)
+    rad = rad * (1.0 - in_side_shot) + 8.0 * in_side_shot
+    rad = np.clip(rad, 7.6, 14.5)
 
-    # 2) Polar oblique azimuth angle (degrees off nose; + = car right, - = car left):
-    #    - Steepened tanh cross-over spends most time at bold 32-52° oblique angles
-    #      and whips decisively across the nose (zero "selfie-stick 0°" monotony!).
-    #    - Clamped dynamically by `asin(5.2 / rad)` so |ex| never exceeds 5.2 m!
-    pull_factor = np.clip((rad - 5.2) / 10.6, 0.0, 1.0)
-    target_mag = 48.0 - 24.0 * pull_factor  # 48° oblique up close, 24° when 15.8m far
-    inside_sign = np.tanh(-cv_s * 180.0)
-    cross_sign = np.tanh(3.2 * np.sin(2.0 * math.pi * (6.0 * ts + 0.65)))
-    corner_w = np.clip(tight * 1.55, 0.0, 1.0)
-    az_sign = np.clip(corner_w * inside_sign + (1.0 - corner_w) * cross_sign, -1.0, 1.0)
+    pull_factor = np.clip((rad - 7.6) / 6.9, 0.0, 1.0)
+    target_mag = (38.0 - 15.0 * pull_factor) * (1.0 - in_side_shot) + 50.0 * in_side_shot
+    outside_sign = np.tanh(cv_s * 190.0)  # OUTSIDE of turn!
+    cross_sign = np.tanh(2.5 * np.sin(2.0 * math.pi * (4.0 * ts + 0.72)))
+    corner_w = np.clip(tight * 1.65, 0.0, 1.0)
+    az_sign = np.clip(corner_w * outside_sign + (1.0 - corner_w) * cross_sign, -1.0, 1.0)
 
-    max_az_deg = np.degrees(np.arcsin(np.clip(5.2 / np.maximum(rad, 5.25), 0.0, 0.96)))
-    az_deg = np.clip(az_sign * target_mag, -max_az_deg, max_az_deg)
-    az_rad = np.radians(az_deg)
-
-    ex = rad * np.sin(az_rad)
-    ez = -rad * np.cos(az_rad)
-
-    # 3) Altitude breathing (+Y = up):
-    #    - Dips super low (~0.90-1.20 m) on close swoop-ins & braking
-    #    - Climbs gracefully (~2.8-3.8 m) during pull-backs to reveal track + rivals
-    ey = (
-        0.98
-        + 2.35 * pull_factor
-        + 0.65 * np.sin(2.0 * math.pi * (9.0 * ts + 0.14))
-        - 0.30 * braking
-    )
-    ey = np.clip(ey, 0.90, 3.80)
-
-    # 4) Dynamic FPV Banking Roll (sign(roll) == sign(cv) verified!):
-    dex = np.gradient(ex) * (K / 38.0)
-    roll_corner = np.tanh(cv_s * 130.0) * 22.0
-    roll_sweep = np.clip(-dex * 3.8, -12.0, 12.0) * (1.0 - 0.45 * corner_w)
-    roll = np.clip(roll_corner + roll_sweep, -23.0, 23.0)
-
-    # 5) Counter-breathing cinema lens (shown_angle calibrated):
-    #    45-47° close & low (blistering speed rush) -> 34-37° far pull-back (crisp car)
-    lens = 46.8 - 11.2 * pull_factor - 1.2 * tight
-    lens = np.clip(lens, 34.5, 47.5)
-
-    # 6) Rule-of-Thirds Screen Framing (`offset_x`, `offset_y`):
-    ox = np.clip(-ex * 0.068 - np.tanh(cv_s * 110.0) * 0.12, -0.34, 0.34)
-    oy = np.clip(0.06 - 0.05 * (ey - 1.3) / 2.4, -0.04, 0.10)
-
-    sig = max(2.4, K / 230.0)
-    ex = _smooth_blend_ends(gaussian_filter1d(ex, sigma=sig, mode="nearest"), ANCHOR_START["ex"], ANCHOR_START["ex"])
-    ey = _smooth_blend_ends(gaussian_filter1d(ey, sigma=sig, mode="nearest"), ANCHOR_START["ey"], ANCHOR_START["ey"])
-    ez = _smooth_blend_ends(gaussian_filter1d(ez, sigma=sig, mode="nearest"), ANCHOR_START["ez"], ANCHOR_START["ez"])
-    lens = _smooth_blend_ends(gaussian_filter1d(lens, sigma=sig, mode="nearest"), ANCHOR_START["lens"], ANCHOR_START["lens"])
-    roll = _smooth_blend_ends(gaussian_filter1d(roll, sigma=sig, mode="nearest"), ANCHOR_START["roll"], ANCHOR_START["roll"])
-    ox = _smooth_blend_ends(gaussian_filter1d(ox, sigma=sig, mode="nearest"), ANCHOR_START["ox"], ANCHOR_START["ox"])
-    oy = _smooth_blend_ends(gaussian_filter1d(oy, sigma=sig, mode="nearest"), ANCHOR_START["oy"], ANCHOR_START["oy"])
-    ex, ey, ez = _enforce_car_and_corridor_safety(ex, ey, ez, max_lat=5.3, min_dist_xz=4.8, min_y=0.88)
-
-    return _split_and_emit_lap_records(
-        base_d, L, split_idx, ex, ey, ez, lens, roll, ox, oy,
-        follow_p=0.80, follow_y=0.76, extra_tail=extra_tail,
-    )
-
-
-def _build_fpv_v2_lap2_aggressive_rolling(tf, base_d, K=900, extra_tail=0.0):
-    """Variant 2 (Lap 2): Aggressive Low-Attack & 55-68° Rolling Side-Shot FPV.
-
-    - Asphalt-skimming close attacks (4.7 m, ey 0.82 m) in corners
-    - Dramatic 55-68° oblique car-to-car rolling side-front shots on straights
-      alternating with fast 15 m pull-backs!
-    - Sharper ±25° FPV banking and wider 39-50° cinema lens.
-    """
-    L = tf.lap_len
-    ts, _, cv_s, tight, braking, exit_push, straight, split_idx = _sample_track_choreography(tf, K=K)
-
-    rolling_phase = np.sin(2.0 * math.pi * (6.0 * ts + 0.18))
-    in_side_shot = np.clip((straight * (0.5 - 0.5 * rolling_phase)) * 1.45, 0.0, 1.0)
-
-    rad = (
-        8.8
-        - 3.8 * tight
-        - 2.2 * braking
-        + 5.2 * exit_push
-        + 4.8 * straight * np.clip(rolling_phase, 0.0, 1.0)
-        + 1.6 * np.cos(2.0 * math.pi * (9.0 * ts + 0.4))
-    )
-    rad = rad * (1.0 - in_side_shot) + 5.1 * in_side_shot
-    rad = np.clip(rad, 4.7, 15.0)
-
-    pull_factor = np.clip((rad - 4.7) / 10.3, 0.0, 1.0)
-    target_mag = (52.0 - 26.0 * pull_factor) * (1.0 - in_side_shot) + 64.0 * in_side_shot
-    inside_sign = np.tanh(-cv_s * 190.0)
-    cross_sign = np.tanh(3.4 * np.sin(2.0 * math.pi * (5.0 * ts + 0.72)))
-    corner_w = np.clip(tight * 1.55, 0.0, 1.0)
-    az_sign = np.clip(corner_w * inside_sign + (1.0 - corner_w) * cross_sign, -1.0, 1.0)
-
-    max_az_deg = np.degrees(np.arcsin(np.clip(5.3 / np.maximum(rad, 5.35), 0.0, 0.96)))
+    max_az_deg = np.degrees(np.arcsin(np.clip(6.0 / np.maximum(rad, 6.05), 0.0, 0.92)))
     az_deg = np.clip(az_sign * target_mag, -max_az_deg, max_az_deg)
     az_rad = np.radians(az_deg)
 
@@ -335,25 +306,25 @@ def _build_fpv_v2_lap2_aggressive_rolling(tf, base_d, K=900, extra_tail=0.0):
     ez = -rad * np.cos(az_rad)
 
     ey = (
-        0.86
-        + 1.65 * pull_factor
-        + 0.45 * np.sin(2.0 * math.pi * (10.0 * ts + 0.30))
-        - 0.08 * in_side_shot
+        0.96
+        + 0.85 * pull_factor
+        + 0.35 * np.sin(2.0 * math.pi * (8.0 * ts + 0.25))
+        - 0.05 * in_side_shot
     )
-    ey = np.clip(ey, 0.82, 2.95)
+    ey = np.clip(ey, 0.92, 2.15)
 
-    dex = np.gradient(ex) * (K / 36.0)
-    roll_corner = np.tanh(cv_s * 135.0) * 25.0
-    roll_sweep = np.clip(-dex * 4.2, -13.0, 13.0) * (1.0 - 0.5 * corner_w)
-    roll = np.clip(roll_corner + roll_sweep, -26.0, 26.0)
+    dex = np.gradient(ex) * (K / 45.0)
+    roll_corner = np.tanh(cv_s * 120.0) * 11.5
+    roll_sweep = np.clip(-dex * 1.5, -4.0, 4.0) * (1.0 - 0.6 * corner_w)
+    roll = np.clip(roll_corner + roll_sweep, -12.5, 12.5)
 
-    lens = 49.0 - 9.5 * pull_factor + 1.2 * in_side_shot
-    lens = np.clip(lens, 38.0, 50.5)
+    lens = 45.0 - 6.5 * pull_factor + 1.0 * in_side_shot
+    lens = np.clip(lens, 38.0, 46.5)
 
-    ox = np.clip(-ex * 0.068 - np.tanh(cv_s * 115.0) * 0.13, -0.34, 0.34)
-    oy = np.clip(0.07 - 0.04 * (ey - 1.1) / 1.8, -0.03, 0.11)
+    ox = np.clip(-ex * 0.045, -0.24, 0.24)
+    oy = np.clip(0.06 - 0.03 * (ey - 1.0) / 1.1, -0.02, 0.09)
 
-    sig = max(2.4, K / 230.0)
+    sig = max(3.2, K / 185.0)
     ex = _smooth_blend_ends(gaussian_filter1d(ex, sigma=sig, mode="nearest"), ANCHOR_START["ex"], ANCHOR_START["ex"])
     ey = _smooth_blend_ends(gaussian_filter1d(ey, sigma=sig, mode="nearest"), ANCHOR_START["ey"], ANCHOR_START["ey"])
     ez = _smooth_blend_ends(gaussian_filter1d(ez, sigma=sig, mode="nearest"), ANCHOR_START["ez"], ANCHOR_START["ez"])
@@ -361,26 +332,20 @@ def _build_fpv_v2_lap2_aggressive_rolling(tf, base_d, K=900, extra_tail=0.0):
     roll = _smooth_blend_ends(gaussian_filter1d(roll, sigma=sig, mode="nearest"), ANCHOR_START["roll"], ANCHOR_START["roll"])
     ox = _smooth_blend_ends(gaussian_filter1d(ox, sigma=sig, mode="nearest"), ANCHOR_START["ox"], ANCHOR_START["ox"])
     oy = _smooth_blend_ends(gaussian_filter1d(oy, sigma=sig, mode="nearest"), ANCHOR_START["oy"], ANCHOR_START["oy"])
-    ex, ey, ez = _enforce_car_and_corridor_safety(ex, ey, ez, max_lat=5.3, min_dist_xz=4.7, min_y=0.82)
+    ex, ey, ez = _enforce_safety(ex, ey, ez, max_lat=6.0, min_dist_xz=7.6, min_y=0.92)
 
     return _split_and_emit_lap_records(
         base_d, L, split_idx, ex, ey, ez, lens, roll, ox, oy,
-        follow_p=0.82, follow_y=0.78, extra_tail=extra_tail,
+        follow_p=0.84, follow_y=0.82, extra_tail=extra_tail,
     )
 
 
-def _build_fpv_v2_lap3_orbit_cinema(tf, base_d, K=900, extra_tail=0.0):
-    """Variant 3 (Lap 3): Expressive FPV + Full 360° Zero-Cut Orbit on Back Straight!
-
-    Dynamic pull-back/swoop-in FPV through every corner, plus a silky-smooth full
-    360° drone orbit (front -> right flank -> low rear chase -> left flank -> front!)
-    along the longest straightaway (Sepang Back Straight ~4350-5050 m).
-    """
+def _build_fpv_v3_lap3_orbit_cinema(tf, base_d, K=900, extra_tail=0.0):
+    """Variant 3 (Lap 3): Outside-Sweep Cinema FPV + Smooth 8.0 m 360° Back-Straight Orbit."""
     L = tf.lap_len
     ts, _, cv_s, tight, braking, exit_push, straight, split_idx = _sample_track_choreography(tf, K=K)
 
-    # Find longest straight strictly in the 2nd half (after split_idx + margin, before 0.93)
-    # so the entire 360° orbit executes cleanly inside Part B without crossing a seam!
+    # Longest straight strictly inside Part B so full 360° orbit never crosses a seam
     is_str = (tight < 0.14) & (np.arange(K) > split_idx + 20) & (ts < 0.92)
     best_a, best_b = 0, 0
     cur_a = None
@@ -404,44 +369,50 @@ def _build_fpv_v2_lap3_orbit_cinema(tf, base_d, K=900, extra_tail=0.0):
         theta[best_a:best_b] = 2.0 * math.pi * s_u
         orbit_mask[best_a:best_b] = np.sin(math.pi * u) ** 1.4
 
-    # Base expressive pull-back / swoop-in radius
     rad_base = (
-        9.6
-        - 4.0 * tight
-        - 2.0 * braking
-        + 4.5 * exit_push
-        + 2.5 * np.sin(2.0 * math.pi * (8.0 * ts + 0.15))
+        10.4
+        - 2.4 * tight
+        - 1.2 * braking
+        + 3.2 * exit_push
+        + 1.6 * np.sin(2.0 * math.pi * (6.0 * ts + 0.15))
     )
-    rad = np.clip(rad_base, 5.2, 15.5) * (1.0 - orbit_mask) + 6.0 * orbit_mask
+    # Comfortable 8.0 m radius during 360° orbit (not cramped!)
+    rad = np.clip(rad_base, 7.8, 14.6) * (1.0 - orbit_mask) + 8.0 * orbit_mask
 
-    inside_bias = np.tanh(-cv_s * 140.0) * 4.4
-    crossover = np.tanh(2.2 * np.sin(2.0 * math.pi * (6.0 * ts + 0.55))) * 4.2
-    corner_w = np.clip(tight * 1.45, 0.0, 1.0)
-    lat_front = (corner_w * inside_bias + (1.0 - corner_w) * crossover) * (1.0 - orbit_mask)
+    pull_factor = np.clip((rad - 7.8) / 6.8, 0.0, 1.0)
+    target_mag = 35.0 - 13.0 * pull_factor
+    outside_sign = np.tanh(cv_s * 185.0)  # OUTSIDE of turn!
+    cross_sign = np.tanh(2.4 * np.sin(2.0 * math.pi * (5.0 * ts + 0.55)))
+    corner_w = np.clip(tight * 1.65, 0.0, 1.0)
+    az_sign = np.clip(corner_w * outside_sign + (1.0 - corner_w) * cross_sign, -1.0, 1.0)
 
-    ex = rad * np.sin(theta) + lat_front
-    ez = -rad * np.cos(theta)
+    max_az_deg = np.degrees(np.arcsin(np.clip(5.6 / np.maximum(rad, 5.65), 0.0, 0.92)))
+    az_front = np.radians(np.clip(az_sign * target_mag, -max_az_deg, max_az_deg))
 
-    pull_factor = np.clip((rad - 5.5) / 10.0, 0.0, 1.0)
+    # Blend azimuth cleanly into full 0..2*pi orbit on Back Straight
+    az_total = az_front * (1.0 - orbit_mask) + theta * orbit_mask
+    ex = rad * np.sin(az_total)
+    ez = -rad * np.cos(az_total)
+
     ey = (
-        (1.15 + 1.85 * pull_factor + 0.65 * np.sin(2.0 * math.pi * (8.0 * ts + 0.25))) * (1.0 - orbit_mask)
-        + (1.35 + 0.45 * np.sin(theta)) * orbit_mask
+        (1.25 + 1.10 * pull_factor + 0.50 * np.sin(2.0 * math.pi * (7.0 * ts + 0.2))) * (1.0 - orbit_mask)
+        + (1.55 + 0.35 * np.sin(theta)) * orbit_mask
     )
-    ey = np.clip(ey, 0.90, 3.65)
+    ey = np.clip(ey, 0.95, 2.85)
 
-    dex = np.gradient(ex) * (K / 38.0)
-    roll_corner = np.tanh(cv_s * 125.0) * 21.0 * (1.0 - orbit_mask)
-    roll_sweep = np.clip(-dex * 3.5, -10.0, 10.0) * (1.0 - 0.5 * corner_w) * (1.0 - orbit_mask)
-    roll_orb = 14.0 * np.sin(theta) * orbit_mask
-    roll = np.clip(roll_corner + roll_sweep + roll_orb, -23.0, 23.0)
+    dex = np.gradient(ex) * (K / 45.0)
+    roll_corner = np.tanh(cv_s * 115.0) * 10.5 * (1.0 - orbit_mask)
+    roll_sweep = np.clip(-dex * 1.4, -3.5, 3.5) * (1.0 - 0.6 * corner_w) * (1.0 - orbit_mask)
+    roll_orb = 7.5 * np.sin(theta) * orbit_mask  # gentle 7.5° tilt during orbit!
+    roll = np.clip(roll_corner + roll_sweep + roll_orb, -11.5, 11.5)
 
-    lens = (45.5 - 9.0 * pull_factor) * (1.0 - orbit_mask) + 46.5 * orbit_mask
-    lens = np.clip(lens, 35.5, 48.0)
+    lens = (43.5 - 6.5 * pull_factor) * (1.0 - orbit_mask) + 44.0 * orbit_mask
+    lens = np.clip(lens, 36.5, 45.0)
 
-    ox = np.clip(-ex * 0.055 * (1.0 - orbit_mask), -0.30, 0.30)
-    oy = np.clip(0.05 - 0.04 * (ey - 1.4) / 2.2, -0.04, 0.09)
+    ox = np.clip(-ex * 0.042 * (1.0 - orbit_mask), -0.22, 0.22)
+    oy = np.clip(0.05 - 0.04 * (ey - 1.2) / 1.6, -0.03, 0.08)
 
-    sig = max(2.6, K / 220.0)
+    sig = max(3.0, K / 190.0)
     ex = _smooth_blend_ends(gaussian_filter1d(ex, sigma=sig, mode="nearest"), ANCHOR_START["ex"], ANCHOR_START["ex"])
     ey = _smooth_blend_ends(gaussian_filter1d(ey, sigma=sig, mode="nearest"), ANCHOR_START["ey"], ANCHOR_START["ey"])
     ez = _smooth_blend_ends(gaussian_filter1d(ez, sigma=sig, mode="nearest"), ANCHOR_START["ez"], ANCHOR_START["ez"])
@@ -449,31 +420,26 @@ def _build_fpv_v2_lap3_orbit_cinema(tf, base_d, K=900, extra_tail=0.0):
     roll = _smooth_blend_ends(gaussian_filter1d(roll, sigma=sig, mode="nearest"), ANCHOR_START["roll"], ANCHOR_START["roll"])
     ox = _smooth_blend_ends(gaussian_filter1d(ox, sigma=sig, mode="nearest"), ANCHOR_START["ox"], ANCHOR_START["ox"])
     oy = _smooth_blend_ends(gaussian_filter1d(oy, sigma=sig, mode="nearest"), ANCHOR_START["oy"], ANCHOR_START["oy"])
-    ex, ey, ez = _enforce_car_and_corridor_safety(ex, ey, ez, max_lat=6.1, min_dist_xz=5.0, min_y=0.88)
+    ex, ey, ez = _enforce_safety(ex, ey, ez, max_lat=8.2, min_dist_xz=7.6, min_y=0.92)
 
     return _split_and_emit_lap_records(
         base_d, L, split_idx, ex, ey, ez, lens, roll, ox, oy,
-        follow_p=0.82, follow_y=0.80, extra_tail=extra_tail,
+        follow_p=0.84, follow_y=0.82, extra_tail=extra_tail,
     )
 
 
 def build_fpv_drone_rep4(rnw4_bytes, K=900):
-    """Build 3-variant zero-cut FPV Cinema Drone REP4 v2.0 (slot 44) for any RNW4 track."""
+    """Build 3-variant zero-cut FPV Cinema Drone REP4 v3.0 (slot 44) for any RNW4 track."""
     geom = parse_rnw4_geometry(rnw4_bytes)
     tf = TrackFrame(geom)
     L = tf.lap_len
 
-    # 2 seamless half-lap records per lap -> 8 records total (Lap 0 + 3 distinct lap variants)!
-    # Lap 0 (pre-line / start) & Lap 1 -> Variant 1 (Cinema FPV referensisepang v2)
-    # Lap 2                            -> Variant 2 (Aggressive Low-Attack + Rolling Side-Shot)
-    # Lap 3                            -> Variant 3 (Expressive FPV + Full 360° Back-Straight Orbit)
     recs = []
-    recs += _build_fpv_v2_lap1_cinema(tf, base_d=0.0 * L, K=K)
-    recs += _build_fpv_v2_lap1_cinema(tf, base_d=1.0 * L, K=K)
-    recs += _build_fpv_v2_lap2_aggressive_rolling(tf, base_d=2.0 * L, K=K)
-    recs += _build_fpv_v2_lap3_orbit_cinema(tf, base_d=3.0 * L, K=K, extra_tail=25.0)
+    recs += _build_fpv_v3_lap1_cinema(tf, base_d=0.0 * L, K=K)
+    recs += _build_fpv_v3_lap1_cinema(tf, base_d=1.0 * L, K=K)
+    recs += _build_fpv_v3_lap2_low_rolling(tf, base_d=2.0 * L, K=K)
+    recs += _build_fpv_v3_lap3_orbit_cinema(tf, base_d=3.0 * L, K=K, extra_tail=25.0)
 
-    # Roadside ReplayPoints (for Dive / fallback)
     n_pts = max(80, int(round(L / 32.0)))
     pts_spec = []
     for i in range(n_pts):
@@ -538,8 +504,7 @@ def verify_fpv_rep4(rep4, expected_variants=3):
         e = _rdf(rep4, o + 8)
         assert kind == 0x405, f"Expected kind 0x405, got {hex(kind)}"
         assert e > s
-        # Crucial for GT4 `within()` lap advancement: every single record must be < 0.95*lap_len!
-        assert (e - s) < 0.95 * lap_len, f"Record {i} spans full lap ({e - s:.1f}m) — would block lap switching!"
+        assert (e - s) < 0.95 * lap_len, f"Record {i} spans full lap ({e - s:.1f}m)!"
         if recs:
             assert s >= recs[-1][1] - 1e-4
 
@@ -567,7 +532,6 @@ def verify_fpv_rep4(rep4, expected_variants=3):
             max_step_pos = max(max_step_pos, float(dpos.max()))
         recs.append((i, s, e, (xs[0], ys[0], zs[0], rls[0]), (xs[-1], ys[-1], zs[-1], rls[-1])))
 
-    # Check exact 0.0m seam continuity across all consecutive records
     max_seam_jump = 0.0
     for i in range(len(recs) - 1):
         p_end = np.array(recs[i][4][:3])
@@ -579,7 +543,6 @@ def verify_fpv_rep4(rep4, expected_variants=3):
     variants = max(1, int(period / lap_len + 0.5))
     assert variants == expected_variants, f"Expected {expected_variants} variants, got {variants}"
 
-    # EXACT C++ simulation of `ReplayCamera::pose` (`within()` + `choose()`) across 6 laps!
     def distance(crossings, v):
         d = float(crossings) * lap_len + v
         if d < 0 or d < end or not (period > 0):
@@ -628,14 +591,14 @@ def verify_fpv_rep4(rep4, expected_variants=3):
                 seen.append(cur[0])
         visited_per_lap[lap_cross] = seen
 
-    # Verify Lap 1, Lap 2, and Lap 3 each visit DIFFERENT records (proving lap-switching works!)
     assert visited_per_lap[1] != visited_per_lap[2], f"Lap 2 stuck on Lap 1! {visited_per_lap}"
     assert visited_per_lap[2] != visited_per_lap[3], f"Lap 3 stuck on Lap 2! {visited_per_lap}"
     assert visited_per_lap[4][-len(visited_per_lap[1]):] == visited_per_lap[1], f"Lap 4 didn't wrap to Lap 1! {visited_per_lap}"
     assert visited_per_lap[5] == visited_per_lap[2], f"Lap 5 didn't wrap to Lap 2! {visited_per_lap}"
 
-    assert min_y >= 0.80, f"Camera dips too low ({min_y:.2f} m)"
-    assert min_dist_xz >= 4.50, f"Camera too close to car ({min_dist_xz:.2f} m)"
+    assert min_y >= 0.88, f"Camera dips too low ({min_y:.2f} m)"
+    assert min_dist_xz >= 7.40, f"Camera too close/cramped ({min_dist_xz:.2f} m)"
+    assert max_abs_roll <= 13.0, f"Roll too tilted ({max_abs_roll:.2f} deg)"
     assert max_seam_jump < 1e-4, f"Seam jump detected ({max_seam_jump:.4f} m)"
 
     return {
@@ -645,7 +608,6 @@ def verify_fpv_rep4(rep4, expected_variants=3):
         "size_bytes": len(rep4),
         "eye_y_range": (round(min_y, 2), round(max_y, 2)),
         "dist_xz_range": (round(min_dist_xz, 2), round(max_dist_xz, 2)),
-        "pull_swoop_ratio": round(max_dist_xz / min_dist_xz, 2),
         "max_abs_ex": round(max_abs_ex, 2),
         "max_abs_roll_deg": round(max_abs_roll, 2),
         "max_keyframe_step_m": round(max_step_pos, 3),
