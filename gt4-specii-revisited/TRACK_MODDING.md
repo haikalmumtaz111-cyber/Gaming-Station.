@@ -198,9 +198,11 @@ Hasil bedah arsip referensi **`Maps Pack 1.zip`** di Google Drive `Unduhan` (Spa
 - **Implementasi kita (`build_sepang_v1_4.py`):** *strip* penonton 2D RGBA *alpha-tested* (`1024×256` PNG, shaded + bendera Malaysia & checkered) dipasang otomatis mengikuti baris bangku konkret ke-5 tribun Sepang (`4.983` strip = hanya `9.966` tris, nol drop FPS, ikut ter-bake lampu sorot di mode malam!).
 
 ### Checklist Antrean Eksperimen
-- [x] Upgrade generator `REP4` v2 (**5 varian lap sinematik**, **3D Möller-Trumbore raycaster `0/104` blocked**, **Gaussian gimbal smoothing `max_dy=0.168m`**, `eye_keys=100`, `roll`, `DOF`) — diterapkan di **Sepang Day `v1.5`** & **Sepang Night `v1.1`** (`rep4_cinematic.py`).
+- [x] Upgrade generator `REP4` v2 (**5 varian lap sinematik**, **3D Möller-Trumbore raycaster**, **Gaussian gimbal smoothing `max_dy=0.168m`**, `eye_keys=100`, `roll`, `DOF`) — diterapkan di **Sepang Day `v1.5`** & **Sepang Night `v1.1`** (`rep4_cinematic.py`).
+- [x] Audit video tes **Sepang Day `v1.5`** (5 lap + wrap Lap 6, `06:28` di Drive `Uji coba`) — gimbal & 5-lap loop mulus, tetapi ditemukan 5 kategori bug kamera (pit wall `02:30`/`05:08`, catchfence/guardrail, gantry PETRONAS/Fly Emirates, tiang vertikal, crest rumput). Seluruh timestamp, akar masalah, & rancangan lengkap upgrade **`rep4_cinematic.py` v3** sudah dicatat permanen di [`REPLAY_CAMERA_MODDING.md`](REPLAY_CAMERA_MODDING.md).
 - [x] Uji & poles profil **`Env0` + skybox Night native Velvety Midnight + 313-floodlight `COLOR_0` baking** (`25.9 MB < 32 MB`) — terverifikasi 60 FPS pada tes video `v1.0` & dipoles kontras malamnya di **Sepang Night `v1.1`**.
 - [x] Uji **crowd/penonton 2D ringan** di ke-5 tribun utama Sepang (`9.966` tris) — terverifikasi ramai & 60 FPS di tes video Galaxy Z Fold 6 (**Day `v1.5`** & **Night `v1.1`**).
-- [ ] Tes **Sepang Day `v1.5`** & **Sepang Night `v1.1`** di Galaxy Z Fold 6 → jika lolos 10/10, publikasi update `gtmods.site`, lanjut **Sepang Sunset `v1.0`**, & adopsi `rep4_cinematic.py` v2 + Night/Crowd ke sirkuit lain.
-- [ ] Buat preset `REP4` kustom tambahan dari video referensi nyata (**F1 / WEC / GTWC**) saat user mengirim cuplikan.
+- [ ] **Blueprint tersimpan (`v3`):** Eksekusi upgrade **`rep4_cinematic.py` v3** (Strict `RNW4` wall-crossing ban, `n_checks=28` + 5-ray frustum bundle + `2.4 m` lens bubble, mid-ray terrain LOS, & tire-wall occluders) untuk Sepang Day `v1.6` / Night `v1.2` & adopsi ke sirkuit lain (lihat [`REPLAY_CAMERA_MODDING.md`](REPLAY_CAMERA_MODDING.md)).
+- [ ] **Fokus aktif:** Buat preset `REP4` kustom baru dari video klip referensi nyata di **Sepang** (menunggu klip diunggah ke Google Drive).
+
 
