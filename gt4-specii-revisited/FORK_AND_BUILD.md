@@ -13,10 +13,10 @@ Fork ini awalnya dibuat untuk mengatasi **bonus cheat grip `+20%`** yang di-*har
 | **Repo Fork** | `haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline` |
 | **Package ID** | `org.gt4revisited.gt4r.specii.offline` *(side-by-side aman bareng `GT4 R-Spec` resmi)* |
 | **Nama Launcher** | **GT4 D-Spec 7** |
-| **ABI Target** | `arm64-v8a` (`37 MB`, signed Release APK) |
+| **ABI Target** | `arm64-v8a` (`37.2 MiB`, signed Release APK) |
 | **Release Tag** | `offline-latest` (`GT4-D-Spec-7-arm64.apk`, Drive ID **`151ddfgXEDnzETrIukzhfe3j54KkxrSiL`**) |
 | **Backup Keystore (Drive Privat)** | `gt4-dspec7-release.jks` (`1Ka6-zEqQMMVBISiJ0cgKxFTYK80EsELe`) & `gt4-dspec7-signing-backup.txt` (`1iejkN_04IEi9Y2oFiEJZJAzfLKetQWfK`) |
-| **Commit Engine Terbaru** | `6741c90` |
+| **Commit Engine Terbaru** | `2cfc492` |
 
 ---
 
@@ -32,10 +32,11 @@ Fork ini awalnya dibuat untuk mengatasi **bonus cheat grip `+20%`** yang di-*har
 | **`4330161`** | Fix pembacaan piksel `Tex1::Image::rgba` sebagai `u32` untuk `map_trim`. |
 | **`f59f6ff`** | Telemetri visual F1 2026 (`ers_batt`, `ers_state` 6-state, `s_mode`, `s_mode_dist`, `overtake_dist`), **minimap pita trek berputar dinamis** (`dynamic = yes`), tab stopwatch Fastest Lap, dan fix dash kosong ASCII `0x7F` (`-'--.---` di Lap 1). |
 | **`6741c90`** | **Upgrade penuh `GT4 D-Spec 7` (Paket 1 + 2 + 3):** ikon launcher baru (5 ukuran `mipmap-*`) + hero GT3 gelap embedded (`packaging/hero_gt7.png`), engine tema **`GT7 Dark Glass`** (`dspec_ui.h/.cpp` — toggleable ke `Classic GT4` di Settings), Top Header Bar persisten (jam lokal + badge jumlah mod aktif), Hub GT7 (*primary oval pills* + grid kartu *pavilion*), Quick Race dengan **grid kartu foto + minimap `GTCM` sirkuit** & **panel spek mobil (`PS/kg/drivetrain`) + status AI Grip/Pace**, Settings **tab pill horizontal**, switch bahasa **English ↔ Bahasa Indonesia** (di Settings & tombol cepat Hub), dan **permanent Release signing keystore** via GitHub Secrets. |
+| **`2cfc492`** | **In-Game GT7 Dark UI Hooks & Minimalist Hub Overhaul:** dukungan latar PNG still 1080p di *Title Screen* (`menu_movies.h/.cpp` → `mpeg/main/start_game.png`), hook kontras otomatis *mod-aware* untuk menu asli GT4 (`menu_page_drawer.h` — label putih + pil gelap pada World Map, obsidian NoticeBase/DateUS, Title veil, Arcade white labels & quadrant boost), subjudul Title & badge menu **`D-Spec 7`**, serta perombakan penuh Hub menjadi **full-screen widescreen monokrom kaca gelap minimalis** + *6-tile dock* & laci melayang **`Tools & Utilities`** (anti *"AI slop"*). |
 
 ### File Kunci yang Diubah pada Fork
 - **Identitas & Aset:** `android/app/build.gradle`, `android/app/src/main/res/mipmap-*/ic_launcher.png`, `android/app/src/*/res/values/strings.xml`, `packaging/icon.png`, `packaging/hero_gt7.png`, `CMakeLists.txt`, `src/gt4r/app/app_identity.h`
-- **Tema GT7 Dark Glass & Bahasa EN/ID:** `src/gt4r/app/dspec_ui.h`, `src/gt4r/app/dspec_ui.cpp`, `src/gt4r/app/rspec_face.cpp`, `src/gt4r/app/page.cpp`, `src/gt4r/app/screen_hub.cpp`, `src/gt4r/app/screen_quick_race.cpp`, `src/gt4r/app/screen_settings.cpp`
+- **Tema GT7 Dark Glass, In-Game UI Hooks & Bahasa EN/ID:** `src/gt4r/app/dspec_ui.h`, `src/gt4r/app/dspec_ui.cpp`, `src/gt4r/app/menu_movies.h`, `src/gt4r/app/menu_movies.cpp`, `src/gt4r/app/menu_page_drawer.h`, `src/gt4r/menu/title_page.cpp`, `src/gt4r/app/screen_menu_viewer.cpp`, `src/gt4r/app/rspec_face.cpp`, `src/gt4r/app/page.cpp`, `src/gt4r/app/screen_hub.cpp`, `src/gt4r/app/screen_quick_race.cpp`, `src/gt4r/app/screen_settings.cpp`
 - **AI Balance & Telemetri HUD F1:** `src/gt4r/app/offline_ai.h`, `src/gt4r/app/race_world.cpp`, `src/gt4r/app/race_hud.cpp`, `src/gt4r/race/mod_hud.cpp`, `src/gt4r/app/screen_race.cpp`
 - **CI/CD Android APK:** `.github/workflows/offline-android.yml`
 
