@@ -128,10 +128,29 @@ Saat melanjutkan pengerjaan generator 5-varian `rep4_cinematic.py` ke **`v3`**, 
 
 ---
 
-## 6. Proyek Preset Kamera Replay Kustom (Dari Video Referensi Nyata)
+## 6. Proyek Preset Kamera Replay Kustom — Zero-Cut FPV Cinema Drone (`referensisepang.mp4`)
 
-> **Status:** ⏳ Menunggu video klip referensi nyata di **Sepang** diunggah ke Google Drive.
+> **Status:** 🧪 **Prototype Hybrid Tahap 1 (`REP4` `kind = 0x405`) SIAP TES DI HP!**
 
-Rencana kerja saat video klip referensi masuk:
-1. Unduh & ekstrak frame/cut dari video referensi (analisis komposisi tiap shot: tinggi kamera, jarak lateral, sudut pan/tilt, panjang lensa/FOV, pergerakan dolly/static/heli, roll, dan ritme cut).
-2. Buat modul/preset `REP4` tersendiri (terpisah dari generator 5-varian umum agar bisa dipakai sebagai paket/varian khusus) yang mereplikasi gaya sinematografi klip referensi tersebut secara presisi di koordinat `RNW4` Sepang (dan bisa digeneralisasi ke sirkuit lain).
+### A. Sumber Referensi & Bedah Sinematografi
+- **File referensi:** Drive folder `Referensi` (`1VH_cbWqk1blQHCd_PlLiR_KcMMdtI9aw`) → `referensisepang.mp4` (`1ZILQT1dF8XrGHz3qImkfWvu6gkVrd4jf`, `15.2 MB`, `1280×720`, `30 fps`, `61.2 detik`).
+- **Karakteristik:** **1 *continuous shot* tanpa cut (0 *scene cut*)** bergaya **FPV Cinema Drone / Front-Leading Russian Arm** tepat di depan hidung mobil (Rexy & Roxy Porsche 911 GT3 R di Sepang Sunset, Turn 1–14):
+  1. Terbang `5–13 m` di depan hidung mobil di atas koridor aspal → **0% pernah terhalang tembok/pagar/tiang**.
+  2. **Dynamic FPV Banking Roll (`±12°–24°`)** tersinkron arah tikungan.
+  3. **Altitude breathing (`0.85–3.3 m`) + apex weave (`-3.1..+3.1 m`)** organik.
+  4. **Lensa wide sinematik** (`16:9 H-FOV ~68°–80°`).
+
+### B. Implementasi Hybrid Tahap 1 (Pure `.crs` `REP4` — Tanpa Build APK)
+- **Skrip reusable:** [`track-tools/rep4_fpv_drone.py`](track-tools/rep4_fpv_drone.py)
+- **File uji coba di Drive (`Project Mod GT4 R by Decol`):** **`Sepang_2026_FPV_Drone_Test_v1.0.zip`** (`1ytdkYMAC6k5KsYmqnMXrcxkmmk40jFah`, `24.68 MB`, side-by-side course ID `sepang_2026_fpv` → muncul di *World Circuits* sebagai **`Sepang 2026 [FPV Drone Cam]`**).
+- **Teknis terverifikasi terhadap source C++ GT4R (`car_pose.cpp:36`, `replay_script.cpp:272-329`):**
+  - Memakai **`kind = 0x405`** (`car_frame = 1`, `looks_at_car = 1`, `full_roll = 1`, `lens_is_width = 0`), `800` keyframe/lap, `max_lap_seam_jump = 0.0 m`.
+  - Sumbu `body_matrix`: `+X = right`, `+Y = up`, **`-Z = forward`** (di depan hidung mobil).
+  - Tanda banking roll: `sign(roll) == sign(cv)` (`roll < 0` di tikungan kanan → horizon kiri-atas / kanan-bawah).
+  - Lensa terkalibrasi terhadap `race::shown_angle()` (`1.4556×`): `37.5°–49.5°` `REP4` = `68°–83°` *real 16:9 H-FOV* (bebas distorsi *fisheye*).
+- **3 Varian Lap Zero-Cut (berputar mulus lintas garis Start/Finish):**
+  - **Lap 1 — Cinema FPV Front-Leading Drone:** Replika setia `referensisepang.mp4` (`5.8–11.0 m` depan hidung, `0.95–3.30 m` altitude breathing, `±22°` corner banking, `37.5°–45.5°` lensa).
+  - **Lap 2 — Ultra-Low Aggressive Russian-Arm FPV:** Lebih dekat & rendah (`5.2–9.0 m`, `0.85–2.25 m`, `±25°` banking, `41.5°–49.5°` lensa).
+  - **Lap 3 — Front-to-Flank 360° Orbit FPV:** Front-leading di tikungan + **orbit 360° penuh tanpa cut** mengelilingi mobil di Back Straight Sepang (`clearance >= 5.4 m`).
+- **Langkah Hybrid Tahap 2:** Setelah feel & tuning angle/roll/FOV di Sepang test mod ini pas, porting sebagai mode kamera **FPV Cinema Drone real-time universal** di engine C++ **`GT4 D-Spec 7`** (berlaku di seluruh sirkuit GT4!).
+
