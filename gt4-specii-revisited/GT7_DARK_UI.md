@@ -66,9 +66,11 @@ Mulai commit `67d11f2` → `85533cd` → `4288ab7` → `41579fd`, **4 layar utam
 
 ---
 
-## 4. Checklist Pengujian Visual di HP (Samsung Galaxy Z Fold 6 `22:9`)
+## 4. Status Pengujian & Catatan Sesi Berikutnya (Samsung Galaxy Z Fold 6 `22:9`)
 
-- [ ] **Sudut Lengkung SDF Anti-Aliased:** seluruh panel, pil aktif putih, tombol `HUB`, dan kartu melengkung tampil mulus tanpa bergerigi walau dilihat dekat.
+> **Status terakhir (31 Des 2026):** APK **`41579fd`** (**UI v4**) sudah terbit di `offline-latest` dan lulus **uji coba singkat di Z Fold 6**. Siap dilanjutkan evaluasi detail (rekam video tes bila ada polesan kecil) pada sesi berikutnya.
+
+- [ ] **Sudut Lengkung SDF Anti-Aliased:** verifikasi dekat di seluruh panel, pil aktif putih, tombol `HUB`, dan kartu melengkung (nol bergerigi).
 - [ ] **Main Menu (`TopRoot` v4):** panel kiri 100% bebas dari D-Pad, deskripsi bawah bebas `...`, transisi fade halus anti-kedip.
 - [ ] **Arcade Mode (`GameRoot` v4):** klik **`GARAGE`** lalu Back tidak nyasar ke GT Mode World Map; keluar **`Online Battle`** balik ke Arcade; fokus konsisten.
 - [ ] **Category Select (`CategoryRoot` v4 — Ide 3):** list kaca kiri + backdrop berubah hidup per kategori, nol chrome AI slop, judul mode akurat.
@@ -79,5 +81,7 @@ Mulai commit `67d11f2` → `85533cd` → `4288ab7` → `41579fd`, **4 layar utam
 - **APK (`GT4-D-Spec-7-arm64.apk`, commit `41579fd`):** `41.9 MiB` — [GitHub Releases `offline-latest`](https://github.com/haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline/releases/tag/offline-latest)
 - **Mod Tekstur GT Mode (`GT7_Dark_UI_Decol_v1.0.zip`):** `c46bb48e514fd86ff29ae6695988c3ea7b9d21239e1f866a7a851b17f2a2d472`
 
-### Catatan Opsional (Tahap Berikutnya)
-- Merombak layar berikutnya agar senada dengan UI v4: **Pilih Mobil (`MakerRoot` / `CarRoot`)** dan latar menu **`Options`** in-game.
+### Rencana Tahap Berikutnya (**UI v5**)
+1. **Evaluasi & polesan UI v4** hasil pemakaian penuh di Z Fold 6 *(termasuk opsional mengganti 4 foto latar kategori `World`/`Original`/`City`/`Dirt & Snow` jika ingin foto khusus)*.
+2. **Rombak Pilih Mobil (`MakerRoot` / `CarRoot`)** agar senada dengan bahasa desain GT7 Dark Glass & font Barlow.
+3. **Gelapkan latar menu `Options` in-game** dan pertimbangkan perapian **Pre-Race / Quick Tune** agar seluruh alur dari Main Menu → Balapan 100% modern & konsisten.
