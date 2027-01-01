@@ -8,7 +8,7 @@ Dokumentasi teknis modifikasi **menu asli di dalam game Gran Turismo 4 Spec II v
 
 | Komponen | Nama File | Ukuran | Google Drive ID (`Project Mod GT4 R by Decol`) | Keterangan |
 |---|---|---|---|---|
-| **APK Fork (Signed Release)** | `GT4-D-Spec-7-arm64.apk` | `41.9 MiB` | GitHub Releases `offline-latest` *(arsip Drive v1.0: `151ddfgXEDnzETrIukzhfe3j54KkxrSiL`)* | Commit `41579fd` (`offline-latest`), memuat **Native HD Menu UI v4** embedded permanen; langsung timpa/update tanpa uninstall dari versi signed `GT4 D-Spec 7` sebelumnya |
+| **APK Fork (Signed Release)** | `GT4-D-Spec-7-arm64.apk` | `42.1 MiB` | GitHub Releases `offline-latest` *(arsip Drive v1.0: `151ddfgXEDnzETrIukzhfe3j54KkxrSiL`)* | Commit `bd63ba8` (`offline-latest`), memuat **Native HD Menu UI v5** (12 layar lengkap + 5 fix UI v4) & **FPV Cinema Drone Camera** embedded permanen; langsung timpa/update tanpa uninstall |
 | **Mod Tekstur In-Game UI** | `GT7_Dark_UI_Decol_v1.0.zip` | `10.1 MiB` | `1Em8tT91h1NL4-JJ6q8N3W10AQy7wMof_` | 45 tekstur HD (`textures/*-<16hex>.png`) + latar Title 1080p (`files/mpeg/main/start_game.png`) + `mod.ini` *(untuk World Map 2880×2160, Garasi, & kursor GT7)* |
 | **Skrip Builder Python** | [`tools/build_gt7_dark_ui_mod.py`](tools/build_gt7_dark_ui_mod.py) | `29 KB` | *(Tersimpan di repo ini)* | Mempaketkan aset ke format *native texture pack* GT4R (canvas full `fw×fh × scale` + 4px *edge-clamp*) |
 
@@ -18,25 +18,24 @@ Dokumentasi teknis modifikasi **menu asli di dalam game Gran Turismo 4 Spec II v
 
 ## 2. Apa Saja yang Berubah di Dalam Game?
 
-### A. Native HD Menu UI v4 — Embedded Permanen di APK (`41579fd`, `dspec_menu_ui.h/.cpp`)
-Mulai commit `67d11f2` → `85533cd` → `4288ab7` → `41579fd`, **4 layar utama `ArcadeProject`** dirender langsung secara **native HD full-widescreen** di dalam APK dengan **sudut lengkung *anti-aliased* SDF 9-slice mulus** (nol tepi bergerigi), **transisi *fade-to-black* anti-kedip**, dukungan tap layar sentuh + D-Pad/gamepad, suara asli GT4, dan switch bahasa **EN / ID**:
+### A. Native HD Menu UI v5 — Embedded Permanen di APK (`34e0694` / `bd63ba8`, `dspec_menu_ui.h/.cpp` + `dspec_menu_ui_v5.cpp`)
+Mulai commit `67d11f2` → `85533cd` → `4288ab7` → `41579fd` → **`bd63ba8` (UI v5)**, **12 layar menu utama & pendukung GT4** dirender langsung secara **native HD full-widescreen** di dalam APK dengan **sudut lengkung *anti-aliased* SDF 9-slice mulus**, **transisi *fade-to-black* anti-kedip** *(fix `Arcade → Main Menu` double-flash)*, dukungan tap layar sentuh + D-Pad/gamepad, suara asli GT4, dan switch bahasa **EN / ID**:
 
-1. **Main Menu (`TopRoot` — Layout Asimetris Kiri Opsi B):**
-   - Latar penuh **2 Porsche 911 GT3 RS** sunset (`title_bg.png`) dengan Porsche kanan tampil utuh di bawah logo **GRAN TURISMO 4 + `D-Spec 7` italic**.
-   - Panel kaca kiri digeser aman dari D-Pad (`x ≈ 152`), tinggi baris seragam, pil putih-perak aktif mulus (*anti-aliased*), serta **strip deskripsi *auto-wrap* bebas `...`** di bawah panel.
-2. **Arcade / Mode Selection (`GameRoot` — Layout Forza 5 Kartu):**
-   - Latar **Porsche klasik bokeh** (`arcade_bg.png`) + 5 kartu aman dari D-Pad & `△ ○ × □`, header tombol emas **`MENU UTAMA`**, dan toggle `EN/ID`.
-   - **Kartu `GARAGE`:** aman untuk garasi kosong (`0 cars`) maupun berisi mobil, dan menekan Back dari `HomeRoot`/`GarageRoot` **selalu kembali ke `Arcade Mode`** (tidak pernah nyasar ke GT Mode World Map).
-   - **Kartu `ONLINE BATTLE`:** keluar dari lobi otomatis kembali ke **`Arcade Mode`** tanpa kedip `TopRoot`, dengan fokus konsisten.
-3. **Single Race / Time Trial / 2-Player Battle (`CategoryRoot` — Rebuild Ide 3 Asimetris):**
-   - Menghapus total 4 sayap chrome AI lama; diganti **panel kategori kaca kiri asimetris** (senada Main Menu Opsi B) dengan **pil aktif putih-perak**, **backdrop *full-bleed* `22:9` otomatis berganti foto per kategori**, kartu *Featured Category* di kanan atas, dan judul mode akurat (`SINGLE RACE` / `TIME TRIAL` / `2-PLAYER BATTLE`).
-4. **Pilih Sirkuit (`CourseRoot` — Baru! Gaya Gran Turismo 7 Hero + Peta Sektor `S1 / S2 / S3`):**
-   - **Background *full-bleed* `22:9` asli tiap sirkuit** (dari `TrackPreview` disc & mod — nol garis *mirror* samping!).
-   - **Hero Kiri:** logo resmi sirkuit (jika tersedia) + nama sirkuit besar + panel spek kaca (`LENGTH` | `ELEVATION` | `BEST A-SPEC`) + **pilihan `NORMAL / REVERSE` interaktif gaya pill modern**.
-   - **Peta Layout Sirkuit Kanan (`RNW4` Real-Time):** garis lintasan vektor berwarna **3 sektor asli (`S1` merah, `S2` cyan, `S3` emas)** lengkap dengan **badge anti-tumpuk `S1 / S2 / S3`**, titik Start/Finish, dan legenda bawah *(fallback otomatis ke peta `GTCM` bila sirkuit tidak punya `RNW4`)*.
-   - **Carousel 5 Kartu Bawah:** thumbnail asli tiap sirkuit (bawaan & mod), nama + panjang lintasan, aman di antara D-Pad & tombol `△ ○ × □`.
-5. **Transisi Fade Anti-Kedip (`tick_transition` / `render_fade`):**
-   - Menahan layar hitam setelah tombol diklik hingga halaman GT4 benar-benar berpindah (`waiting_change`), lalu membuka halaman baru satu tarikan mulus (*zero double-flash*), termasuk *fade-in* halus saat kembali dari `Leaderboards`, `Saved Games`, dan `Hub`.
+#### Bab A — Alur Balapan Utama (8 Layar)
+1. **Main Menu (`TopRoot` — Opsi B Asimetris Kiri):** latar Porsche 911 GT3 RS sunset, panel kaca kiri aman dari D-Pad, pil putih-perak aktif mulus, deskripsi *auto-wrap* bebas `...`, dan logo **GT4 + `D-Spec 7` italic**.
+2. **Arcade / Mode Selection (`GameRoot` — Forza 5 Kartu):** latar Porsche klasik bokeh, 5 kartu aman dari D-Pad & `△ ○ × □`, tombol **`MENU UTAMA`** & toggle `EN/ID`, lompatan **`GARAGE`** & **`ONLINE BATTLE`** yang selalu kembali rapi ke `Arcade Mode`.
+3. **Category Select (`CategoryRoot` — Ide 3 Asimetris):** panel kategori kaca kiri + backdrop *full-bleed* `22:9` ganti per kategori + kartu *Featured Category* kanan atas, judul mode akurat (`SINGLE RACE` / `TIME TRIAL` / `2-PLAYER BATTLE`).
+4. **Pilih Sirkuit (`CourseRoot` — GT7 Hero + Peta Sektor `S1/S2/S3` + Fix v5):** foto *full-bleed* asli tiap sirkuit nol *mirror*, **posisi logo resmi bersih tidak menabrak teks kategori**, **nama sirkuit resmi bersih tanpa `_`**, **panjang lintasan Hero & kartu bawah 100% seragam**, pill **`NORMAL / REVERSE`**, **peta vektor `RNW4` 3 sektor dengan badge `S1/S2/S3` menjauh dari titik Start/Finish** *(fix Nürburgring)*, dan carousel 5 kartu bawah.
+5. **Pilih Pabrikan / Dealer (`MakerRoot` — Baru! Opsi 1 GT7 Brand Central):** studio carbon gelap + tab pill **`BY MAKE` / `BY ERA` / `FAVORITES`**, **rail vertikal bendera negara** di kiri (`ALL | USA | JPN | FRA | GER | ITA | GBR`, bisa juga `L1/R1`), grid 5×4 kartu kaca gelap berisi **logo pabrikan resmi & mod** dengan bingkai aktif putih-perak, dan info chip jumlah mobil di kanan atas.
+6. **Showroom Pilih Mobil & Warna (`CarRoot` — Baru! Opsi 3 AC EVO / ACC Paddock Telemetry):** panggung paddock gelap + **mobil 3D berputar asli (`CarFace` via `MenuCars`)** *full-widescreen*, header teknis beraksen garis merah motorsport + badge kelas (`RACING` / `NORMAL`), **kartu *Telemetry Sheet* kanan** (`POWER`, `TORQUE`, `WEIGHT`, `DRIVETRAIN` + bar perbandingan + strip warna livery), dan **filmstrip thumbnail mobil bawah** *(otomatis beralih ke **Color Swatch Picker** modern saat memilih warna cat)*.
+7. **Popup `Driving Options` (`SettingPopup` — Baru! Opsi A Modal Kaca Gelap Tengah):** modal kaca gelap *frosted* melayang di atas showroom 3D `CarRoot` yang meredup halus, baris opsi dengan pil aktif putih-perak + panah `< nilai >` (sentuh & D-Pad), dan tombol utama putih **`MULAI BALAPAN / OK`**.
+8. **Pre-Race / Starting Grid (`QuickGrid` — Baru! Opsi B F1 Broadcast Grid di `screen_race.cpp`):** tampil langsung di atas kamera sirkuit 3D *live*, **banner broadcast kiri atas** beraksen merah *(100% aman dari tombol virtual atas)*, tabel *Starting Grid* bergaya F1 TV (nomor posisi tebal, garis warna pabrikan, HP/KG, badge ban bulat berwarna, baris **`PLAYER`** emas), dan **dock aksi telemetri bawah** dengan tombol utama merah **`MULAI A-SPEC`**.
+
+#### Bab B — Menu Pendukung (4 Layar)
+9. **Opsi Game (`OptionRoot` — Baru! Opsi A Grid Kartu Kaca Gelap, aktif di Main Menu & Pre-Race):** menggantikan latar abu-abu terang PS2 dengan latar obsidian gelap, 3 grup kategori (`UMUM`, `MODE ARCADE`, `MODE FOTO`) dalam 1 layar berikon vektor minimalis bersih + kartu aktif putih + strip deskripsi bawah *(tetap terhubung ke dialog `Display` & `Controls` asli via `OptionsTiles`)*.
+10. **Teater Replay (`ReplayTheaterRoot` — Baru! Opsi A GT7 Showcase / Media Library):** latar sinematik gelap penuh nol *mirror*, panel tab kiri (`DEMO`, `REPLAY`, `PLAYLIST`) + tips **`R1 FPV Drone Cam`**, kartu media replay di tengah dengan thumbnail sirkuit, dan rail tombol aksi kanan (`PUTAR`, `INFO`, `HAPUS`, `KELUAR`).
+11. **Balap Online (`LobbyRoot` — Baru! Opsi A Modern Lobby Hub):** latar motorsport gelap penuh nol *mirror*, daftar 5 mode koneksi kaca kiri bergaya `Main Menu` Opsi B + kartu **`PROFIL PEMBALAP`** & **`SERVER RELAY`** kanan + tombol **`KELUAR KE ARCADE`**.
+12. **Garasi / Rumah (`HomeRoot` — Baru! Opsi B Minimalist Glass Sidebar & Full Garage Hero):** latar arsitektur garasi gelap penuh, panel menu kaca kiri bernomor `01–07` aman dari D-Pad, kartu **`STATISTIK SINGKAT`** (`MOBIL | A-SPEC | B-SPEC`) kanan atas, serta status `HARI` & `Cr.` emas di top bar.
 
 ### B. Mod Tekstur `GT7_Dark_UI_Decol_v1.0.zip` (45 Tekstur HD untuk GT Mode & Menu Lain)
 1. **Gran Turismo Mode — World Map (`gtmode.gpb`):**
@@ -54,7 +53,7 @@ Mulai commit `67d11f2` → `85533cd` → `4288ab7` → `41579fd`, **4 layar utam
 ## 3. Cara Pasang & Aktivasi di HP (Samsung Galaxy Z Fold 6)
 
 1. **Update APK (`in-place`, tanpa uninstall):**
-   - Unduh **`GT4-D-Spec-7-arm64.apk`** terbaru (`41.9 MiB`, commit `41579fd`) dari GitHub Releases (`offline-latest`).
+   - Unduh **`GT4-D-Spec-7-arm64.apk`** terbaru (`42.1 MiB`, commit `bd63ba8`) dari GitHub Releases (`offline-latest`).
    - Tap file APK lalu pilih **Update** *(tanda tangan keystore sama persis dengan versi signed `GT4 D-Spec 7` sebelumnya; save & mod lama aman)*.
 2. **Pasang Mod Tekstur In-Game (opsional untuk GT Mode World Map & Garasi gelap):**
    - Unduh **`GT7_Dark_UI_Decol_v1.0.zip`** dari Google Drive (`Project Mod GT4 R by Decol`).
@@ -68,20 +67,13 @@ Mulai commit `67d11f2` → `85533cd` → `4288ab7` → `41579fd`, **4 layar utam
 
 ## 4. Status Pengujian & Catatan Sesi Berikutnya (Samsung Galaxy Z Fold 6 `22:9`)
 
-> **Status terakhir (31 Des 2026):** APK **`41579fd`** (**UI v4**) sudah terbit di `offline-latest` dan lulus **uji coba singkat di Z Fold 6**. Siap dilanjutkan evaluasi detail (rekam video tes bila ada polesan kecil) pada sesi berikutnya.
+> **Status terakhir (1 Jan 2027):** APK **`bd63ba8`** (**UI v5 — 12 Layar Native HD**) sudah hijau di CI dan terbit di `offline-latest`. Siap uji coba penuh di Samsung Galaxy Z Fold 6 (`22:9`)!
 
-- [ ] **Sudut Lengkung SDF Anti-Aliased:** verifikasi dekat di seluruh panel, pil aktif putih, tombol `HUB`, dan kartu melengkung (nol bergerigi).
-- [ ] **Main Menu (`TopRoot` v4):** panel kiri 100% bebas dari D-Pad, deskripsi bawah bebas `...`, transisi fade halus anti-kedip.
-- [ ] **Arcade Mode (`GameRoot` v4):** klik **`GARAGE`** lalu Back tidak nyasar ke GT Mode World Map; keluar **`Online Battle`** balik ke Arcade; fokus konsisten.
-- [ ] **Category Select (`CategoryRoot` v4 — Ide 3):** list kaca kiri + backdrop berubah hidup per kategori, nol chrome AI slop, judul mode akurat.
-- [ ] **Pilih Sirkuit (`CourseRoot` v4 — GT7 Hero):** background foto asli tiap sirkuit *full-bleed* `22:9` nol *mirror*, peta vektor **3 sektor `S1 / S2 / S3`** + Start/Finish akurat, pill **`NORMAL / REVERSE`** responsif, carousel 5 kartu bawah mulus.
-- [x] **GT Mode World Map & Hub `[SELECT] D-Spec 7`:** terverifikasi mulus di Z Fold 6.
+- [x] **UI v4 (`TopRoot`, `GameRoot`, `CategoryRoot`, `CourseRoot`, Hub, World Map):** diverifikasi lewat rekaman `Aplikasi3` di Z Fold 6; **5 temuan bug v4** (transisi `Arcade → Main Menu`, logo vs kategori, `S3` Nürburgring, panjang lintasan seragam, nama sirkuit resmi) sudah diperbaiki di **`bd63ba8`**.
+- [ ] **Verifikasi 5 Fix UI v4 (`bd63ba8`):** cek keluar `Arcade → Main Menu` nol *double-flash*, logo & nama resmi `CourseRoot`, dan badge `S3` Nürburgring bebas dari titik Start/Finish.
+- [ ] **Bab A UI v5 (`MakerRoot` Opsi 1, `CarRoot` Opsi 3 3D, `SettingPopup` Opsi A, `QuickGrid` Opsi B):** verifikasi logo pabrikan + filter negara `L1/R1`, mobil 3D berputar + telemetry sheet + pilih warna cat, modal `Driving Options`, serta F1 Starting Grid + tombol `MULAI A-SPEC` di Suzuka/sirkuit lain.
+- [ ] **Bab B UI v5 (`OptionRoot` Opsi A, `ReplayTheaterRoot` Opsi A, `LobbyRoot` Opsi A, `HomeRoot` Opsi B):** verifikasi seluruh menu pendukung gelap penuh bebas *mirror seam* dan navigasi sentuh/D-Pad aman.
 
 ### Rilis Terbaru
-- **APK (`GT4-D-Spec-7-arm64.apk`, commit `41579fd`):** `41.9 MiB` — [GitHub Releases `offline-latest`](https://github.com/haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline/releases/tag/offline-latest)
+- **APK (`GT4-D-Spec-7-arm64.apk`, commit `bd63ba8`):** `42.1 MiB` — [GitHub Releases `offline-latest`](https://github.com/haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline/releases/tag/offline-latest)
 - **Mod Tekstur GT Mode (`GT7_Dark_UI_Decol_v1.0.zip`):** `c46bb48e514fd86ff29ae6695988c3ea7b9d21239e1f866a7a851b17f2a2d472`
-
-### Rencana Tahap Berikutnya (**UI v5**)
-1. **Evaluasi & polesan UI v4** hasil pemakaian penuh di Z Fold 6 *(termasuk opsional mengganti 4 foto latar kategori `World`/`Original`/`City`/`Dirt & Snow` jika ingin foto khusus)*.
-2. **Rombak Pilih Mobil (`MakerRoot` / `CarRoot`)** agar senada dengan bahasa desain GT7 Dark Glass & font Barlow.
-3. **Gelapkan latar menu `Options` in-game** dan pertimbangkan perapian **Pre-Race / Quick Tune** agar seluruh alur dari Main Menu → Balapan 100% modern & konsisten.
