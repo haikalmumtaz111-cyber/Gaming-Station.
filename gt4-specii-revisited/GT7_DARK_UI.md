@@ -8,7 +8,7 @@ Dokumentasi teknis modifikasi **menu asli di dalam game Gran Turismo 4 Spec II v
 
 | Komponen | Nama File | Ukuran | Google Drive ID (`Project Mod GT4 R by Decol`) | Keterangan |
 |---|---|---|---|---|
-| **APK Fork (Signed Release)** | `GT4-D-Spec-7-arm64.apk` | `arm64-v8a` | GitHub Releases `offline-latest` *(arsip Drive v1.0: `151ddfgXEDnzETrIukzhfe3j54KkxrSiL`)* | Commit `f44f311` (kode UI `0e3d71d`, `offline-latest`), memuat **Native HD Menu UI v5** (**11/14 halaman selesai & terverifikasi di HP**: Bab A 9/9 + `ConfirmDialog` + `OptionRoot` F1 Pit Wall) & **Universal FPV Cinema Drone Camera** embedded permanen; langsung timpa/update tanpa uninstall |
+| **APK Fork (Signed Release)** | `GT4-D-Spec-7-arm64.apk` | `arm64-v8a` | GitHub Releases `offline-latest` *(arsip Drive v1.0: `151ddfgXEDnzETrIukzhfe3j54KkxrSiL`)* | Commit `a512729` (`offline-latest`), memuat **Native HD Menu UI v5** (**11/14 halaman game** + **`D-Spec 7 Settings` Opsi 2 GT7 Dark Glass Split-Deck** terverifikasi di HP) & **Universal FPV Cinema Drone Camera** embedded permanen; langsung timpa/update tanpa uninstall |
 | **Mod Tekstur In-Game UI** | `GT7_Dark_UI_Decol_v1.0.zip` | `10.1 MiB` | `1Em8tT91h1NL4-JJ6q8N3W10AQy7wMof_` | 45 tekstur HD (`textures/*-<16hex>.png`) + latar Title 1080p (`files/mpeg/main/start_game.png`) + `mod.ini` *(untuk World Map 2880×2160, Garasi, & kursor GT7)* |
 | **Skrip Builder Python** | [`tools/build_gt7_dark_ui_mod.py`](tools/build_gt7_dark_ui_mod.py) | `29 KB` | *(Tersimpan di repo ini)* | Mempaketkan aset ke format *native texture pack* GT4R (canvas full `fw×fh × scale` + 4px *edge-clamp*) |
 
@@ -18,8 +18,8 @@ Dokumentasi teknis modifikasi **menu asli di dalam game Gran Turismo 4 Spec II v
 
 ## 2. Apa Saja yang Berubah di Dalam Game?
 
-### A. Native HD Menu UI v5 — Embedded Permanen di APK (`34e0694` → `0e3d71d`, `dspec_menu_ui.h/.cpp` + `dspec_menu_ui_v5.cpp`)
-Mulai commit `67d11f2` → `85533cd` → `4288ab7` → `41579fd` → `bd63ba8` → **`0e3d71d` (doc sync `f44f311`)**, **11 / 14 halaman menu utama & pendukung GT4 sudah selesai & terverifikasi di HP Android** secara **native HD full-widescreen** dengan **sudut lengkung *anti-aliased* SDF 9-slice mulus**, tipografi HiDPI Barlow (UTF-8 Latin-1), **13 aset PNG 4× supersampled embedded** (`packaging/dspec_ui/`), **touch safe-zone engine**, transisi *fade-to-black* anti-kedip, audio asli GT4, dan switch bahasa **EN / ID**:
+### A. Native HD Menu UI v5 — Embedded Permanen di APK (`34e0694` → `a512729`, `dspec_menu_ui.h/.cpp`, `dspec_menu_ui_v5.cpp`, `screen_settings.cpp`)
+Mulai commit `67d11f2` → `85533cd` → `4288ab7` → `41579fd` → `bd63ba8` → `0e3d71d` → **`a512729`**, **11 / 14 halaman menu utama & pendukung GT4** ditambah **`D-Spec 7 Settings` (`SettingsScreen`)** sudah selesai & terverifikasi di HP Android secara **native HD full-widescreen** dengan **sudut lengkung *anti-aliased* SDF 9-slice mulus**, tipografi HiDPI Barlow (UTF-8 Latin-1), **14 aset PNG 4× supersampled embedded** (`packaging/dspec_ui/`), **touch safe-zone engine**, transisi *fade-to-black* anti-kedip, audio asli GT4, dan switch bahasa **EN / ID** penuh:
 
 #### Bab A — Alur Balapan Utama (9 / 9 Selesai & Terverifikasi ✅)
 1. **Main Menu (`TopRoot` — Opsi B Asimetris Kiri, ✅):** latar Porsche 911 GT3 RS sunset, panel kaca kiri aman dari D-Pad, pil putih-perak aktif mulus, deskripsi *auto-wrap*, dan logo **GT4 + `D-Spec 7` italic**.
@@ -39,6 +39,9 @@ Mulai commit `67d11f2` → `85533cd` → `4288ab7` → `41579fd` → `bd63ba8` �
 13. **Balap Online (`LobbyRoot` — Implementasi Awal, ⏳):** `34e0694` — antrean audit & rombak preview.
 14. **Garasi / Rumah (`HomeRoot` — Implementasi Awal, ⏳):** `34e0694` — antrean audit & rombak preview.
 
+#### Layar Aplikasi `GT4 D-Spec 7`
+- **`D-Spec 7 Settings` (`SettingsScreen` — Opsi 2 GT7 Dark Glass Split-Deck, ✅ `f4180f5` → `a512729`):** full-widescreen 22:9 (`follows_aspect`) dengan **true translucent frosted glass** di atas garasi paddock gelap (lampu LED langit-langit, lantai beton, dan rak ban terlihat lembut di balik kaca), header lockup 4× SS **`GT4 D-SPEC 7 / SPEC II REVISITED`** (`gt4_dspec_settings_badge.png`) + pill interaktif **`EN / ID`** & **`N MOD`**, rail tab horizontal `[L1]..[R1]` bergaris bawah merah crimson, panel kiri 67.5% kartu kaca smooth-scroll + soft edge fade + strip fokus merah kiri + slider thumb merah + tag `ANDROID`, panel kanan **`INSPEKTOR KONTEKS`** dengan 100% terjemahan Bahasa Indonesia (`settings_help.cpp`, 110 entri) + **4 kartu profil live 2×2 per tab**, dan dock footer penuh berikon tombol PlayStation *outlined dark-glass ring* 4× SS.
+
 ### B. Mod Tekstur `GT7_Dark_UI_Decol_v1.0.zip` (45 Tekstur HD untuk GT Mode & Menu Lain)
 1. **Gran Turismo Mode — World Map (`gtmode.gpb`):**
    - Peta dunia **2880×2160** (*16 tile HD 4×4*, 2× resolusi native `1440×1080`) bertema **Midnight Resort** — peta malam gelap elegan dengan tata letak 39 ikon/landmark tetap 100% sejajar koordinat asli GT4.
@@ -55,7 +58,7 @@ Mulai commit `67d11f2` → `85533cd` → `4288ab7` → `41579fd` → `bd63ba8` �
 ## 3. Cara Pasang & Aktivasi di HP (Samsung Galaxy Z Fold 6)
 
 1. **Update APK (`in-place`, tanpa uninstall):**
-   - Unduh **`GT4-D-Spec-7-arm64.apk`** terbaru (`f44f311` / kode UI `0e3d71d`) dari GitHub Releases (`offline-latest`).
+   - Unduh **`GT4-D-Spec-7-arm64.apk`** terbaru (`a512729`) dari GitHub Releases (`offline-latest`).
    - Tap file APK lalu pilih **Update** *(tanda tangan keystore sama persis dengan versi signed `GT4 D-Spec 7` sebelumnya; save & mod lama aman)*.
 2. **Pasang Mod Tekstur In-Game (opsional untuk GT Mode World Map & Garasi gelap):**
    - Unduh **`GT7_Dark_UI_Decol_v1.0.zip`** dari Google Drive (`Project Mod GT4 R by Decol`).
@@ -69,13 +72,13 @@ Mulai commit `67d11f2` → `85533cd` → `4288ab7` → `41579fd` → `bd63ba8` �
 
 ## 4. Status Pengujian & Rencana Berikutnya
 
-> **Status terakhir (`f44f311` / kode UI `0e3d71d`):** **11 / 14 halaman selesai & terverifikasi di HP Android** (Bab A **9/9 = 100%**, Bab B **2/5**). Rilis permanen **`v1.0`** sengaja ditunda sampai seluruh halaman tersisa selesai digarap & dites.
+> **Status terakhir (`a512729`):** **11 / 14 halaman game + `D-Spec 7 Settings` Opsi 2 Split-Deck selesai & terverifikasi di HP Android** (Bab A **9/9 = 100%**, Bab B **2/5**, `SettingsScreen` **✅**). Rilis permanen **`v1.0`** sengaja ditunda sampai seluruh halaman tersisa selesai digarap & dites.
 
 - [x] **Bab A — Core Racing Flow (9/9):** `TopRoot`, `GameRoot`, `CategoryRoot`, `CourseRoot`, `MakerRoot`, `CarRoot` (true 3D turntable + refleksi lantai), `SettingPopup` (fix input + frosted glass), `QuickGrid` (F1 Broadcast + Pirelli White Hard), dan `QuickTunePopup` (F1 Pit Wall Opsi 2) — seluruhnya terverifikasi di HP.
 - [x] **Bab B — Dialog Global & Opsi Game:** `ConfirmDialog` (`efca775`) dan `OptionRoot` Opsi 2 F1 Pit Wall 3-kolom (`0e3d71d`) — terverifikasi di HP.
-- [ ] **Audit & rombak sisa Bab B (1 per 1 dari screenshot HP + preview):** `ReplayTheaterRoot`, `LobbyRoot`, dan `HomeRoot`.
-- [ ] **Modernisasi opsional & tag rilis permanen (`v1.0`):** sub-halaman `OptionRoot`, Pause Menu / Race Result, atau menu GT Mode lain sesuai kebutuhan, lalu kunci rilis permanen `v1.0` terpisah dari `offline-latest`.
+- [x] **Layar Aplikasi `D-Spec 7 Settings` (`SettingsScreen`):** Opsi 2 GT7 Dark Glass Split-Deck *true translucent frosted glass* + full Bahasa Indonesia (`f4180f5` → `a512729`) — terverifikasi di HP.
+- [ ] **Rombak layar menu aplikasi `GT4 D-Spec 7` (`Hub` / lainnya) & sisa Bab B:** `ReplayTheaterRoot`, `LobbyRoot`, dan `HomeRoot` (satu per satu dari screenshot HP + preview), lalu kunci rilis permanen **`v1.0`** terpisah dari `offline-latest`.
 
 ### Rilis Terbaru
-- **APK (`GT4-D-Spec-7-arm64.apk`, commit `f44f311`):** [GitHub Releases `offline-latest`](https://github.com/haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline/releases/tag/offline-latest)
+- **APK (`GT4-D-Spec-7-arm64.apk`, commit `a512729`):** [GitHub Releases `offline-latest`](https://github.com/haikalmumtaz111-cyber/GT4-SpecII-Revisited-Offline/releases/tag/offline-latest)
 - **Mod Tekstur GT Mode (`GT7_Dark_UI_Decol_v1.0.zip`):** `c46bb48e514fd86ff29ae6695988c3ea7b9d21239e1f866a7a851b17f2a2d472`
